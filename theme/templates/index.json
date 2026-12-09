@@ -1,0 +1,115 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Your World Starts With <em>Hello.</em>",
+        "text": "Smart NFC accessories and digital profiles. Tap a JAMBO and your profile opens on their phone.",
+        "button_label": "Shop JAMBO",
+        "button_link": "shopify://collections/shop",
+        "secondary_label": "How it works",
+        "secondary_link": "shopify://pages/how-it-works",
+        "note": "Coming soon from Austin, Texas"
+      }
+    },
+    "products": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "Say hello your way.",
+        "text": "Card, Dot or Band, in Signature Black. Each one opens your profile with a tap, with a QR code as a backup.",
+        "collection": "shop",
+        "limit": 4,
+        "link_label": "View all"
+      }
+    },
+    "steps": {
+      "type": "steps",
+      "blocks": {
+        "step_tap": {
+          "type": "step",
+          "settings": {
+            "title": "Tap or scan",
+            "text": "Hold a phone near your JAMBO, or scan its QR code. Their phone opens your page in its browser, with nothing to install."
+          }
+        },
+        "step_open": {
+          "type": "step",
+          "settings": {
+            "title": "Your page opens",
+            "text": "Your profile shows what you choose: your name, business, links and ways to get in touch."
+          }
+        },
+        "step_control": {
+          "type": "step",
+          "settings": {
+            "title": "You stay in control",
+            "text": "Change what your page shows without touching the device. Disable a lost JAMBO, or transfer it to a new owner."
+          }
+        }
+      },
+      "block_order": ["step_tap", "step_open", "step_control"],
+      "settings": {
+        "heading": "A tap that opens your world.",
+        "text": "Every JAMBO has a unique link. What that link shows is up to you.",
+        "link_label": "How it works",
+        "link": "shopify://pages/how-it-works"
+      }
+    },
+    "story": {
+      "type": "brand-story",
+      "settings": {
+        "heading": "Jambo means <em>hello.</em>",
+        "text": "<p>Jambo is Swahili for hello, and every connection starts with one. Our black, red and green come from the Kenyan flag.</p><p>HeyJambo exists to make it easier to introduce yourself, share your world and create opportunities. Technology is the enabler; people are the story.</p>"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q_work": {
+          "type": "question",
+          "settings": {
+            "question": "How does a JAMBO work?",
+            "answer": "<p>Each JAMBO holds a short web link. Tap it on an NFC-enabled phone, or scan its QR code, and your profile page opens. You choose what that page shows.</p>"
+          }
+        },
+        "q_app": {
+          "type": "question",
+          "settings": {
+            "question": "Does the other person need an app?",
+            "answer": "<p>No. Their phone opens your page in its browser. Phones without NFC can scan the QR code with the camera.</p>"
+          }
+        },
+        "q_stored": {
+          "type": "question",
+          "settings": {
+            "question": "What is stored on the JAMBO itself?",
+            "answer": "<p>Only a link with a random identifier. Your name, email and contact details are never written onto the device, so a lost JAMBO does not expose them.</p>"
+          }
+        },
+        "q_change": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change what it shows?",
+            "answer": "<p>Yes. The link on the JAMBO never changes; you update the page behind it whenever you like.</p>"
+          }
+        }
+      },
+      "block_order": ["q_work", "q_app", "q_stored", "q_change"],
+      "settings": {
+        "heading": "Questions, answered.",
+        "link_label": "All questions",
+        "link": "shopify://pages/faq"
+      }
+    },
+    "signup": {
+      "type": "email-signup",
+      "settings": {
+        "heading": "Be first to say hello.",
+        "text": "Get an email when JAMBO opens. Joining the list is not an order, and nothing is charged.",
+        "button_label": "Notify me",
+        "consent": "We'll only email you about JAMBO. Unsubscribe anytime."
+      }
+    }
+  },
+  "order": ["hero", "products", "steps", "story", "faq", "signup"]
+}

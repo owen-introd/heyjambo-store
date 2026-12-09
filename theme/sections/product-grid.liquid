@@ -1,0 +1,46 @@
+{%- assign grid_collection = section.settings.collection -%}
+<section class="section" aria-labelledby="Products-{{ section.id }}">
+  <div class="container">
+    <div class="section__header">
+      <div>
+        <h2 class="section__heading" id="Products-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="section__lead">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.link_label != blank and grid_collection != blank -%}
+        <a class="text-link" href="{{ grid_collection.url }}">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if grid_collection != blank and grid_collection.products_count > 0 -%}
+      <ul class="product-grid" role="list">
+        {%- for product in grid_collection.products limit: section.settings.limit -%}
+          <li>{%- render 'product-card', product: product, heading_level: 3 -%}</li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="empty-state">{{ 'collection.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "tag": "div",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Say hello your way." },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Card, Dot or Band, in Signature Black. Each one opens your profile with a tap, with a QR code as a backup."
+    },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View all" }
+  ],
+  "presets": [{ "name": "Product grid" }]
+}
+{% endschema %}

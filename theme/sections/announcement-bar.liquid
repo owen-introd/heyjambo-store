@@ -1,0 +1,25 @@
+{%- if section.settings.text != blank -%}
+  <div class="announcement" role="region" aria-label="{{ section.settings.text | strip_html | escape }}">
+    <div class="container announcement__inner">
+      {%- if section.settings.link != blank -%}
+        <a class="announcement__link" href="{{ section.settings.link }}">{{ section.settings.text }}</a>
+      {%- else -%}
+        <p class="announcement__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Hidden while the text is empty. Don't announce dates, stock or offers that aren't confirmed."
+    },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,47 @@
+{%- paginate search.results by 12 -%}
+  <section class="section container" aria-labelledby="SearchTitle">
+    <div class="page-header">
+      <h1 class="page-header__title" id="SearchTitle">{{ 'search.title' | t }}</h1>
+    </div>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+      <label class="visually-hidden" for="SearchInput">{{ 'search.label' | t }}</label>
+      <div class="inline-form">
+        <input type="search" id="SearchInput" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="btn btn--primary">{{ 'search.submit' | t }}</button>
+      </div>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+        <p class="empty-state" role="status">{{ 'search.none' | t: terms: search.terms | escape }}</p>
+      {%- else -%}
+        <p class="search-count" role="status">{{ 'search.results' | t: count: search.results_count, terms: search.terms | escape }}</p>
+        <ul class="product-grid" role="list">
+          {%- for item in search.results -%}
+            <li>
+              {%- if item.object_type == 'product' -%}
+                {%- render 'product-card', product: item, heading_level: 2 -%}
+              {%- else -%}
+                <article class="result-card">
+                  <h2 class="result-card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></h2>
+                  <p class="result-card__text">{{ item.content | strip_html | truncatewords: 24 }}</p>
+                </article>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endif -%}
+    {%- endif -%}
+  </section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Search",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

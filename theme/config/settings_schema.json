@@ -1,0 +1,91 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "HeyJambo",
+    "theme_version": "1.0.0",
+    "theme_author": "HeyJambo Inc.",
+    "theme_documentation_url": "https://github.com/owen-introd/heyjambo-store",
+    "theme_support_url": "https://heyjambo.com/pages/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "JAMBO palette: black, red, green and white, from the Kenyan flag. Red leads, green supports."
+      },
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#0A0A0A" },
+      { "type": "color", "id": "color_surface", "label": "Surface (cards and panels)", "default": "#18181B" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_muted", "label": "Secondary text", "default": "#B8B8BC" },
+      { "type": "color", "id": "color_border", "label": "Borders", "default": "#333333" },
+      { "type": "color", "id": "color_red", "label": "Brand red", "info": "Accents and large display text only.", "default": "#ED0925" },
+      { "type": "color", "id": "color_green", "label": "Brand green", "default": "#009B36" },
+      { "type": "color", "id": "color_action", "label": "Button background", "info": "Accessible red for buttons with white text.", "default": "#D40820" },
+      { "type": "color", "id": "color_action_text", "label": "Button text", "default": "#FFFFFF" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "font_picker", "id": "type_heading_font", "label": "Headings", "default": "montserrat_n8" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Body", "default": "inter_n4" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "radius_card", "label": "Card corner radius", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 16 },
+      { "type": "range", "id": "radius_button", "label": "Button corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 40 }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_free_shipping_bar",
+        "label": "Show free shipping progress",
+        "info": "Only turn this on once a free-shipping offer is approved and set up in Shopify shipping settings.",
+        "default": false
+      },
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (USD)", "default": 0 }
+    ]
+  },
+  {
+    "name": "Company",
+    "settings": [
+      { "type": "text", "id": "legal_name", "label": "Legal name in the footer", "default": "HeyJambo Inc." }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "paragraph", "content": "Leave a field empty to hide it. Add an account only once it is live." },
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" },
+      { "type": "url", "id": "social_x", "label": "X" },
+      { "type": "url", "id": "social_linkedin", "label": "LinkedIn" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube" }
+    ]
+  },
+  {
+    "name": "Sharing",
+    "settings": [
+      { "type": "image_picker", "id": "share_image", "label": "Link preview image", "info": "1200 x 630 px." },
+      {
+        "type": "text",
+        "id": "share_description",
+        "label": "Default description",
+        "default": "Your World Starts With Hello. Smart NFC accessories and digital profiles from JAMBO."
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Leave empty to use the JAMBO symbol." }
+    ]
+  }
+]

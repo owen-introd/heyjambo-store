@@ -1,0 +1,104 @@
+{
+  "general": {
+    "error": "Something went wrong. Please try again.",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "close_cart": "Close cart",
+    "loading": "Loading"
+  },
+  "header": {
+    "primary_navigation": "Main",
+    "menu": "Menu",
+    "account": "Account",
+    "cart": "Cart",
+    "cart_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    }
+  },
+  "footer": {
+    "menu": "Footer",
+    "policies": "Policies",
+    "social": "Follow JAMBO"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continue": "Browse JAMBO",
+    "subtotal": "Subtotal",
+    "taxes_shipping_note": "Taxes and shipping are calculated at checkout.",
+    "checkout": "Check out",
+    "update": "Update cart",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity for {{ product }}",
+    "increase": "Increase quantity for {{ product }}",
+    "added": "Added to your cart.",
+    "free_shipping_unlocked": "You qualify for free shipping.",
+    "free_shipping_remaining": "Add {{ amount }} for free shipping."
+  },
+  "product": {
+    "add_to_cart": "Add to cart",
+    "unavailable": "Unavailable",
+    "coming_soon": "Coming soon",
+    "from_price": "From {{ price }}",
+    "regular_price": "Regular price",
+    "sale_price": "Sale price",
+    "show_image": "Show image {{ number }}",
+    "shipping": "Shipping",
+    "returns": "Returns",
+    "personalize": {
+      "legend": "Personalize your card",
+      "name": "Name on card",
+      "business": "Business name (optional)",
+      "title": "Title (optional)"
+    }
+  },
+  "collection": {
+    "empty": "No products here yet.",
+    "all": "All collections"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the store",
+    "placeholder": "Search",
+    "submit": "Search",
+    "results": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "none": "No results for “{{ terms }}”."
+  },
+  "newsletter": {
+    "label": "Email address",
+    "placeholder": "you@example.com",
+    "success": "Thanks. We’ll email you when JAMBO opens."
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Thanks for your message. We’ll reply by email."
+  },
+  "blog": {
+    "read_more": "Read more",
+    "back": "Back to {{ title }}",
+    "empty": "No posts yet."
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "That page doesn’t exist. Let’s get you back to hello.",
+    "button": "Go to the homepage"
+  },
+  "password": {
+    "owner_login": "Store owner? Enter the password",
+    "label": "Password",
+    "enter": "Enter"
+  }
+}

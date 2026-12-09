@@ -1,0 +1,14 @@
+<section class="section container container--narrow" aria-labelledby="PageTitle">
+  <div class="page-header">
+    <h1 class="page-header__title" id="PageTitle">{{ page.title | escape }}</h1>
+  </div>
+  <div class="rte page-content">{{ page.content }}</div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

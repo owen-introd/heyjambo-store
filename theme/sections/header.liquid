@@ -1,0 +1,82 @@
+{%- assign nav_menu = linklists[section.settings.menu] -%}
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <a href="{{ routes.root_url }}" class="site-header__logo">
+      {%- if section.settings.logo != blank -%}
+        {%- assign logo_height = section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round -%}
+        {{ section.settings.logo | image_url: width: 480 | image_tag: alt: shop.name, width: section.settings.logo_width, height: logo_height, loading: 'eager' }}
+      {%- else -%}
+        {%- assign logo_height = section.settings.logo_width | times: 114 | divided_by: 484 -%}
+        <img src="{{ 'jambo-wordmark-white.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="{{ section.settings.logo_width }}" height="{{ logo_height }}" loading="eager">
+      {%- endif -%}
+    </a>
+
+    <nav class="site-nav" aria-label="{{ 'header.primary_navigation' | t }}">
+      <ul class="site-nav__list" role="list">
+        {%- for link in nav_menu.links -%}
+          <li>
+            <a class="site-nav__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="site-header__action site-header__action--account" href="{{ routes.account_url }}">{{ 'header.account' | t }}</a>
+      {%- endif -%}
+      <a class="site-header__action site-header__cart" href="{{ routes.cart_url }}" data-cart-toggle>
+        {{ 'header.cart' | t }}
+        <span class="cart-count" data-cart-count aria-hidden="true">{{ cart.item_count }}</span>
+        <span class="visually-hidden" data-cart-count-label>{{ 'header.cart_count' | t: count: cart.item_count }}</span>
+      </a>
+      <button class="site-header__burger" type="button" data-mobile-menu-toggle aria-controls="MobileNav" aria-expanded="false">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="visually-hidden">{{ 'header.menu' | t }}</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="MobileNav" data-mobile-nav aria-label="{{ 'header.primary_navigation' | t }}" hidden>
+    <ul class="container mobile-nav__list" role="list">
+      {%- for link in nav_menu.links -%}
+        <li><a class="mobile-nav__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+      {%- endfor -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <li><a class="mobile-nav__link" href="{{ routes.account_url }}">{{ 'header.account' | t }}</a></li>
+      {%- endif -%}
+    </ul>
+  </nav>
+
+  <div class="flag-rule" aria-hidden="true"><span></span><span></span></div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Leave empty to use the approved white JAMBO wordmark."
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 80,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 128
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

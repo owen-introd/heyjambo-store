@@ -1,0 +1,11 @@
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+    {%- if paginate.previous -%}
+      <a class="btn btn--secondary" href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>
+    {%- endif -%}
+    <span class="pagination__status">{{ paginate.current_page }} / {{ paginate.pages }}</span>
+    {%- if paginate.next -%}
+      <a class="btn btn--secondary" href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

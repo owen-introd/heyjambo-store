@@ -1,0 +1,48 @@
+<section class="section story" aria-labelledby="Story-{{ section.id }}">
+  <div class="container story__grid">
+    <div class="story__visual">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: class: 'story__image', loading: 'lazy', widths: '480, 720, 960, 1200', sizes: '(min-width: 990px) 45vw, 90vw' }}
+      {%- else -%}
+        <div class="flag-panel" aria-hidden="true">
+          <span class="flag-panel__band flag-panel__band--black"></span>
+          <span class="flag-panel__band flag-panel__band--red"></span>
+          <span class="flag-panel__band flag-panel__band--green"></span>
+          <img src="{{ 'jambo-symbol.svg' | asset_url }}" alt="" width="120" height="125" loading="lazy">
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="story__copy">
+      <h2 class="section__heading story__heading" id="Story-{{ section.id }}">{{ section.settings.heading }}</h2>
+      <div class="rte story__text">{{ section.settings.text }}</div>
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="btn btn--secondary" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand story",
+  "tag": "div",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Jambo means <em>hello.</em>" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Jambo is Swahili for hello, and every connection starts with one. Our black, red and green come from the Kenyan flag.</p><p>HeyJambo exists to make it easier to introduce yourself, share your world and create opportunities. Technology is the enabler; people are the story.</p>"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Leave empty to show the flag-colour panel. Don't present AI-generated people as real customers or staff."
+    }
+  ],
+  "presets": [{ "name": "Brand story" }]
+}
+{% endschema %}

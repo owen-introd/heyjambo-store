@@ -1,0 +1,32 @@
+{%- paginate collection.products by section.settings.per_page -%}
+  <section class="section container" aria-labelledby="CollectionTitle">
+    <div class="page-header">
+      <h1 class="page-header__title" id="CollectionTitle">{{ collection.title | escape }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="rte page-header__text">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if collection.products.size > 0 -%}
+      <ul class="product-grid" role="list">
+        {%- for product in collection.products -%}
+          <li>{%- render 'product-card', product: product, heading_level: 2, eager: forloop.first -%}</li>
+        {%- endfor -%}
+      </ul>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- else -%}
+      <p class="empty-state">{{ 'collection.empty' | t }}</p>
+    {%- endif -%}
+  </section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "div",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 4, "max": 24, "step": 4, "default": 12 },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true }
+  ]
+}
+{% endschema %}

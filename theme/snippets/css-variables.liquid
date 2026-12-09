@@ -1,0 +1,36 @@
+{%- liquid
+  assign heading_font = settings.type_heading_font
+  assign body_font = settings.type_body_font
+  assign body_bold = body_font | font_modify: 'weight', 'bold'
+  assign body_italic = body_font | font_modify: 'style', 'italic'
+-%}
+{%- style -%}
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {%- if body_bold -%}{{ body_bold | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if body_italic -%}{{ body_italic | font_face: font_display: 'swap' }}{%- endif -%}
+
+  :root {
+    --hj-bg: {{ settings.color_background }};
+    --hj-surface: {{ settings.color_surface }};
+    --hj-text: {{ settings.color_text }};
+    --hj-muted: {{ settings.color_muted }};
+    --hj-border: {{ settings.color_border }};
+    --hj-red: {{ settings.color_red }};
+    --hj-green: {{ settings.color_green }};
+    --hj-action: {{ settings.color_action }};
+    --hj-action-text: {{ settings.color_action_text }};
+
+    --hj-font-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --hj-font-heading-weight: {{ heading_font.weight }};
+    --hj-font-heading-style: {{ heading_font.style }};
+    --hj-font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --hj-font-body-weight: {{ body_font.weight }};
+    --hj-font-body-weight-bold: {% if body_bold %}{{ body_bold.weight }}{% else %}700{% endif %};
+
+    --hj-radius: {{ settings.radius_card }}px;
+    --hj-radius-btn: {{ settings.radius_button }}px;
+    --hj-space: 8px;
+    --hj-container: 1200px;
+  }
+{%- endstyle -%}

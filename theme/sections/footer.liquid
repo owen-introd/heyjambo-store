@@ -1,0 +1,82 @@
+{%- liquid
+  assign footer_menu = linklists[section.settings.menu]
+  assign has_social = false
+  if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_facebook != blank or settings.social_x != blank or settings.social_linkedin != blank or settings.social_youtube != blank
+    assign has_social = true
+  endif
+-%}
+<footer class="site-footer">
+  <div class="flag-rule" aria-hidden="true"><span></span><span></span></div>
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <img src="{{ 'jambo-wordmark-white.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="136" height="32" loading="lazy">
+      {%- if section.settings.tagline != blank -%}
+        <p class="site-footer__tagline">{{ section.settings.tagline | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="site-footer__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if footer_menu.links.size > 0 -%}
+      <nav class="site-footer__col" aria-label="{{ 'footer.menu' | t }}">
+        <h2 class="site-footer__heading">{{ section.settings.menu_heading | escape }}</h2>
+        <ul role="list">
+          {%- for link in footer_menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- if shop.policies.size > 0 -%}
+      <nav class="site-footer__col" aria-label="{{ 'footer.policies' | t }}">
+        <h2 class="site-footer__heading">{{ 'footer.policies' | t }}</h2>
+        <ul role="list">
+          {%- for policy in shop.policies -%}
+            <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- if has_social -%}
+      <nav class="site-footer__col" aria-label="{{ 'footer.social' | t }}">
+        <h2 class="site-footer__heading">{{ 'footer.social' | t }}</h2>
+        <ul role="list">
+          {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" rel="noopener" target="_blank">Instagram</a></li>{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok }}" rel="noopener" target="_blank">TikTok</a></li>{%- endif -%}
+          {%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook }}" rel="noopener" target="_blank">Facebook</a></li>{%- endif -%}
+          {%- if settings.social_x != blank -%}<li><a href="{{ settings.social_x }}" rel="noopener" target="_blank">X</a></li>{%- endif -%}
+          {%- if settings.social_linkedin != blank -%}<li><a href="{{ settings.social_linkedin }}" rel="noopener" target="_blank">LinkedIn</a></li>{%- endif -%}
+          {%- if settings.social_youtube != blank -%}<li><a href="{{ settings.social_youtube }}" rel="noopener" target="_blank">YouTube</a></li>{%- endif -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ settings.legal_name | escape }}</p>
+    {%- if section.settings.location != blank -%}
+      <p>{{ section.settings.location | escape }}</p>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Your World Starts With Hello." },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Smart NFC accessories, digital profiles and creator tools. Questions? Email <a href=\"mailto:jambo@heyjambo.com\">jambo@heyjambo.com</a>.</p>"
+    },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
+    { "type": "text", "id": "menu_heading", "label": "Menu heading", "default": "Help" },
+    { "type": "text", "id": "location", "label": "Location", "info": "City only. Never a street address.", "default": "Austin, Texas" }
+  ]
+}
+{% endschema %}

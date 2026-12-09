@@ -1,0 +1,66 @@
+<section class="hero" aria-labelledby="Hero-{{ section.id }}">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 class="hero__heading" id="Hero-{{ section.id }}">{{ section.settings.heading }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="hero__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      <div class="hero__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a class="btn btn--primary btn--large" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank and section.settings.secondary_link != blank -%}
+          <a class="btn btn--secondary btn--large" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label | escape }}</a>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.note != blank -%}
+        <p class="hero__note"><span class="dot" aria-hidden="true"></span>{{ section.settings.note | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="hero__visual">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: class: 'hero__image', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 45vw, 90vw' }}
+      {%- else -%}
+        <div class="tap-rings" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <img src="{{ 'jambo-symbol.svg' | asset_url }}" alt="" width="160" height="166" loading="eager">
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Italic text shows in JAMBO red.",
+      "default": "Your World Starts With <em>Hello.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Smart NFC accessories and digital profiles. Tap a JAMBO and your profile opens on their phone."
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop JAMBO" },
+    { "type": "url", "id": "button_link", "label": "Button link", "default": "/collections/all" },
+    { "type": "text", "id": "secondary_label", "label": "Second button label", "default": "How it works" },
+    { "type": "url", "id": "secondary_link", "label": "Second button link" },
+    { "type": "text", "id": "note", "label": "Small note", "info": "Leave empty to hide." },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Leave empty to show the JAMBO symbol with tap rings."
+    }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

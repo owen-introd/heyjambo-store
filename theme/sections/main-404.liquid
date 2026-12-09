@@ -1,0 +1,14 @@
+<section class="section container container--narrow not-found" aria-labelledby="NotFoundTitle">
+  <img class="not-found__symbol" src="{{ 'jambo-symbol.svg' | asset_url }}" alt="" width="96" height="100">
+  <h1 class="page-header__title" id="NotFoundTitle">{{ 'not_found.title' | t }}</h1>
+  <p class="section__lead">{{ 'not_found.text' | t }}</p>
+  <a class="btn btn--primary" href="{{ routes.root_url }}">{{ 'not_found.button' | t }}</a>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

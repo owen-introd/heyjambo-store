@@ -1,0 +1,38 @@
+{%- comment -%}
+  One cart line, shared by the cart drawer and the cart page.
+  Params: item, index (1-based line), scope ('drawer' or 'page', keeps input ids unique).
+{%- endcomment -%}
+<li class="cart-line" data-line="{{ index }}">
+  <a class="cart-line__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}
+      {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', width: 120, height: 120 }}
+    {%- else -%}
+      <img src="{{ 'jambo-symbol.svg' | asset_url }}" alt="" width="48" height="50" loading="lazy">
+    {%- endif -%}
+  </a>
+
+  <div class="cart-line__details">
+    <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+    {%- unless item.product.has_only_default_variant -%}
+      <p class="cart-line__meta">{{ item.variant.title | escape }}</p>
+    {%- endunless -%}
+    {%- for property in item.properties -%}
+      {%- assign first_char = property.first | slice: 0 -%}
+      {%- if property.last != blank and first_char != '_' -%}
+        <p class="cart-line__meta">{{ property.first | escape }}: {{ property.last | escape }}</p>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div class="cart-line__controls">
+      <div class="qty">
+        <button type="button" class="qty__button" data-qty-change="-1" data-line="{{ index }}" aria-label="{{ 'cart.decrease' | t: product: item.product.title | escape }}">&minus;</button>
+        <label class="visually-hidden" for="Qty-{{ scope }}-{{ index }}">{{ 'cart.quantity' | t }}</label>
+        <input class="qty__input" id="Qty-{{ scope }}-{{ index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-qty-input data-line="{{ index }}">
+        <button type="button" class="qty__button" data-qty-change="1" data-line="{{ index }}" aria-label="{{ 'cart.increase' | t: product: item.product.title | escape }}">+</button>
+      </div>
+      <a class="cart-line__remove" href="{{ item.url_to_remove }}" data-qty-remove data-line="{{ index }}">{{ 'cart.remove' | t }}</a>
+    </div>
+  </div>
+
+  <p class="cart-line__price">{{ item.final_line_price | money }}</p>
+</li>

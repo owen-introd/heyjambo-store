@@ -1,0 +1,221 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured_media = current_variant.featured_media | default: product.featured_media
+-%}
+<section class="product container" data-product-root data-section-id="{{ section.id }}">
+  <div class="product__media">
+    {%- if product.media.size > 0 -%}
+      <div class="product__stage">
+        {%- for media in product.media -%}
+          {%- liquid
+            assign is_active = false
+            if media.id == featured_media.id
+              assign is_active = true
+            endif
+            assign media_loading = 'lazy'
+            if forloop.first
+              assign media_loading = 'eager'
+            endif
+          -%}
+          <div class="product__media-item" data-media-id="{{ media.id }}"{% unless is_active %} hidden{% endunless %}>
+            {{ media.preview_image | image_url: width: 1400 | image_tag: loading: media_loading, widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 55vw, 100vw', alt: media.alt | default: product.title }}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- if product.media.size > 1 -%}
+        <ul class="product__thumbs" role="list">
+          {%- for media in product.media -%}
+            <li>
+              <button type="button" class="product__thumb" data-media-thumb="{{ media.id }}" aria-label="{{ 'product.show_image' | t: number: forloop.index }}" aria-pressed="{% if media.id == featured_media.id %}true{% else %}false{% endif %}">
+                {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 100, height: 100 }}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- else -%}
+      <div class="product__stage product__stage--empty">
+        <img src="{{ 'jambo-symbol.svg' | asset_url }}" alt="" width="120" height="125">
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.media_note != blank and product.media.size > 0 -%}
+      <p class="product__media-note">{{ section.settings.media_note | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="product__info">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'title' -%}
+          <h1 class="product__title" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+
+        {%- when 'price' -%}
+          <div class="product__price" {{ block.shopify_attributes }}>
+            {%- render 'price', variant: current_variant -%}
+          </div>
+
+        {%- when 'text' -%}
+          {%- if block.settings.text != blank -%}
+            <div class="product__text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- endif -%}
+
+        {%- when 'description' -%}
+          {%- if product.description != blank -%}
+            <div class="product__description rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+          {%- endif -%}
+
+        {%- when 'buy_buttons' -%}
+          {%- liquid
+            assign unavailable_label = block.settings.unavailable_label
+            if unavailable_label == blank
+              assign unavailable_label = 'product.coming_soon' | t
+            endif
+          -%}
+          <div class="product__buy" {{ block.shopify_attributes }}>
+            {%- form 'product', product, class: 'product-form', id: 'ProductForm' -%}
+              <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-input>
+
+              {%- unless product.has_only_default_variant -%}
+                {%- for option in product.options_with_values -%}
+                  <div class="field">
+                    <label class="field__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">{{ option.name | escape }}</label>
+                    <select class="field__input" id="Option-{{ section.id }}-{{ forloop.index0 }}" data-option-index="{{ forloop.index0 }}">
+                      {%- for value in option.values -%}
+                        <option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ value | escape }}</option>
+                      {%- endfor -%}
+                    </select>
+                  </div>
+                {%- endfor -%}
+              {%- endunless -%}
+
+              {%- if block.settings.show_personalization and product.tags contains 'personalized' -%}
+                <fieldset class="personalize">
+                  <legend class="personalize__legend">{{ 'product.personalize.legend' | t }}</legend>
+                  <div class="field">
+                    <label class="field__label" for="Personal-name-{{ section.id }}">{{ 'product.personalize.name' | t }}</label>
+                    <input class="field__input" id="Personal-name-{{ section.id }}" type="text" name="properties[Name on card]" maxlength="40" autocomplete="name" required>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="Personal-business-{{ section.id }}">{{ 'product.personalize.business' | t }}</label>
+                    <input class="field__input" id="Personal-business-{{ section.id }}" type="text" name="properties[Business name]" maxlength="40" autocomplete="organization">
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="Personal-title-{{ section.id }}">{{ 'product.personalize.title' | t }}</label>
+                    <input class="field__input" id="Personal-title-{{ section.id }}" type="text" name="properties[Title]" maxlength="40" autocomplete="organization-title">
+                  </div>
+                  {%- if block.settings.personalization_note != blank -%}
+                    <p class="personalize__note">{{ block.settings.personalization_note | escape }}</p>
+                  {%- endif -%}
+                </fieldset>
+              {%- endif -%}
+
+              <button
+                type="submit"
+                name="add"
+                class="btn btn--primary btn--large btn--block"
+                data-add-button
+                data-unavailable-label="{{ unavailable_label | escape }}"
+                {% unless current_variant.available %}disabled{% endunless %}
+              >
+                <span data-add-label>
+                  {%- if current_variant.available -%}
+                    {{ 'product.add_to_cart' | t }}
+                  {%- else -%}
+                    {{ unavailable_label | escape }}
+                  {%- endif -%}
+                </span>
+              </button>
+
+              {%- if block.settings.show_dynamic_checkout and current_variant.available -%}
+                {{ form | payment_button }}
+              {%- endif -%}
+            {%- endform -%}
+
+            {%- unless current_variant.available -%}
+              {%- if block.settings.unavailable_text != blank -%}
+                <p class="product__unavailable-note" data-unavailable-note>{{ block.settings.unavailable_text | escape }}</p>
+              {%- endif -%}
+            {%- endunless -%}
+          </div>
+
+        {%- when 'policies' -%}
+          {%- if shop.shipping_policy or shop.refund_policy -%}
+            <ul class="product__policies" role="list" {{ block.shopify_attributes }}>
+              {%- if shop.shipping_policy -%}<li><a href="{{ shop.shipping_policy.url }}">{{ 'product.shipping' | t }}</a></li>{%- endif -%}
+              {%- if shop.refund_policy -%}<li><a href="{{ shop.refund_policy.url }}">{{ 'product.returns' | t }}</a></li>{%- endif -%}
+            </ul>
+          {%- endif -%}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "media_note",
+      "label": "Note under images",
+      "info": "Keep this while the images are concept renders rather than photos of the finished product.",
+      "default": "Images are concept renders. The finished product may differ."
+    }
+  ],
+  "blocks": [
+    { "type": "title", "name": "Title", "limit": 1 },
+    { "type": "price", "name": "Price", "limit": 1 },
+    { "type": "description", "name": "Description", "limit": 1 },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [{ "type": "richtext", "id": "text", "label": "Text" }]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "unavailable_label",
+          "label": "Button label when it can't be bought",
+          "default": "Coming soon"
+        },
+        {
+          "type": "text",
+          "id": "unavailable_text",
+          "label": "Note when it can't be bought",
+          "default": "Not available to order yet. Join the list on our homepage to hear when it is."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_personalization",
+          "label": "Show personalization fields",
+          "info": "Shown only on products tagged \"personalized\".",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "personalization_note",
+          "label": "Personalization note",
+          "default": "We'll send you a preview to approve before anything is printed."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "Show express checkout buttons",
+          "info": "Turn on once payments are set up.",
+          "default": false
+        }
+      ]
+    },
+    { "type": "policies", "name": "Policy links", "limit": 1 }
+  ]
+}
+{% endschema %}

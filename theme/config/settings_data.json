@@ -1,0 +1,36 @@
+{
+  "current": {
+    "color_background": "#0A0A0A",
+    "color_surface": "#18181B",
+    "color_text": "#FFFFFF",
+    "color_muted": "#B8B8BC",
+    "color_border": "#333333",
+    "color_red": "#ED0925",
+    "color_green": "#009B36",
+    "color_action": "#D40820",
+    "color_action_text": "#FFFFFF",
+    "type_heading_font": "montserrat_n8",
+    "type_body_font": "inter_n4",
+    "radius_card": 16,
+    "radius_button": 40,
+    "show_free_shipping_bar": false,
+    "free_shipping_threshold": 0,
+    "legal_name": "HeyJambo Inc.",
+    "share_description": "Your World Starts With Hello. Smart NFC accessories and digital profiles from JAMBO."
+  },
+  "presets": {
+    "Default": {
+      "color_background": "#0A0A0A",
+      "color_surface": "#18181B",
+      "color_text": "#FFFFFF",
+      "color_muted": "#B8B8BC",
+      "color_border": "#333333",
+      "color_red": "#ED0925",
+      "color_green": "#009B36",
+      "color_action": "#D40820",
+      "color_action_text": "#FFFFFF",
+      "type_heading_font": "montserrat_n8",
+      "type_body_font": "inter_n4"
+    }
+  }
+}

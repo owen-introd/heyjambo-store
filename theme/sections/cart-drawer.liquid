@@ -1,0 +1,50 @@
+{%- comment -%}
+  Re-rendered through the Section Rendering API (`sections: 'cart-drawer'`) after every cart change;
+  assets/cart.js swaps the inner [data-cart-drawer-content] so the open state and focus survive.
+{%- endcomment -%}
+<div class="cart-drawer" data-cart-drawer hidden>
+  <div class="cart-drawer__overlay" data-cart-close></div>
+  <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1">
+    <div class="cart-drawer__content" data-cart-drawer-content>
+      <div class="cart-drawer__header">
+        <h2 class="cart-drawer__title" id="CartDrawerTitle">{{ 'cart.title' | t }}</h2>
+        <button type="button" class="icon-button" data-cart-close aria-label="{{ 'accessibility.close_cart' | t }}">
+          <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      {%- if cart.item_count > 0 -%}
+        {%- render 'free-shipping', cart: cart -%}
+        <div class="cart-drawer__body">
+          <ul class="cart-lines" role="list">
+            {%- for item in cart.items -%}
+              {%- render 'cart-line', item: item, index: forloop.index, scope: 'drawer' -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+        <div class="cart-drawer__footer">
+          <p class="cart-summary__row">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <strong>{{ cart.total_price | money_with_currency }}</strong>
+          </p>
+          <p class="cart-summary__note">{{ 'cart.taxes_shipping_note' | t }}</p>
+          <form action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout" class="btn btn--primary btn--block">{{ 'cart.checkout' | t }}</button>
+          </form>
+        </div>
+      {%- else -%}
+        <div class="cart-drawer__empty">
+          <p>{{ 'cart.empty' | t }}</p>
+          <a class="btn btn--secondary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

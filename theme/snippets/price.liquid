@@ -1,0 +1,8 @@
+{%- comment -%} Params: variant. assets/product.js updates [data-price] and [data-compare-price] when the variant changes. {%- endcomment -%}
+<div class="price">
+  <span class="visually-hidden">{{ 'product.sale_price' | t }}</span>
+  <span class="price__current" data-price>{{ variant.price | money }}</span>
+  <s class="price__compare" data-compare-price{% unless variant.compare_at_price > variant.price %} hidden{% endunless %}>
+    {%- if variant.compare_at_price > variant.price -%}{{ variant.compare_at_price | money }}{%- endif -%}
+  </s>
+</div>

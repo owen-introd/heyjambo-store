@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title", "settings": {} },
+        "price": { "type": "price", "settings": {} },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "unavailable_label": "Coming soon",
+            "unavailable_text": "Not available to order yet. Join the list on our homepage to hear when it is.",
+            "show_personalization": true,
+            "personalization_note": "We'll send you a preview to approve before anything is printed.",
+            "show_dynamic_checkout": false
+          }
+        },
+        "description": { "type": "description", "settings": {} },
+        "policies": { "type": "policies", "settings": {} }
+      },
+      "block_order": ["title", "price", "buy", "description", "policies"],
+      "settings": {
+        "media_note": "Images are concept renders. The finished product may differ."
+      }
+    },
+    "more": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "More ways to say hello.",
+        "text": "",
+        "collection": "shop",
+        "limit": 4,
+        "link_label": "View all"
+      }
+    }
+  },
+  "order": ["main", "more"]
+}

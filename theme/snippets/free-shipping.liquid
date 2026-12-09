@@ -1,0 +1,27 @@
+{%- comment -%}
+  Off by default. Shown only when the merchant has turned it on and set a threshold,
+  so the theme never advertises a free-shipping offer that isn't configured in Shopify.
+{%- endcomment -%}
+{%- if settings.show_free_shipping_bar and settings.free_shipping_threshold > 0 -%}
+  {%- liquid
+    assign threshold_cents = settings.free_shipping_threshold | times: 100
+    assign remaining = threshold_cents | minus: cart.total_price
+    assign progress = cart.total_price | times: 100 | divided_by: threshold_cents
+    if progress > 100
+      assign progress = 100
+    endif
+  -%}
+  <div class="shipping-progress">
+    <div class="shipping-progress__track" aria-hidden="true">
+      <span class="shipping-progress__fill" style="width: {{ progress }}%"></span>
+    </div>
+    <p class="shipping-progress__text">
+      {%- if remaining <= 0 -%}
+        {{ 'cart.free_shipping_unlocked' | t }}
+      {%- else -%}
+        {%- assign remaining_money = remaining | money -%}
+        {{ 'cart.free_shipping_remaining' | t: amount: remaining_money }}
+      {%- endif -%}
+    </p>
+  </div>
+{%- endif -%}
