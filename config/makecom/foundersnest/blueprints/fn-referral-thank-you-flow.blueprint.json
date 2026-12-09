@@ -1,0 +1,308 @@
+{
+  "name": "FN - Referral Thank-You Flow",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "__SET_REWARDFUL_WEBHOOK_AFTER_IMPORT__",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": -980,
+          "y": 0,
+          "name": "Rewardful Referral Converted"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariables",
+      "version": 1,
+      "mapper": {
+        "variables": [
+          {
+            "name": "referrer_email",
+            "value": "{{ifempty(1.referrer_email; ifempty(1.affiliate.email; \"\"))}}"
+          },
+          {
+            "name": "referred_email",
+            "value": "{{ifempty(1.referred_email; ifempty(1.customer.email; \"\"))}}"
+          },
+          {
+            "name": "commission_amount",
+            "value": "{{ifempty(1.commission_amount; ifempty(1.amount; 0))}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": -760,
+          "y": 0,
+          "name": "Normalize Referral Payload"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://track.customer.io/api/v1/customers/{{2.referrer_email}}/events",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Basic FN_CONFIG.CUSTOMERIO_TRACK_BASIC_AUTH"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"name\": \"Referral Converted\",\n  \"data\": {\n    \"referred_email\": \"{{2.referred_email}}\",\n    \"commission\": \"{{2.commission_amount}}\"\n  }\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -540,
+          "y": 0,
+          "name": "Customer.io Referral Event"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.notion.com/v1/databases/FN_CONFIG.NOTION_BUYERS_DATABASE_ID/query",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+          },
+          {
+            "name": "Notion-Version",
+            "value": "2022-06-28"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"filter\": {\n    \"property\": \"Email\",\n    \"email\": {\n      \"equals\": \"{{2.referrer_email}}\"\n    }\n  },\n  \"page_size\": 1\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -320,
+          "y": 0,
+          "name": "Find Referrer in Notion"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.notion.com/v1/pages/{{4.results[1].id}}",
+        "method": "patch",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+          },
+          {
+            "name": "Notion-Version",
+            "value": "2022-06-28"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"properties\": {\n    \"Referral Count\": {\n      \"number\": {{add(ifempty(4.results[1].properties.Referral Count.number; 0); 1)}}\n    }\n  }\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -100,
+          "y": 0,
+          "name": "Increment Referral Count"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.notion.com/v1/blocks/{{4.results[1].id}}/children",
+        "method": "patch",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+          },
+          {
+            "name": "Notion-Version",
+            "value": "2022-06-28"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"children\": [\n    {\n      \"object\": \"block\",\n      \"type\": \"paragraph\",\n      \"paragraph\": {\n        \"rich_text\": [\n          {\n            \"type\": \"text\",\n            \"text\": {\n              \"content\": \"Referral converted: {{2.referred_email}} | commission {{2.commission_amount}}\"\n            }\n          }\n        ]\n      }\n    }\n  ]\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": 120,
+          "y": 0,
+          "name": "Append Referral History Block"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "FN_CONFIG.SLACK_AFFILIATES_WEBHOOK_URL",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"text\": \":tada: {{2.referrer_email}} earned a referral! Commission: {{2.commission_amount}}\"\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": 340,
+          "y": 0,
+          "name": "Notify Affiliate Slack"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    }
+  }
+}

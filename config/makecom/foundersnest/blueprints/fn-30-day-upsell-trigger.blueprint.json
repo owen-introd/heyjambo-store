@@ -1,0 +1,259 @@
+{
+  "name": "FN - 30-Day Upsell Trigger",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.notion.com/v1/databases/FN_CONFIG.NOTION_BUYERS_DATABASE_ID/query",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+          },
+          {
+            "name": "Notion-Version",
+            "value": "2022-06-28"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"filter\": {\n    \"and\": [\n      {\n        \"property\": \"Purchase Date\",\n        \"date\": {\n          \"equals\": \"{{formatDate(addDays(now; -30); \\\"YYYY-MM-DD\\\")}}\"\n        }\n      },\n      {\n        \"property\": \"Status\",\n        \"select\": {\n          \"equals\": \"Active\"\n        }\n      },\n      {\n        \"property\": \"Upsell Sent\",\n        \"checkbox\": {\n          \"equals\": false\n        }\n      }\n    ]\n  },\n  \"page_size\": 100\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -820,
+          "y": 0,
+          "name": "Find 30-Day Buyers"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariables",
+      "version": 1,
+      "mapper": {
+        "variables": [
+          {
+            "name": "count",
+            "value": "{{length(1.results)}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": -600,
+          "y": 0,
+          "name": "Count Eligible Buyers"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "mapper": {
+        "array": "{{1.results}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": -380,
+          "y": 0,
+          "name": "Iterate Eligible Buyers"
+        }
+      },
+      "filter": {
+        "name": "Has Buyers",
+        "conditions": [
+          [
+            {
+              "a": "{{2.count}}",
+              "b": "0",
+              "o": "number:greater"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://track.customer.io/api/v1/customers/{{3.properties.Email.email}}/events",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Basic FN_CONFIG.CUSTOMERIO_TRACK_BASIC_AUTH"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"name\": \"Upsell Eligible\",\n  \"data\": {\n    \"days_since_purchase\": 30\n  }\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -160,
+          "y": 0,
+          "name": "Customer.io Upsell Event"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.notion.com/v1/pages/{{3.id}}",
+        "method": "patch",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+          },
+          {
+            "name": "Notion-Version",
+            "value": "2022-06-28"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"properties\": {\n    \"Upsell Sent\": {\n      \"checkbox\": true\n    },\n    \"Upsell Sent Date\": {\n      \"date\": {\n        \"start\": \"{{formatDate(now; \\\"YYYY-MM-DD\\\")}}\"\n      }\n    }\n  }\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": 60,
+          "y": 0,
+          "name": "Mark Upsell Sent in Notion"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "FN_CONFIG.SLACK_WEBHOOK_URL",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"text\": \":alarm_clock: {{2.count}} buyers hit 30-day upsell trigger today.\"\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": 280,
+          "y": 0,
+          "name": "Notify Sales Slack"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    }
+  }
+}

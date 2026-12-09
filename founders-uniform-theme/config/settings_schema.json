@@ -1,0 +1,106 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Founders Uniform",
+    "theme_version": "1.0.0",
+    "theme_author": "FoundersNest",
+    "theme_documentation_url": "https://shop.foundersnest.io",
+    "theme_support_url": "https://foundersnest.io"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "primary_background",
+        "label": "Primary background",
+        "default": "#0a0a0a"
+      },
+      {
+        "type": "color",
+        "id": "cream",
+        "label": "Cream",
+        "default": "#F5F0E8"
+      },
+      {
+        "type": "color",
+        "id": "gold_accent",
+        "label": "Gold accent",
+        "default": "#C9A24A"
+      },
+      {
+        "type": "color",
+        "id": "orange",
+        "label": "Orange",
+        "default": "#FF6A00"
+      },
+      {
+        "type": "color",
+        "id": "purple",
+        "label": "FoundersNest purple",
+        "default": "#9B30FF"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "text",
+        "id": "font_heading",
+        "label": "Heading font",
+        "default": "Inter"
+      },
+      {
+        "type": "text",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "Inter"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "cart_drawer_enabled",
+        "label": "Enable cart drawer",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "default": 75
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "instagram",
+        "label": "Instagram handle",
+        "default": "foundersnest"
+      },
+      {
+        "type": "text",
+        "id": "twitter",
+        "label": "X / Twitter handle",
+        "default": "foundersnest"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  }
+]

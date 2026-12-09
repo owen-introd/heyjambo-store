@@ -1,0 +1,99 @@
+{%- liquid
+  assign grid_collection = nil
+  if section.settings.collection != blank
+    assign grid_collection = section.settings.collection
+    if grid_collection == blank
+      assign grid_collection = collections[section.settings.collection]
+    endif
+  elsif collection
+    assign grid_collection = collection
+  elsif product and product.collections != blank
+    assign grid_collection = product.collections.first
+  else
+    assign grid_collection = collections.all
+  endif
+
+  assign products_limit = 12
+  if request.page_type == 'index'
+    assign products_limit = 6
+  endif
+-%}
+
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <div class="s-label">{{ section.settings.label }}</div>
+      <div class="s-title">{{ section.settings.title }}</div>
+    </div>
+    {% if section.settings.note != blank %}
+      <p class="products-header-note">{{ section.settings.note }}</p>
+    {% endif %}
+  </div>
+
+  {% if grid_collection != blank and grid_collection.products_count > 0 %}
+    <div class="products-grid" data-columns="{{ section.settings.products_per_row }}">
+      {% for product_item in grid_collection.products limit: products_limit %}
+        {% if product and product_item.id == product.id %}
+          {% continue %}
+        {% endif %}
+        {% render 'product-card', product: product_item, show_badge: section.settings.show_badges %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="product-grid__empty">
+      <p>No products are live in this collection yet.</p>
+      <a class="btn-outline" href="/collections/all">Shop all products</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Full Catalog"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "All Products"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Header note",
+      "default": "Gear built for the build phase — when the only relationship that matters is the one between you and the vision."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_per_row",
+      "label": "Products per row",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show badges",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product grid"
+    }
+  ]
+}
+{% endschema %}

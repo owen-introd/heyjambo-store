@@ -1,0 +1,53 @@
+<div class="page-section">
+  <div class="section-inner" style="max-width:860px">
+    <a href="/account" style="font-family:var(--fc);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:inline-block;margin-bottom:24px">← Back to Account</a>
+    <span class="s-label" style="display:block;margin-bottom:8px">Addresses</span>
+    <div class="s-title" style="margin-bottom:40px">Your Addresses</div>
+
+    <div style="margin-bottom:32px">
+      <div style="font-family:var(--fc);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--black);margin-bottom:16px">Add New Address</div>
+      {% form 'customer_address', customer.new_address %}
+        {% assign inp = 'width:100%;border:1px solid var(--border);padding:12px 14px;font-family:var(--fn);font-size:13px;outline:none;background:var(--cream);transition:border-color .2s;margin-bottom:12px' %}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <input type="text" name="address[first_name]" placeholder="First Name" style="{{ inp }}">
+          <input type="text" name="address[last_name]" placeholder="Last Name" style="{{ inp }}">
+        </div>
+        <input type="text" name="address[address1]" placeholder="Address" style="{{ inp }}">
+        <input type="text" name="address[address2]" placeholder="Apartment, suite, etc. (optional)" style="{{ inp }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <input type="text" name="address[city]" placeholder="City" style="{{ inp }}">
+          <input type="text" name="address[province]" placeholder="State / Province" style="{{ inp }}">
+          <input type="text" name="address[zip]" placeholder="ZIP / Postal" style="{{ inp }}">
+        </div>
+        <input type="text" name="address[country]" placeholder="Country" style="{{ inp }}">
+        <button type="submit" class="btn btn--primary" style="margin-top:4px">Add Address</button>
+      {% endform %}
+    </div>
+
+    {% if customer.addresses.size > 0 %}
+      <div style="font-family:var(--fc);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--black);margin-bottom:16px">Saved Addresses</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
+        {% for address in customer.addresses %}
+          <div style="background:var(--cream);padding:24px;border:1px solid var(--border);position:relative{% if address == customer.default_address %};border-top:3px solid var(--gold){% endif %}">
+            {% if address == customer.default_address %}
+              <span style="position:absolute;top:12px;right:12px;font-family:var(--fc);font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--white);padding:3px 8px">Default</span>
+            {% endif %}
+            <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px">{{ address | format_address }}</div>
+            <div style="display:flex;gap:10px">
+              <a href="#" onclick="document.getElementById('edit-{{ address.id }}').style.display='block';return false"
+                style="font-family:var(--fc);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:underline">Edit</a>
+              {% form 'customer_address', address %}
+                <input type="hidden" name="_method" value="delete">
+                <button type="submit" style="background:transparent;border:none;font-family:var(--fc);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c0392b;text-decoration:underline;cursor:pointer">Delete</button>
+              {% endform %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Addresses", "settings": [] }
+{% endschema %}

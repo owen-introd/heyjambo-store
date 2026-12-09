@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <title>{{ page_title }}{% if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif %}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  {{ content_for_header }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="template-{{ template.name }}{% if template.suffix %}-{{ template.suffix }}{% endif %}">
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+  <main id="main-content" role="main">{{ content_for_layout }}</main>
+  {% section 'footer' %}
+  <div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer__overlay" onclick="FU.closeCart()"></div>
+    <div class="cart-drawer__inner">
+      <div class="cart-drawer__header">
+        <span class="cart-drawer__title">Your Cart</span>
+        <button class="cart-drawer__close" onclick="FU.closeCart()" aria-label="Close">✕</button>
+      </div>
+      <div class="cart-drawer__body" id="cart-drawer-body"></div>
+      <div class="cart-drawer__footer" id="cart-drawer-footer"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  {{ 'theme.js' | asset_url | script_tag }}
+</body>
+</html>

@@ -1,0 +1,67 @@
+<div class="page-section">
+  <div class="section-inner" style="max-width:800px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:40px">
+      <div>
+        <span class="s-label" style="display:block;margin-bottom:8px">Account</span>
+        <div class="s-title" style="margin-bottom:0">Your Addresses</div>
+      </div>
+      <a href="{{ routes.account_url }}" class="btn btn--outline">← Back to Account</a>
+    </div>
+
+    {% for address in customer.addresses %}
+      <div style="background:var(--cream);padding:28px;border-top:{% if address == customer.default_address %}3px solid var(--gold){% else %}1px solid var(--border){% endif %};margin-bottom:16px;position:relative">
+        {% if address == customer.default_address %}
+          <span style="position:absolute;top:12px;right:12px;font-family:var(--fc);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--white);padding:3px 10px">Default</span>
+        {% endif %}
+        <strong style="font-family:var(--fc);font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--black);display:block;margin-bottom:8px">{{ address.name }}</strong>
+        <p style="font-size:13px;color:var(--muted);line-height:1.8">
+          {{ address.address1 }}{% if address.address2 != blank %}, {{ address.address2 }}{% endif %}<br>
+          {{ address.city }}, {{ address.province }} {{ address.zip }}<br>
+          {{ address.country }}
+        </p>
+        <div style="display:flex;gap:12px;margin-top:16px">
+          <a href="#" onclick="showEditForm('{{ address.id }}')" class="btn btn--outline" style="padding:8px 16px;font-size:10px">Edit</a>
+          {% form 'customer_address', address %}
+            <input type="hidden" name="_method" value="delete">
+            <button type="submit" style="font-family:var(--fc);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:transparent;border:1px solid var(--border);padding:8px 16px;cursor:pointer;color:var(--muted);transition:all .2s"
+              onmouseover="this.style.borderColor='#c0392b';this.style.color='#c0392b'"
+              onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'"
+              onclick="return confirm('Remove this address?')">Remove</button>
+          {% endform %}
+        </div>
+      </div>
+    {% endfor %}
+
+    <div style="margin-top:32px;border-top:1px solid var(--border);padding-top:32px">
+      <div style="font-family:var(--fc);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--black);margin-bottom:24px">Add New Address</div>
+      {% form 'customer_address', customer.new_address %}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          {% assign fields = 'first_name,last_name,address1,address2,city,country,province,zip,phone' | split: ',' %}
+          {% assign labels = 'First Name,Last Name,Address,Apartment / Suite,City,Country,State / Province,ZIP / Postal Code,Phone' | split: ',' %}
+          {% for field in fields %}
+            <div{% if field == 'address1' or field == 'address2' %} style="grid-column:span 2"{% endif %}>
+              <label style="font-family:var(--fc);font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px">{{ labels[forloop.index0] }}</label>
+              {% if field == 'country' %}
+                {{ all_country_option_tags }}
+              {% elsif field == 'province' %}
+                <input type="text" name="address[{{ field }}]"
+                  style="width:100%;border:1px solid var(--border);padding:12px 16px;font-family:var(--fn);font-size:13px;outline:none;background:var(--white)">
+              {% else %}
+                <input type="text" name="address[{{ field }}]"
+                  style="width:100%;border:1px solid var(--border);padding:12px 16px;font-family:var(--fn);font-size:13px;outline:none;background:var(--white)"
+                  onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+        <div style="margin-top:20px;display:flex;gap:12px;align-items:center">
+          <label style="display:flex;align-items:center;gap:8px;font-family:var(--fc);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer">
+            <input type="checkbox" name="address[default]" value="1" style="accent-color:var(--gold)">
+            Set as default
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary" style="margin-top:20px">Add Address</button>
+      {% endform %}
+    </div>
+  </div>
+</div>

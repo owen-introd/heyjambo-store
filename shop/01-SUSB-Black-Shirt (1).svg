@@ -1,0 +1,104 @@
+<svg width="4500" height="5400" viewBox="0 0 4500 5400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="grain-black" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="blended"/>
+      <feComposite in="blended" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="distress">
+      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="4" result="turbulence"/>
+      <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- TRANSPARENT BACKGROUND -->
+
+  <!-- ── ARCH: SINGLE UNTIL ── -->
+  <!-- Simulated arch via individual letter positioning -->
+  <g filter="url(#grain-black)">
+
+    <!-- SINGLE UNTIL - arched top text -->
+    <text
+      x="2250" y="920"
+      text-anchor="middle"
+      font-family="Arial Black, Arial, Helvetica, sans-serif"
+      font-weight="900"
+      font-size="310"
+      fill="#F0EAD6"
+      letter-spacing="18"
+      transform="scale(1, 1.08)"
+    >SINGLE UNTIL</text>
+
+    <!-- SERIES B - dominant center -->
+    <text
+      x="2250" y="1540"
+      text-anchor="middle"
+      font-family="Arial Black, Arial, Helvetica, sans-serif"
+      font-weight="900"
+      font-size="520"
+      fill="#F0EAD6"
+      letter-spacing="12"
+      transform="scale(1, 1.05)"
+    >SERIES B</text>
+
+  </g>
+
+  <!-- DIVIDER LINE -->
+  <line x1="1100" y1="1680" x2="3400" y2="1680" stroke="#F0EAD6" stroke-width="6" opacity="0.85"/>
+
+  <!-- TAGLINE: Grind Now • Love Later -->
+  <text
+    x="2250" y="1800"
+    text-anchor="middle"
+    font-family="Arial, Helvetica, sans-serif"
+    font-weight="700"
+    font-size="130"
+    fill="#F0EAD6"
+    letter-spacing="8"
+    opacity="0.9"
+  >Grind Now  •  Love Later</text>
+
+  <!-- ROCKET ILLUSTRATION -->
+  <g transform="translate(2250, 2220)">
+    <!-- Motion lines left -->
+    <line x1="-260" y1="60" x2="-130" y2="60" stroke="#F0EAD6" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+    <line x1="-240" y1="100" x2="-110" y2="100" stroke="#F0EAD6" stroke-width="7" stroke-linecap="round" opacity="0.4"/>
+    <!-- Motion lines right -->
+    <line x1="130" y1="60" x2="260" y2="60" stroke="#F0EAD6" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+    <line x1="110" y1="100" x2="240" y2="100" stroke="#F0EAD6" stroke-width="7" stroke-linecap="round" opacity="0.4"/>
+
+    <!-- Rocket body -->
+    <ellipse cx="0" cy="-20" rx="62" ry="110" fill="#F0EAD6"/>
+    <!-- Rocket nose cone -->
+    <ellipse cx="0" cy="-118" rx="50" ry="28" fill="#D4C9A8"/>
+    <!-- Rocket window -->
+    <circle cx="0" cy="-15" r="26" fill="#1a1a1a" stroke="#D4C9A8" stroke-width="5"/>
+    <circle cx="0" cy="-15" r="14" fill="#333"/>
+    <!-- Rocket fins left -->
+    <path d="M -62 50 L -110 110 L -62 90 Z" fill="#D4C9A8"/>
+    <!-- Rocket fins right -->
+    <path d="M 62 50 L 110 110 L 62 90 Z" fill="#D4C9A8"/>
+    <!-- Bottom nozzle -->
+    <rect x="-22" y="85" width="44" height="22" rx="4" fill="#bbb"/>
+    <!-- Flame outer -->
+    <path d="M -38 108 C -30 145 -10 170 0 200 C 10 170 30 145 38 108 Z" fill="#FF6A00"/>
+    <!-- Flame inner -->
+    <path d="M -22 108 C -15 138 -5 158 0 178 C 5 158 15 138 22 108 Z" fill="#FFD700"/>
+    <!-- Flame core -->
+    <path d="M -10 108 C -5 128 0 148 0 160 C 0 148 5 128 10 108 Z" fill="#FFF5C0"/>
+  </g>
+
+  <!-- BOTTOM TEXT: No Time for Feelings -->
+  <text
+    x="2250" y="2680"
+    text-anchor="middle"
+    font-family="Arial, Helvetica, sans-serif"
+    font-weight="600"
+    font-size="130"
+    fill="#F0EAD6"
+    letter-spacing="8"
+    opacity="0.85"
+  >No Time for Feelings</text>
+
+</svg>

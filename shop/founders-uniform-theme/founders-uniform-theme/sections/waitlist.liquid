@@ -1,0 +1,34 @@
+<section class="waitlist-section" id="waitlist">
+  <div class="waitlist__inner">
+    <span class="s-label reveal">{{ section.settings.label }}</span>
+    <div class="s-title reveal">{{ section.settings.title }}</div>
+    <p class="waitlist__desc reveal">{{ section.settings.description }}</p>
+    <form class="waitlist__form reveal" onsubmit="FU_waitlist(event)">
+      <input type="email" class="waitlist__input" placeholder="{{ section.settings.placeholder }}" required>
+      <button type="submit" class="waitlist__submit">{{ section.settings.button_text }}</button>
+    </form>
+  </div>
+</section>
+<script>
+function FU_waitlist(e){
+  e.preventDefault();
+  var btn=e.target.querySelector('.waitlist__submit');
+  var orig=btn.textContent;
+  btn.textContent="You're In! 🎉";btn.style.background='#22c55e';
+  setTimeout(()=>{btn.textContent=orig;btn.style.background='';e.target.reset();},3000);
+}
+</script>
+
+{% schema %}
+{
+  "name": "Waitlist",
+  "settings": [
+    {"type": "text", "id": "label", "label": "Label", "default": "Drop 002 Coming Soon"},
+    {"type": "text", "id": "title", "label": "Title", "default": "Get Early Access"},
+    {"type": "text", "id": "description", "label": "Description", "default": "Join the FoundersNest list. Early access, exclusive pricing, and first dibs on limited runs before they go public."},
+    {"type": "text", "id": "placeholder", "label": "Input placeholder", "default": "your@startup.com"},
+    {"type": "text", "id": "button_text", "label": "Button text", "default": "I'm In 🚀"}
+  ],
+  "presets": [{"name": "Waitlist"}]
+}
+{% endschema %}

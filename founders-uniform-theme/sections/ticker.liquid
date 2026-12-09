@@ -1,0 +1,24 @@
+<section class="ticker" aria-label="Brand ticker">
+  <div class="ticker-inner">
+    {{ section.settings.text }}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ticker",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Ticker text",
+      "default": "NO TIME FOR FEELINGS • GRIND NOW • LOVE LATER • BUILD • SHIP • REPEAT • PRE-SERIES B ERA • SINGLE UNTIL SERIES B • FOUNDERS UNIFORM • DROP 001 • NO TIME FOR FEELINGS • GRIND NOW • LOVE LATER • BUILD • SHIP • REPEAT • PRE-SERIES B ERA • SINGLE UNTIL SERIES B • FOUNDERS UNIFORM • DROP 001"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ticker"
+    }
+  ]
+}
+{% endschema %}

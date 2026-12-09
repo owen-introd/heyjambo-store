@@ -1,0 +1,65 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__top">
+    <div>
+      <div class="footer-brand__logo">
+        {{ section.settings.logo_text | split: ' ' | first }}<span>{{ section.settings.logo_text | split: ' ' | last }}</span>
+      </div>
+      <div class="footer-brand__tagline">{{ section.settings.logo_sub }}</div>
+      <p class="footer-brand__desc">{{ section.settings.description }}</p>
+    </div>
+    {% for block in section.blocks %}
+      {% if block.type == 'menu' %}
+        <div {{ block.shopify_attributes }}>
+          <div class="footer-col__title">{{ block.settings.title }}</div>
+          <div class="footer-col__links">
+            {% for link in linklists[block.settings.menu].links %}
+              <a href="{{ link.url }}" class="footer-col__link">{{ link.title }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="site-footer__bottom">
+    <p class="footer-copy">{{ section.settings.copyright }}</p>
+    <div class="footer-payments">
+      <span class="payment-icon">VISA</span>
+      <span class="payment-icon">MC</span>
+      <span class="payment-icon">AMEX</span>
+      <span class="payment-icon">PAYPAL</span>
+      <span class="payment-icon">SHOP PAY</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {"type": "text", "id": "logo_text", "label": "Logo text", "default": "FoundersNest"},
+    {"type": "text", "id": "logo_sub", "label": "Logo subtitle", "default": "Founders Uniform® · A FoundersNest Brand · EST. 2025"},
+    {"type": "text", "id": "description", "label": "Brand description", "default": "Gear for the pre-exit era. Built for founders who show up before 6am and ship before midnight."},
+    {"type": "text", "id": "copyright", "label": "Copyright text", "default": "© 2026 Founders Uniform® · shop.foundersnest.io · Build. Ship. Repeat."}
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Footer Menu",
+      "settings": [
+        {"type": "text", "id": "title", "label": "Column title", "default": "Shop"},
+        {"type": "link_list", "id": "menu", "label": "Menu"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        {"type": "menu", "settings": {"title": "Shop"}},
+        {"type": "menu", "settings": {"title": "Help"}},
+        {"type": "menu", "settings": {"title": "Brand"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

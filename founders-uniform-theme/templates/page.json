@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-content",
+      "settings": {
+        "show_title": true,
+        "narrow_width": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

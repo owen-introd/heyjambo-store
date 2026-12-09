@@ -1,0 +1,185 @@
+{
+  "name": "FN - Weekly Grant Radar Newsletter Broadcast",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.notion.com/v1/databases/FN_CONFIG.NOTION_BUYERS_DATABASE_ID/query",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+          },
+          {
+            "name": "Notion-Version",
+            "value": "2022-06-28"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"filter\": {\n    \"and\": [\n      {\n        \"property\": \"Status\",\n        \"select\": {\n          \"equals\": \"Active\"\n        }\n      },\n      {\n        \"property\": \"Tags\",\n        \"multi_select\": {\n          \"contains\": \"playbook-buyer\"\n        }\n      }\n    ]\n  },\n  \"page_size\": 100\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -720,
+          "y": 0,
+          "name": "Fetch Active Buyers"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariables",
+      "version": 1,
+      "mapper": {
+        "variables": [
+          {
+            "name": "subscriber_count",
+            "value": "{{length(1.results)}}"
+          },
+          {
+            "name": "send_at_ct",
+            "value": "{{formatDate(addDays(now; 1); \"YYYY-MM-DD\")}}T09:00:00 America/Chicago"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": -500,
+          "y": 0,
+          "name": "Count Subscribers"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.customer.io/v1/campaigns/FN_CONFIG.CUSTOMERIO_GRANT_RADAR_CAMPAIGN_ID/triggers",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.CUSTOMERIO_APP_BEARER"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"data\": {\n    \"segment_tag\": \"playbook-buyer\",\n    \"subscriber_count\": \"{{2.subscriber_count}}\",\n    \"requested_send_window\": \"{{2.send_at_ct}}\"\n  }\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -280,
+          "y": 0,
+          "name": "Trigger Grant Radar Campaign"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "FN_CONFIG.SLACK_CONTENT_WEBHOOK_URL",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"text\": \":newspaper: Grant Radar queued for Tuesday 9am CT. {{2.subscriber_count}} subscribers in segment.\"\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -60,
+          "y": 0,
+          "name": "Notify Content Slack"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    }
+  }
+}

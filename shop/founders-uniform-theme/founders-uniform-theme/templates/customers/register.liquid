@@ -1,0 +1,45 @@
+{% form 'create_customer' %}
+  <div class="page-section" style="min-height:70vh;display:flex;align-items:center;justify-content:center">
+    <div style="width:100%;max-width:440px">
+      <span class="s-label" style="display:block;margin-bottom:10px">Join the Uniform</span>
+      <div class="s-title" style="margin-bottom:32px">Create Account</div>
+
+      {% if form.errors %}
+        <div style="background:#fff0f0;border:1px solid #ffcccc;border-left:3px solid #c0392b;padding:14px 16px;margin-bottom:24px;font-family:var(--fc);font-size:11px;color:#c0392b;letter-spacing:.06em">
+          {{ form.errors | default_errors }}
+        </div>
+      {% endif %}
+
+      {% assign input_style = 'width:100%;border:1px solid var(--border);padding:13px 16px;font-family:var(--fn);font-size:14px;outline:none;background:var(--white);transition:border-color .2s' %}
+      {% assign label_style = 'font-family:var(--fc);font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px' %}
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+        <div>
+          <label style="{{ label_style }}">First Name</label>
+          <input type="text" name="customer[first_name]" autocomplete="given-name" style="{{ input_style }}"
+            onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+        <div>
+          <label style="{{ label_style }}">Last Name</label>
+          <input type="text" name="customer[last_name]" autocomplete="family-name" style="{{ input_style }}"
+            onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+      </div>
+      <div style="margin-bottom:16px">
+        <label style="{{ label_style }}">Email</label>
+        <input type="email" name="customer[email]" autocomplete="email" style="{{ input_style }}"
+          onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+      <div style="margin-bottom:28px">
+        <label style="{{ label_style }}">Password</label>
+        <input type="password" name="customer[password]" autocomplete="new-password" style="{{ input_style }}"
+          onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full btn--lg" style="margin-bottom:14px">Create Account</button>
+      <div style="text-align:center">
+        <a href="{{ routes.account_login_url }}" style="font-family:var(--fc);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Already have an account? Sign In</a>
+      </div>
+    </div>
+  </div>
+{% endform %}

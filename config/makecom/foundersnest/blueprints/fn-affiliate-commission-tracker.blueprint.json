@@ -1,0 +1,200 @@
+{
+  "name": "FN - Affiliate Commission Tracker",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "__SET_AFFILIATE_WEBHOOK_AFTER_IMPORT__",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": -820,
+          "y": 0,
+          "name": "Affiliate Commission Intake"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariables",
+      "version": 1,
+      "mapper": {
+        "variables": [
+          {
+            "name": "affiliate_id",
+            "value": "{{1.affiliate_id}}"
+          },
+          {
+            "name": "buyer_email",
+            "value": "{{1.buyer_email}}"
+          },
+          {
+            "name": "sale_id",
+            "value": "{{1.sale_id}}"
+          },
+          {
+            "name": "purchase_price",
+            "value": "{{1.purchase_price}}"
+          },
+          {
+            "name": "currency",
+            "value": "{{ifempty(1.currency; \"USD\")}}"
+          },
+          {
+            "name": "created_at",
+            "value": "{{ifempty(1.created_at; formatDate(now; \"YYYY-MM-DDTHH:mm:ssZ\"))}}"
+          },
+          {
+            "name": "commission",
+            "value": "{{round(mul(1.purchase_price; 0.25); 2)}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": -580,
+          "y": 0,
+          "name": "Calculate Commission"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.rewardful.com/v1/conversions",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.REWARDFUL_API_KEY"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"affiliate_id\": \"{{2.affiliate_id}}\",\n  \"amount\": \"{{2.commission}}\",\n  \"sale_id\": \"{{2.sale_id}}\",\n  \"customer_email\": \"{{2.buyer_email}}\"\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -340,
+          "y": 0,
+          "name": "Rewardful Conversion API"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": "__GOOGLE_SHEETS_CONNECTION__"
+      },
+      "mapper": {
+        "spreadsheetId": "FN_CONFIG.GOOGLE_SHEETS_SPREADSHEET_ID",
+        "sheetName": "Affiliates",
+        "valueInputOption": "USER_ENTERED",
+        "insertDataOption": "INSERT_ROWS",
+        "values": [
+          "{{formatDate(parseDate(2.created_at); \"MM/DD/YYYY HH:mm\")}}",
+          "{{2.affiliate_id}}",
+          "{{2.buyer_email}}",
+          "{{2.sale_id}}",
+          "{{2.purchase_price}}",
+          "{{2.commission}}"
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": -100,
+          "y": 0,
+          "name": "Append Affiliate Log"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "FN_CONFIG.SLACK_AFFILIATES_WEBHOOK_URL",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"text\": \":handshake: Affiliate sale! {{2.affiliate_id}} earned {{2.currency}}{{2.commission}} from {{2.buyer_email}}\"\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": 140,
+          "y": 0,
+          "name": "Notify Affiliate Slack"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    }
+  }
+}

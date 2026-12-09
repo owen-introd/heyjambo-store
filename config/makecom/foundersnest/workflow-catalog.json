@@ -1,0 +1,529 @@
+{
+  "generatedAt": "2026-03-26T04:13:57.249Z",
+  "workflows": [
+    {
+      "id": "playbook-purchase-delivery",
+      "title": "Playbook Purchase Delivery",
+      "category": "playbook",
+      "owner": "supabase",
+      "status": "live",
+      "messageSlug": "playbook_welcome_delivery",
+      "triggerType": "event",
+      "steps": [
+        {
+          "label": "Immediate welcome and delivery",
+          "templatePath": "templates/emails/01-welcome-delivery.html",
+          "envVar": "CUSTOMERIO_TMPL_PLAYBOOK_WELCOME",
+          "triggerEvent": "purchase_completed",
+          "notes": "Sent directly from stripe-webhook after checkout clears."
+        }
+      ],
+      "triggerEvent": "purchase_completed",
+      "notes": "Canonical post-purchase send path already live in Customer.io."
+    },
+    {
+      "id": "playbook-onboarding-sequence",
+      "title": "Playbook Onboarding Sequence",
+      "category": "playbook",
+      "owner": "github_actions",
+      "status": "live",
+      "messageSlug": "playbook_onboarding_sequence",
+      "triggerType": "delay",
+      "steps": [
+        {
+          "label": "Day 1 onboarding",
+          "templatePath": "templates/emails/02-onboarding-day1.html",
+          "envVar": "CUSTOMERIO_TMPL_PLAYBOOK_ONBOARDING_D1",
+          "triggerEvent": "playbook_onboarding_day_1",
+          "delayHours": 24
+        },
+        {
+          "label": "Day 3 onboarding",
+          "templatePath": "templates/emails/03-onboarding-day3.html",
+          "envVar": "CUSTOMERIO_TMPL_PLAYBOOK_ONBOARDING_D3",
+          "triggerEvent": "playbook_onboarding_day_3",
+          "delayHours": 72
+        },
+        {
+          "label": "Day 7 upsell",
+          "templatePath": "templates/emails/04-onboarding-day7-upsell.html",
+          "envVar": "CUSTOMERIO_TMPL_PLAYBOOK_ONBOARDING_D7",
+          "triggerEvent": "playbook_onboarding_day_7",
+          "delayHours": 168
+        },
+        {
+          "label": "Day 30 follow-up",
+          "templatePath": "templates/emails/05-day30-followup.html",
+          "envVar": "CUSTOMERIO_TMPL_PLAYBOOK_FOLLOWUP_D30",
+          "triggerEvent": "playbook_followup_day_30",
+          "delayHours": 720
+        }
+      ],
+      "triggerEvent": "purchase_completed",
+      "notes": "Driven by jobs/lifecycleMessaging.ts and scheduled in GitHub Actions."
+    },
+    {
+      "id": "grant-radar-weekly-digest",
+      "title": "Grant Radar Weekly Digest",
+      "category": "content",
+      "owner": "github_actions",
+      "status": "live",
+      "messageSlug": "grant_radar_weekly_digest",
+      "triggerType": "schedule",
+      "steps": [
+        {
+          "label": "Weekly digest email",
+          "templatePath": "templates/emails/06-grant-radar-newsletter.html",
+          "envVar": "CUSTOMERIO_TMPL_GRANT_RADAR_NEWSLETTER",
+          "triggerEvent": "weekly_digest_ready"
+        }
+      ],
+      "schedule": "Every Monday via jobs/weeklyDigest.ts",
+      "triggerEvent": "weekly_digest_ready"
+    },
+    {
+      "id": "referral-program-invite",
+      "title": "Referral Program Invite",
+      "category": "referral",
+      "owner": "supabase",
+      "status": "live",
+      "messageSlug": "referral_program_invite",
+      "triggerType": "event",
+      "steps": [
+        {
+          "label": "Direct referral invite",
+          "templatePath": "templates/emails/07-referral-program-invite.html",
+          "envVar": "CUSTOMERIO_TMPL_REFERRAL_INVITE",
+          "triggerEvent": "affiliate_invite_requested"
+        }
+      ],
+      "triggerEvent": "affiliate_invite_requested",
+      "notes": "Triggered through messaging-bus direct transactional sends."
+    },
+    {
+      "id": "playbook-growth-promos",
+      "title": "Playbook Growth Promos",
+      "category": "growth",
+      "owner": "customerio",
+      "status": "needs_segment",
+      "messageSlug": "playbook_growth_promos",
+      "triggerType": "segment",
+      "steps": [
+        {
+          "label": "Paid playbook promo",
+          "templatePath": "templates/emails/Playbook & Template Store Emails/FoundersNest-P1a-Playbook-Promo-29-Purchase.html"
+        },
+        {
+          "label": "Free membership promo",
+          "templatePath": "templates/emails/Playbook & Template Store Emails/FoundersNest-P1b-Playbook-Promo-Free-Membership.html"
+        }
+      ],
+      "notes": "Use Customer.io segments and journeys after free-vs-paid audience traits are normalized."
+    },
+    {
+      "id": "application-submitted-followup",
+      "title": "Application Submitted Follow-up",
+      "category": "product",
+      "owner": "make",
+      "status": "needs_event",
+      "messageSlug": "application_submitted_followup",
+      "triggerType": "event",
+      "steps": [
+        {
+          "label": "Application submitted confirmation",
+          "templatePath": "templates/emails/Playbook & Template Store Emails/FoundersNest-PS4-Application-Submitted.html",
+          "triggerEvent": "application_submitted"
+        }
+      ],
+      "triggerEvent": "application_submitted",
+      "scenarioId": "fn-growth-nurture-and-application",
+      "notes": "Template is ready, but the product event still needs to be emitted into the lifecycle bus."
+    },
+    {
+      "id": "founder-winback-sequence",
+      "title": "Founder Win-back Sequence",
+      "category": "lifecycle",
+      "owner": "make",
+      "status": "ready",
+      "messageSlug": "founder_winback_sequence",
+      "triggerType": "delay",
+      "steps": [
+        {
+          "label": "Dormant founder nudge",
+          "templatePath": "templates/emails/Playbook & Template Store Emails/FoundersNest-PS6-Reengagement-Dormant.html",
+          "triggerEvent": "user_inactive",
+          "delayHours": 24
+        },
+        {
+          "label": "7-day soft check-in",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB1-7Day-Soft-Checkin.html",
+          "triggerEvent": "user_inactive",
+          "delayHours": 168
+        },
+        {
+          "label": "14-day what you missed",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB2-14Day-What-You-Missed.html",
+          "triggerEvent": "user_inactive",
+          "delayHours": 336
+        },
+        {
+          "label": "21-day personal outreach",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB3-21Day-Personal-Outreach.html",
+          "triggerEvent": "user_inactive",
+          "delayHours": 504
+        },
+        {
+          "label": "30-day expiring opportunities",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB4-30Day-Expiring-Opps.html",
+          "triggerEvent": "user_inactive",
+          "delayHours": 720
+        },
+        {
+          "label": "30-day competitor framing",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB5-30Day-Competitor-Framing.html",
+          "triggerEvent": "user_inactive",
+          "delayHours": 732
+        },
+        {
+          "label": "45-day exclusive offer",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB6-45Day-Exclusive-Offer.html",
+          "triggerEvent": "user_inactive",
+          "delayHours": 1080
+        },
+        {
+          "label": "45-day Telegram reconnect",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB7-45Day-Telegram-Reconnect.html",
+          "triggerEvent": "user_inactive",
+          "delayHours": 1092
+        },
+        {
+          "label": "60-day pause or leave",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB8-60Day-Pause-or-Leave.html",
+          "triggerEvent": "user_inactive",
+          "delayHours": 1440
+        },
+        {
+          "label": "75-day final goodbye",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB9-75Day-Final-Goodbye.html",
+          "triggerEvent": "user_inactive",
+          "delayHours": 1800
+        }
+      ],
+      "triggerEvent": "user_inactive",
+      "scenarioId": "fn-founder-winback-lifecycle",
+      "notes": "The repo already emits user_inactive; Make should own the long-tail delay tree."
+    },
+    {
+      "id": "post-cancel-winback-sequence",
+      "title": "Post-cancel Win-back Sequence",
+      "category": "billing",
+      "owner": "make",
+      "status": "ready",
+      "messageSlug": "post_cancel_winback_sequence",
+      "triggerType": "delay",
+      "steps": [
+        {
+          "label": "Post-cancel day 3 check-in",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB10-Post-Cancel-Day3-Checkin.html",
+          "triggerEvent": "user_cancelled",
+          "delayHours": 72
+        },
+        {
+          "label": "Post-cancel day 14 win-back",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB11-Post-Cancel-Day14-Winback.html",
+          "triggerEvent": "user_cancelled",
+          "delayHours": 336
+        },
+        {
+          "label": "Post-cancel day 30 final",
+          "templatePath": "templates/emails/Win-back & Re-engagement/FoundersNest-WB12-Post-Cancel-Day30-Final.html",
+          "triggerEvent": "user_cancelled",
+          "delayHours": 720
+        }
+      ],
+      "triggerEvent": "user_cancelled",
+      "scenarioId": "fn-founder-winback-lifecycle"
+    },
+    {
+      "id": "referral-growth-loop",
+      "title": "Referral Growth Loop",
+      "category": "referral",
+      "owner": "make",
+      "status": "ready",
+      "messageSlug": "referral_growth_loop",
+      "triggerType": "delay",
+      "steps": [
+        {
+          "label": "Referral invite",
+          "templatePath": "templates/emails/Viral & Referral Emails/FoundersNest-R1-Referral-Program-Invite.html",
+          "triggerEvent": "affiliate_invite_requested"
+        },
+        {
+          "label": "Friend pending activation",
+          "templatePath": "templates/emails/Viral & Referral Emails/FoundersNest-R2-Friend-Pending-Activation.html",
+          "triggerEvent": "affiliate_invite_requested",
+          "delayHours": 72
+        },
+        {
+          "label": "Referral activated reward",
+          "templatePath": "templates/emails/Viral & Referral Emails/FoundersNest-R3-Referral-Activated-Reward.html",
+          "triggerEvent": "affiliate_sale_recorded"
+        },
+        {
+          "label": "Referral reshare nudge",
+          "templatePath": "templates/emails/Viral & Referral Emails/FoundersNest-R4-Referral-Reshare-Nudge.html",
+          "triggerEvent": "affiliate_invite_requested",
+          "delayHours": 168
+        }
+      ],
+      "triggerEvent": "affiliate_invite_requested",
+      "scenarioId": "fn-referral-growth-loop",
+      "notes": "Invite and affiliate sale signals already exist; Make should handle wait states and fan-out."
+    },
+    {
+      "id": "ambassador-program",
+      "title": "Ambassador Program",
+      "category": "referral",
+      "owner": "customerio",
+      "status": "needs_segment",
+      "messageSlug": "ambassador_program",
+      "triggerType": "segment",
+      "steps": [
+        {
+          "label": "Ambassador invite",
+          "templatePath": "templates/emails/Viral & Referral Emails/FoundersNest-A1-Ambassador-Invite.html"
+        },
+        {
+          "label": "Ambassador welcome onboarding",
+          "templatePath": "templates/emails/Viral & Referral Emails/FoundersNest-A2-Ambassador-Welcome-Onboarding.html"
+        }
+      ],
+      "notes": "Best run from Customer.io audience rules once ambassador qualification data exists."
+    },
+    {
+      "id": "leaderboard-recaps",
+      "title": "Leaderboard and Recap Sequence",
+      "category": "referral",
+      "owner": "make",
+      "status": "needs_event",
+      "messageSlug": "leaderboard_recaps",
+      "triggerType": "schedule",
+      "steps": [
+        {
+          "label": "Weekly leaderboard",
+          "templatePath": "templates/emails/Viral & Referral Emails/FoundersNest-L1-Weekly-Leaderboard.html",
+          "triggerEvent": "leaderboard_weekly_ready"
+        },
+        {
+          "label": "Rank-up notification",
+          "templatePath": "templates/emails/Viral & Referral Emails/FoundersNest-L2-Rank-Up-Notification.html",
+          "triggerEvent": "leaderboard_rank_up"
+        },
+        {
+          "label": "Pipeline milestone",
+          "templatePath": "templates/emails/Viral & Referral Emails/FoundersNest-L3-Pipeline-Milestone.html",
+          "triggerEvent": "pipeline_milestone_reached"
+        },
+        {
+          "label": "End-of-month recap",
+          "templatePath": "templates/emails/Viral & Referral Emails/FoundersNest-L4-End-of-Month-Recap.html",
+          "triggerEvent": "leaderboard_monthly_recap"
+        }
+      ],
+      "scenarioId": "fn-referral-growth-loop",
+      "notes": "Template stack is ready, but referral/leaderboard metrics still need a normalized event source."
+    },
+    {
+      "id": "auth-identity-transactionals",
+      "title": "Auth and Identity Transactionals",
+      "category": "auth",
+      "owner": "supabase",
+      "status": "partial",
+      "messageSlug": "auth_identity_transactionals",
+      "triggerType": "event",
+      "steps": [
+        {
+          "label": "Email verification",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX1-Email-Verification.html",
+          "triggerEvent": "email_verification_requested"
+        },
+        {
+          "label": "Password reset",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX2-Password-Reset.html",
+          "triggerEvent": "password_reset_requested"
+        },
+        {
+          "label": "Password changed",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX3-Password-Changed.html",
+          "triggerEvent": "password_changed"
+        },
+        {
+          "label": "Magic link login",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX4-Magic-Link-Login.html",
+          "triggerEvent": "magic_link_requested"
+        },
+        {
+          "label": "New device login alert",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX5-New-Device-Login-Alert.html",
+          "triggerEvent": "new_device_login_alert"
+        }
+      ],
+      "notes": "Password reset is already supported; the remaining auth-security events still need app instrumentation."
+    },
+    {
+      "id": "billing-account-transactionals",
+      "title": "Billing and Account Transactionals",
+      "category": "billing",
+      "owner": "make",
+      "status": "partial",
+      "messageSlug": "billing_account_transactionals",
+      "triggerType": "event",
+      "steps": [
+        {
+          "label": "Subscription confirmed",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX6-Subscription-Confirmed.html",
+          "triggerEvent": "subscription_confirmed"
+        },
+        {
+          "label": "Payment failed dunning 1",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX7-Payment-Failed-Dunning-1.html",
+          "triggerEvent": "payment_failed_dunning_1"
+        },
+        {
+          "label": "Payment failed final warning",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX8-Payment-Failed-Final-Warning.html",
+          "triggerEvent": "payment_failed_final_warning"
+        },
+        {
+          "label": "Subscription cancelled",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX9-Subscription-Cancelled.html",
+          "triggerEvent": "user_cancelled"
+        },
+        {
+          "label": "Payment method updated",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX10-Payment-Method-Updated.html",
+          "triggerEvent": "payment_method_updated"
+        }
+      ],
+      "scenarioId": "fn-billing-dunning-and-account",
+      "notes": "Cancellation is ready from existing billing events; dunning and payment-method updates need explicit lifecycle emits."
+    },
+    {
+      "id": "account-operations-transactionals",
+      "title": "Account Operations Transactionals",
+      "category": "auth",
+      "owner": "supabase",
+      "status": "needs_event",
+      "messageSlug": "account_operations_transactionals",
+      "triggerType": "event",
+      "steps": [
+        {
+          "label": "Account deletion",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX11-Account-Deletion.html",
+          "triggerEvent": "account_deleted"
+        },
+        {
+          "label": "Email address changed",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX12-Email-Address-Changed.html",
+          "triggerEvent": "email_address_changed"
+        },
+        {
+          "label": "Data export ready",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX13-Data-Export-Ready.html",
+          "triggerEvent": "data_export_ready"
+        },
+        {
+          "label": "2FA OTP code",
+          "templatePath": "templates/emails/Transactional Emails/FoundersNest-TX14-2FA-OTP-Code.html",
+          "triggerEvent": "two_factor_code_requested"
+        }
+      ]
+    },
+    {
+      "id": "store-post-purchase-lifecycle",
+      "title": "Store Post-purchase Lifecycle",
+      "category": "commerce",
+      "owner": "make",
+      "status": "ready",
+      "messageSlug": "store_post_purchase_lifecycle",
+      "triggerType": "delay",
+      "steps": [
+        {
+          "label": "Order confirmation",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U1-Order-Confirmation.html",
+          "triggerEvent": "purchase_completed"
+        },
+        {
+          "label": "Shipping confirmation",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U2-Shipping-Confirmation.html",
+          "triggerEvent": "order_fulfilled"
+        },
+        {
+          "label": "Return or refund confirmation",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U4-Return-Refund-Confirmation.html",
+          "triggerEvent": "refund_issued"
+        },
+        {
+          "label": "Review request",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U9-Review-Request.html",
+          "triggerEvent": "order_fulfilled",
+          "delayHours": 168
+        },
+        {
+          "label": "60-day store win-back",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U12-Winback-60Day.html",
+          "triggerEvent": "purchase_completed",
+          "delayHours": 1440
+        }
+      ],
+      "triggerEvent": "purchase_completed",
+      "scenarioId": "fn-store-post-purchase-lifecycle"
+    },
+    {
+      "id": "store-recovery-and-merchandising",
+      "title": "Store Recovery and Merchandising",
+      "category": "commerce",
+      "owner": "make",
+      "status": "partial",
+      "messageSlug": "store_recovery_and_merchandising",
+      "triggerType": "delay",
+      "steps": [
+        {
+          "label": "Abandoned cart 1h",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U5-Abandoned-Cart-1h.html",
+          "triggerEvent": "checkout_abandoned",
+          "delayHours": 1
+        },
+        {
+          "label": "Abandoned cart 24h discount",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U6-Abandoned-Cart-24h-Discount.html",
+          "triggerEvent": "checkout_abandoned",
+          "delayHours": 24
+        },
+        {
+          "label": "Browse abandonment",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U7-Browse-Abandonment.html",
+          "triggerEvent": "product_viewed",
+          "delayHours": 6
+        },
+        {
+          "label": "Back in stock",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U8-Back-in-Stock.html",
+          "triggerEvent": "back_in_stock"
+        },
+        {
+          "label": "Loyalty reward",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U10-Loyalty-Reward.html",
+          "triggerEvent": "loyalty_reward_unlocked"
+        },
+        {
+          "label": "Wholesale inquiry",
+          "templatePath": "templates/emails/Founders Uniform Emails/FoundersUniform-U11-Wholesale-Inquiry.html",
+          "triggerEvent": "wholesale_inquiry_received"
+        }
+      ],
+      "scenarioId": "fn-store-recovery-and-merchandising",
+      "notes": "Cart and browse signals already exist; stock, loyalty, and wholesale events still need source instrumentation."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{%- liquid
+  assign featured_image = product.featured_image
+  assign hover_image = blank
+  if product.images.size > 1
+    assign hover_image = product.images[1]
+  endif
+
+  assign badge_text = product.metafields.custom.badge.value | default: product.metafields.custom.badge
+  if badge_text == blank and show_badge
+    assign now_ts = 'now' | date: '%s'
+    assign created_ts = product.created_at | date: '%s'
+    assign age_seconds = now_ts | minus: created_ts
+    if age_seconds < 604800
+      assign badge_text = 'New'
+    endif
+  endif
+
+  assign tagline = product.metafields.custom.tagline.value | default: product.metafields.custom.tagline | default: product.type
+-%}
+
+<article class="product-card">
+  {% if badge_text != blank %}
+    <div class="product-badge{% if badge_text == 'New' %} product-badge-new{% endif %}">{{ badge_text }}</div>
+  {% endif %}
+
+  <div class="product-img-wrap">
+    <a href="{{ product.url }}" aria-label="{{ product.title }}">
+      {% if featured_image %}
+        <div class="product-img product-img--media">
+          {{ featured_image | image_url: width: 900 | image_tag: class: 'product-image-primary', loading: 'lazy', alt: featured_image.alt | default: product.title }}
+          {% if hover_image %}
+            {{ hover_image | image_url: width: 900 | image_tag: class: 'product-image-hover', loading: 'lazy', alt: hover_image.alt | default: product.title }}
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="product-img tshirt-black product-img--placeholder">
+          <div class="design-on-shirt">
+            <div class="design-main product-placeholder-title">{{ product.title }}</div>
+          </div>
+        </div>
+      {% endif %}
+    </a>
+  </div>
+
+  <div class="product-info">
+    <div class="product-name">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </div>
+    {% if tagline != blank %}
+      <div class="product-tagline">"{{ tagline | strip }}"</div>
+    {% endif %}
+
+    <div class="product-bottom">
+      <div>
+        <span class="product-price">{{ product.price | money }}</span>
+        {% if product.compare_at_price_max > product.price %}
+          <span class="product-price-old">{{ product.compare_at_price_max | money }}</span>
+        {% endif %}
+      </div>
+
+      {% for option in product.options_with_values %}
+        {% assign option_name = option.name | downcase %}
+        {% if option_name contains 'color' or option_name contains 'colour' %}
+          <div class="product-colors" aria-label="Available colors">
+            {% for value in option.values limit: 4 %}
+              <span class="color-dot swatch--{{ value | handleize }}" title="{{ value }}"></span>
+            {% endfor %}
+          </div>
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</article>

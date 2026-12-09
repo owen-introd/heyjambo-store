@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-main",
+      "settings": {
+        "show_size_guide": true,
+        "show_printful_badge": true,
+        "enable_sticky_atc": true
+      }
+    },
+    "complete_the_uniform": {
+      "type": "product-grid",
+      "settings": {
+        "title": "Complete the Uniform",
+        "collection": "all",
+        "products_per_row": 3,
+        "show_badges": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "complete_the_uniform"
+  ]
+}

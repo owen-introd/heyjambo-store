@@ -1,0 +1,66 @@
+<div class="page-section">
+  <div class="section-inner">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid var(--border)">
+      <div>
+        <span class="s-label" style="display:block;margin-bottom:8px">My Account</span>
+        <div class="s-title" style="margin-bottom:0">{{ customer.first_name }} {{ customer.last_name }}</div>
+        <p style="font-family:var(--fc);font-size:11px;color:var(--muted);letter-spacing:.06em;margin-top:4px">{{ customer.email }}</p>
+      </div>
+      <a href="{{ routes.account_logout_url }}" class="btn btn--outline">Log Out</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+      <div>
+        <div style="font-family:var(--fc);font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--black);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Order History</div>
+
+        {% if customer.orders.size == 0 %}
+          <div style="text-align:center;padding:40px 20px;background:var(--cream)">
+            <div style="font-size:40px;margin-bottom:12px">🚀</div>
+            <p style="font-family:var(--fc);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px">No orders yet</p>
+            <a href="/collections/all" class="btn btn--primary">Shop the Drop</a>
+          </div>
+        {% else %}
+          {% for order in customer.orders %}
+            <div style="padding:16px 0;border-bottom:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+                <a href="{{ order.customer_url }}" style="font-family:var(--fc);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--black);transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--black)'">
+                  Order #{{ order.order_number }}
+                </a>
+                <span style="font-family:var(--fd);font-size:20px;color:var(--gold)">{{ order.total_price | money }}</span>
+              </div>
+              <div style="display:flex;gap:12px;align-items:center">
+                <span style="font-family:var(--fc);font-size:10px;color:var(--muted);letter-spacing:.06em">{{ order.created_at | date: "%b %d, %Y" }}</span>
+                <span style="font-family:var(--fc);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;background:{% if order.financial_status == 'paid' %}#e8f5e9{% else %}var(--gold-pale){% endif %};color:{% if order.financial_status == 'paid' %}#22c55e{% else %}var(--gold){% endif %}">
+                  {{ order.financial_status | capitalize }}
+                </span>
+                <span style="font-family:var(--fc);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;background:var(--cream);color:var(--muted)">
+                  {{ order.fulfillment_status | capitalize }}
+                </span>
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <div>
+        <div style="font-family:var(--fc);font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--black);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Default Address</div>
+
+        {% if customer.default_address %}
+          <div style="background:var(--cream);padding:24px;border-top:2px solid var(--gold);font-size:14px;color:var(--muted);line-height:2;margin-bottom:16px">
+            <strong style="font-family:var(--fc);font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--black);display:block;margin-bottom:4px">
+              {{ customer.default_address.name }}
+            </strong>
+            {{ customer.default_address.address1 }}<br>
+            {% if customer.default_address.address2 != blank %}{{ customer.default_address.address2 }}<br>{% endif %}
+            {{ customer.default_address.city }}, {{ customer.default_address.province_code }} {{ customer.default_address.zip }}<br>
+            {{ customer.default_address.country }}
+          </div>
+          <a href="{{ routes.account_addresses_url }}" class="btn btn--outline">Manage Addresses</a>
+        {% else %}
+          <p style="color:var(--muted);font-size:13px;margin-bottom:16px">No saved addresses.</p>
+          <a href="{{ routes.account_addresses_url }}" class="btn btn--outline">Add Address</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

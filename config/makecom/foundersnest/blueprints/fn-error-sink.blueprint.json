@@ -1,0 +1,114 @@
+{
+  "name": "FN - Error Sink",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "__SET_ERROR_SINK_WEBHOOK_AFTER_IMPORT__",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": -760,
+          "y": 0,
+          "name": "Scenario Error Intake"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": "__GOOGLE_SHEETS_CONNECTION__"
+      },
+      "mapper": {
+        "spreadsheetId": "FN_CONFIG.GOOGLE_SHEETS_SPREADSHEET_ID",
+        "sheetName": "Failed Sales",
+        "valueInputOption": "USER_ENTERED",
+        "insertDataOption": "INSERT_ROWS",
+        "values": [
+          "{{formatDate(now; \"MM/DD/YYYY HH:mm\")}}",
+          "{{1.sale_id}}",
+          "{{1.buyer_name}}",
+          "{{1.buyer_email}}",
+          "{{1.product_name}}",
+          "{{1.purchase_price}}",
+          "{{1.currency}}",
+          "{{1.source}}",
+          "{{1.affiliate_id}}",
+          "{{1.country}}",
+          "{{1.repeat_buyer}}",
+          "{{1.error}}"
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": -520,
+          "y": 0,
+          "name": "Append Failed Sale"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "FN_CONFIG.SLACK_ALERTS_WEBHOOK_URL",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"text\": \":rotating_light: Make module failed\\nScenario: {{1.scenario_name}}\\nModule: {{1.module_name}}\\nError: {{1.error}}\\nPayload: {{1.payload_json}}\"\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -280,
+          "y": 0,
+          "name": "Notify Alerts Slack"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    }
+  }
+}

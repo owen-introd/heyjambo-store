@@ -1,0 +1,75 @@
+<section class="founder-wall" id="community">
+  <div style="max-width:1200px;margin:0 auto 36px" class="reveal">
+    <span class="s-label">{{ section.settings.label }}</span>
+    <div class="s-title">{{ section.settings.title }}</div>
+  </div>
+
+  <div class="wall-grid reveal">
+    {% for block in section.blocks %}
+      {% if block.type == 'wall_item' %}
+        <div class="wall-item{% if forloop.index == 1 %} wall-item--featured{% endif %}" {{ block.shopify_attributes }}>
+          {% if block.settings.image %}
+            <img class="wall-img" src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.name }}" loading="lazy">
+          {% else %}
+            <div class="wall-bg" style="background:{{ block.settings.bg_color }}">
+              <div class="wall-person">{{ block.settings.emoji }}</div>
+              <div class="wall-caption">
+                {{ block.settings.name }}
+                {% if block.settings.role != blank %}
+                  <br><span class="wall-caption-gold">{{ block.settings.role }}</span>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+          <div class="wall-overlay">
+            <div class="wall-overlay__text">{{ block.settings.product_worn }}</div>
+            <div class="wall-overlay__sub">{{ block.settings.variant }}</div>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+.wall-item--featured { grid-column: span 2; aspect-ratio: 2/1; }
+@media(max-width:768px) { .wall-item--featured { grid-column: span 1; aspect-ratio: 1; } }
+</style>
+
+{% schema %}
+{
+  "name": "Founder Wall",
+  "settings": [
+    {"type": "text", "id": "label", "label": "Label", "default": "Community"},
+    {"type": "text", "id": "title", "label": "Title", "default": "Founders Wearing the Uniform"}
+  ],
+  "blocks": [
+    {
+      "type": "wall_item",
+      "name": "Wall Item",
+      "settings": [
+        {"type": "image_picker", "id": "image", "label": "Photo (optional)"},
+        {"type": "text", "id": "emoji", "label": "Emoji fallback", "default": "👨🏽‍💻"},
+        {"type": "color", "id": "bg_color", "label": "Background color", "default": "#f3efe4"},
+        {"type": "text", "id": "name", "label": "Name", "default": "Marcus, 3× founder"},
+        {"type": "text", "id": "role", "label": "Role / Stage", "default": "Series A · NYC"},
+        {"type": "text", "id": "product_worn", "label": "Product worn", "default": "Single Until Series B Tee"},
+        {"type": "text", "id": "variant", "label": "Variant", "default": "Black / Cream · Size L"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Founder Wall",
+      "blocks": [
+        {"type": "wall_item", "settings": {"emoji": "👨🏽‍💻👩🏾‍💼", "name": "Tag @FoundersUniform to be featured", "role": "", "product_worn": "Be the first 🔥", "variant": "Tag @FoundersUniform on IG", "bg_color": "#f5e9c8"}},
+        {"type": "wall_item", "settings": {"emoji": "🧑🏿‍💻", "name": "Marcus, 3× founder", "role": "Series A · NYC", "product_worn": "Single Until Series B Tee", "variant": "Black / Cream · Size L", "bg_color": "#e8f0e8"}},
+        {"type": "wall_item", "settings": {"emoji": "👩🏽‍🚀", "name": "Priya, HealthTech", "role": "Pre-Seed · Austin", "product_worn": "Bootstrapping Season Hoodie", "variant": "Black / Cream · Size M", "bg_color": "#e8e8f0"}},
+        {"type": "wall_item", "settings": {"emoji": "👨🏻‍🔬", "name": "Jake, AI startup", "role": "YC W26 · SF", "product_worn": "Execution > Everything Tee", "variant": "White / Black · Size M", "bg_color": "#f0e8e8"}},
+        {"type": "wall_item", "settings": {"emoji": "👩🏾‍🎤", "name": "Zoe, SaaS founder", "role": "Bootstrap · London", "product_worn": "No VC No Problem Hoodie", "variant": "Black / Gold · Size S", "bg_color": "#f5e9c8"}},
+        {"type": "wall_item", "settings": {"emoji": "🧑🏽‍💼", "name": "Omar, FinTech", "role": "Seed · Dubai", "product_worn": "Fundraising Mode Cap", "variant": "Black / Cream · One Size", "bg_color": "#e8f0f8"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

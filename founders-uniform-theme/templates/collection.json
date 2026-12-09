@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "minimal": true,
+        "tag": "Collection",
+        "arch_text": "Founders Uniform",
+        "main_text": "The Drop",
+        "tagline": "Build · Ship · Repeat",
+        "sub_text": "Print-on-demand pieces for founders in motion",
+        "cta_primary_label": "Shop All",
+        "cta_primary_url": "/collections/all",
+        "cta_secondary_label": "Read the Manifesto",
+        "cta_secondary_url": "/#shopify-section-manifesto"
+      }
+    },
+    "grid": {
+      "type": "product-grid",
+      "settings": {
+        "title": "Products",
+        "collection": "",
+        "products_per_row": 3,
+        "show_badges": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "grid"
+  ]
+}

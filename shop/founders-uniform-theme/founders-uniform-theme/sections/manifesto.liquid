@@ -1,0 +1,58 @@
+<section class="manifesto-section" id="manifesto">
+  <div class="manifesto__inner reveal">
+    <span class="manifesto__eyebrow">{{ section.settings.eyebrow }}</span>
+    <div class="manifesto__quote">{{ section.settings.quote }}</div>
+    <p class="manifesto__body">{{ section.settings.body }}</p>
+    <div class="manifesto__rule">{{ section.settings.rule }}</div>
+    <div class="manifesto__stats">
+      {% for block in section.blocks %}
+        {% if block.type == 'stat' %}
+          <div {{ block.shopify_attributes }}>
+            <div class="manifesto__stat-n">{{ block.settings.number }}</div>
+            <div class="manifesto__stat-l">{{ block.settings.label }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if section.settings.show_cta %}
+      <div style="margin-top:40px">
+        <a href="{{ section.settings.cta_url }}" class="btn btn--outline-white btn--lg">{{ section.settings.cta_text }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Manifesto",
+  "settings": [
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Founders Manifesto"},
+    {"type": "textarea", "id": "quote", "label": "Quote (use <em> for gold text)", "default": "\"You're not <em>single.</em><br>You're <em>focused.</em>\""},
+    {"type": "textarea", "id": "body", "label": "Body text", "default": "Before the term sheets. Before the press. Before anyone calls it a success. There's just you, the vision, and the grind."},
+    {"type": "text", "id": "rule", "label": "Rule text", "default": "Build • Ship • Repeat"},
+    {"type": "checkbox", "id": "show_cta", "label": "Show CTA button", "default": true},
+    {"type": "text", "id": "cta_text", "label": "CTA text", "default": "Shop the Uniform →"},
+    {"type": "url", "id": "cta_url", "label": "CTA URL"}
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {"type": "text", "id": "number", "label": "Number", "default": "840+"},
+        {"type": "text", "id": "label", "label": "Label", "default": "Founders wearing it"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Manifesto",
+      "blocks": [
+        {"type": "stat", "settings": {"number": "840+", "label": "Founders wearing it"}},
+        {"type": "stat", "settings": {"number": "3", "label": "Colorways · Drop 001"}},
+        {"type": "stat", "settings": {"number": "Est.", "label": "2025 · FoundersNest"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

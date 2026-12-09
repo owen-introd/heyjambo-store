@@ -1,0 +1,124 @@
+{
+  "general": {
+    "search": {
+      "search": "Search",
+      "placeholder": "Search products...",
+      "no_results": "No results for"
+    },
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "open_nav": "Open navigation",
+      "close_nav": "Close navigation"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "continue_shopping": "Continue Shopping",
+      "note": "Order notes",
+      "add": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "free": "Free",
+      "remove": "Remove"
+    },
+    "label": {
+      "item": "item",
+      "items": "items"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "description": "Description",
+      "size_chart": "Size Chart",
+      "shipping": "Shipping & Returns",
+      "view_full_details": "View Full Details",
+      "from_price_html": "From",
+      "unit_price_separator": "per",
+      "sale_badge_html": "Sale",
+      "featured_badge": "Featured",
+      "on_sale": "On Sale"
+    },
+    "facets": {
+      "sort_by_label": "Sort by",
+      "filters": "Filters",
+      "clear_all": "Clear all",
+      "product_count": "products"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_collections": "All Collections",
+      "items_with_count": {
+        "one": "item",
+        "other": "items"
+      }
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Menu"
+    },
+    "footer": {
+      "copyright": "© 2026 Founders Uniform®"
+    },
+    "featured_collection": {
+      "view_all": "View All"
+    }
+  },
+  "customer": {
+    "login_page": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign In",
+      "create_account": "Create Account",
+      "forgot_password": "Forgot password?"
+    },
+    "register": {
+      "title": "Create Account",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create Account",
+      "login": "Sign In"
+    },
+    "orders": {
+      "title": "Order History",
+      "order_number": "Order",
+      "date": "Date",
+      "payment_status": "Payment",
+      "fulfillment_status": "Fulfillment",
+      "total": "Total",
+      "none": "No orders yet"
+    },
+    "account": {
+      "title": "My Account",
+      "details": "Account Details",
+      "view_addresses": "View Addresses",
+      "return": "Return to Account",
+      "logout": "Log Out"
+    },
+    "addresses": {
+      "title": "Your Addresses",
+      "add_new": "Add New Address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "set_default": "Set as Default",
+      "none": "No saved addresses"
+    }
+  }
+}

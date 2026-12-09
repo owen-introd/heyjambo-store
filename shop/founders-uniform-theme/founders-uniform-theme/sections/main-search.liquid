@@ -1,0 +1,58 @@
+<div class="page-section">
+  <div class="section-inner">
+    <span class="s-label">Search</span>
+    <div class="s-title" style="margin-bottom:32px">Search Results</div>
+
+    <form action="/search" method="get" style="max-width:560px;display:flex;gap:0;margin-bottom:48px">
+      <input type="text" name="q" value="{{ search.terms | escape }}"
+        placeholder="Search products..."
+        style="flex:1;border:1px solid var(--border);border-right:none;padding:14px 20px;font-family:var(--fn);font-size:14px;outline:none;background:var(--white)"
+        onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+      <button type="submit" class="btn btn--primary" style="border-radius:0;padding:14px 28px">Search</button>
+    </form>
+
+    {% if search.performed %}
+      {% if search.results_count == 0 %}
+        <div style="text-align:center;padding:60px 24px">
+          <div style="font-size:48px;margin-bottom:16px">🔍</div>
+          <div class="s-title" style="margin-bottom:12px">No Results</div>
+          <p style="color:var(--muted);margin-bottom:24px">No results for "<strong>{{ search.terms }}</strong>". Try a different search.</p>
+          <a href="/collections/all" class="btn btn--primary">Browse All Products</a>
+        </div>
+      {% else %}
+        <p style="font-family:var(--fc);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px">
+          {{ search.results_count }} result{% if search.results_count > 1 %}s{% endif %} for "{{ search.terms }}"
+        </p>
+        <div class="product-grid">
+          {% for item in search.results %}
+            {% if item.object_type == 'product' %}
+              <div class="product-card reveal">
+                <a href="{{ item.url }}" class="product-card__media">
+                  {% if item.featured_image %}
+                    <img src="{{ item.featured_image | image_url: width: 600 }}"
+                      alt="{{ item.featured_image.alt | escape }}"
+                      class="product-card__img" loading="lazy" width="600" height="600">
+                  {% else %}
+                    <div class="product-card__img tshirt-black" style="display:flex;align-items:center;justify-content:center;font-size:32px">👕</div>
+                  {% endif %}
+                </a>
+                <div class="product-card__info">
+                  <div class="product-card__vendor">{{ item.vendor }}</div>
+                  <a href="{{ item.url }}" class="product-card__title">{{ item.title }}</a>
+                  <p class="product-card__tagline">{{ item.description | strip_html | truncate: 55 }}</p>
+                  <div class="product-card__bottom">
+                    <span class="product-card__price">{{ item.price | money }}</span>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

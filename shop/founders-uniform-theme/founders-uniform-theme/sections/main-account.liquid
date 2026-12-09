@@ -1,0 +1,75 @@
+<div class="page-section">
+  <div class="section-inner">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--border)">
+      <div>
+        <span class="s-label" style="display:block;margin-bottom:4px">My Account</span>
+        <div class="s-title" style="margin-bottom:0">{{ customer.first_name }} {{ customer.last_name }}</div>
+      </div>
+      <a href="/account/logout" class="btn btn--outline" style="font-size:10px;padding:10px 20px">Log Out</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+      <div>
+        <div style="font-family:var(--fc);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--black);margin-bottom:20px">Order History</div>
+
+        {% if customer.orders.size > 0 %}
+          <table style="width:100%;border-collapse:collapse">
+            <thead>
+              <tr style="border-bottom:2px solid var(--black)">
+                {% assign header_style = 'font-family:var(--fc);font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 0 10px;text-align:left' %}
+                <th style="{{ header_style }}">Order</th>
+                <th style="{{ header_style }}">Date</th>
+                <th style="{{ header_style }}">Status</th>
+                <th style="{{ header_style }}">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in customer.orders %}
+                {% assign cell_style = 'padding:14px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)' %}
+                <tr>
+                  <td style="{{ cell_style }}">
+                    <a href="{{ order.customer_url }}" style="font-family:var(--fc);font-weight:700;color:var(--gold);letter-spacing:.06em">{{ order.name }}</a>
+                  </td>
+                  <td style="{{ cell_style }}">{{ order.created_at | date: '%b %d, %Y' }}</td>
+                  <td style="{{ cell_style }}">
+                    <span style="font-family:var(--fc);font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--cream);padding:3px 8px;border:1px solid var(--border)">
+                      {{ order.fulfillment_status | replace: '_', ' ' | capitalize }}
+                    </span>
+                  </td>
+                  <td style="{{ cell_style }};font-family:var(--fd);font-size:18px;color:var(--black)">{{ order.total_price | money }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <div style="background:var(--cream);padding:32px;text-align:center;border:1px solid var(--border)">
+            <div style="font-size:36px;margin-bottom:12px">🚀</div>
+            <div style="font-family:var(--fc);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px">No orders yet</div>
+            <a href="/collections/all" class="btn btn--primary" style="font-size:10px;padding:10px 20px">Shop the Drop</a>
+          </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <div style="font-family:var(--fc);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--black);margin-bottom:20px">Account Details</div>
+        <div style="background:var(--cream);padding:24px;border:1px solid var(--border)">
+          <div style="font-size:14px;color:var(--text);line-height:1.7;margin-bottom:20px">
+            {{ customer.first_name }} {{ customer.last_name }}<br>
+            {{ customer.email }}
+          </div>
+          {% if customer.default_address %}
+            <div style="font-family:var(--fc);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Default Address</div>
+            <div style="font-size:13px;color:var(--muted);line-height:1.7">
+              {{ customer.default_address | format_address }}
+            </div>
+          {% endif %}
+          <a href="/account/addresses" class="btn btn--outline" style="margin-top:16px;display:inline-block;font-size:10px;padding:10px 20px">Manage Addresses</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Account", "settings": [] }
+{% endschema %}

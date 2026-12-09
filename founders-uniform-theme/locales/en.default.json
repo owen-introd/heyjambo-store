@@ -1,0 +1,27 @@
+{
+  "general": {
+    "currency": "USD"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty. Go build something first. 🚀",
+    "checkout": "Checkout",
+    "subtotal": "Subtotal",
+    "shipping_note": "Shipping calculated at checkout.",
+    "free_shipping_unlocked": "Free shipping unlocked.",
+    "add_more_for_free_shipping": "{{ amount }} away from free shipping."
+  },
+  "product": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "size_guide": "Size guide",
+    "quantity": "Quantity"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "open_cart": "Open cart",
+    "close_cart": "Close cart"
+  }
+}

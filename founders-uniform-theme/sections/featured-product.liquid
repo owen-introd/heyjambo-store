@@ -1,0 +1,164 @@
+{%- liquid
+  assign featured_product = section.settings.product
+  if featured_product == blank and section.settings.product != blank
+    assign featured_product = all_products[section.settings.product]
+  endif
+  if featured_product == blank and collections.all.products_count > 0
+    assign featured_product = collections.all.products.first
+  endif
+-%}
+
+{% if featured_product != blank %}
+  {%- liquid
+    assign current_variant = featured_product.selected_or_first_available_variant
+    assign product_copy = section.settings.description | default: featured_product.description | strip_html
+  -%}
+  <section class="hero-product" id="shop" data-product-root>
+    <div class="container hp-inner variant-picker" data-variant-picker data-product="{{ featured_product | json | escape }}">
+      <input id="variant-id" type="hidden" value="{{ current_variant.id }}">
+
+      <div class="hp-left">
+        {% for option in featured_product.options_with_values %}
+          {% assign option_index = option.position | minus: 1 %}
+          {% assign option_name = option.name | downcase %}
+          {% if option_name contains 'color' or option_name contains 'colour' %}
+            <div class="hp-tabs">
+              {% for value in option.values %}
+                <button class="hp-tab{% if current_variant.options[option_index] == value %} active is-active{% endif %}" type="button" data-option-value="{{ value | escape }}" data-option-index="{{ option_index }}">
+                  {{ value }}
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        <div class="hp-preview-wrap">
+          {% if featured_product.media.size > 0 %}
+            {% for media in featured_product.media %}
+              <div class="hp-preview hp-preview-image{% if current_variant.featured_media and media.id == current_variant.featured_media.id %} is-active{% elsif current_variant.featured_media == blank and forloop.first %} is-active{% endif %}" data-media-id="{{ media.id }}">
+                {% if media.media_type == 'image' %}
+                  {{ media | image_url: width: 1400 | image_tag: class: 'hp-preview-media', loading: 'lazy', alt: media.alt | default: featured_product.title }}
+                {% else %}
+                  {{ media.preview_image | image_url: width: 1400 | image_tag: class: 'hp-preview-media', loading: 'lazy', alt: featured_product.title }}
+                {% endif %}
+              </div>
+            {% endfor %}
+          {% else %}
+            <div class="hp-preview hp-preview-image is-active tshirt-black">
+              <div class="design-on-shirt">
+                <div class="design-arch design-arch--cream">SINGLE UNTIL</div>
+                <div class="design-main design-main--cream">SERIES B</div>
+                <div class="design-divider design-divider--cream"></div>
+                <div class="design-tagline design-tagline--cream">Grind Now • Love Later</div>
+                <div class="design-rocket">🚀</div>
+                <div class="design-sub design-sub--cream">No Time for Feelings</div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="hp-right">
+        <div class="hp-eye">{{ section.settings.eyebrow }}</div>
+        <div class="hp-name">{{ featured_product.title }}</div>
+        <div class="hp-desc">{{ product_copy }}</div>
+        <div class="hp-price-row">
+          <div class="hp-price" data-regular-price>{{ current_variant.price | money }}</div>
+          <div class="hp-price-note">{{ section.settings.shipping_note }}</div>
+        </div>
+
+        {% for option in featured_product.options_with_values %}
+          {% assign option_index = option.position | minus: 1 %}
+          {% assign option_name = option.name | downcase %}
+          {% unless option_name contains 'color' or option_name contains 'colour' %}
+            <div class="hp-group">
+              <div class="modal-label">{{ option.name }}</div>
+              {% if option_name contains 'size' %}
+                <div class="size-row">
+                  {% for value in option.values %}
+                    {% assign size_sold_out = true %}
+                    {% for variant in featured_product.variants %}
+                      {% if variant.options[option_index] == value and variant.available %}
+                        {% assign size_sold_out = false %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+                    <button class="size-btn{% if current_variant.options[option_index] == value %} active is-active{% endif %}{% if size_sold_out %} sold-out{% endif %}" type="button" data-option-value="{{ value | escape }}" data-option-index="{{ option_index }}" {% if size_sold_out %}disabled aria-disabled="true"{% endif %}>{{ value }}</button>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="hp-variants">
+                  {% for value in option.values %}
+                    {% assign matching_variant = blank %}
+                    {% for variant in featured_product.variants %}
+                      {% if variant.options[option_index] == value %}
+                        {% assign matching_variant = variant %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+                    <button class="hp-variant{% if current_variant.options[option_index] == value %} active is-active{% endif %}" type="button" data-option-value="{{ value | escape }}" data-option-index="{{ option_index }}">
+                      <div class="hp-variant-name">{{ value }}</div>
+                      {% if matching_variant %}
+                        <div class="hp-variant-note">{{ matching_variant.price | money }}</div>
+                      {% endif %}
+                    </button>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          {% endunless %}
+        {% endfor %}
+
+        <button class="add-to-cart-big" type="button" data-add-to-cart data-variant-id="{{ current_variant.id }}" {% unless current_variant.available %}disabled{% endunless %}>
+          <span data-add-to-cart-text>{% if current_variant.available %}Add to Cart{% else %}Sold Out{% endif %}</span>
+          <span aria-hidden="true"> — </span>
+          <span data-add-to-cart-price>{{ current_variant.price | money }}</span>
+          <span class="btn-loading" aria-hidden="true"></span>
+        </button>
+
+        <div class="hp-perks">
+          <div class="hp-perk"><span class="hp-perk-check">✓</span> Print-on-demand · No overstock</div>
+          <div class="hp-perk"><span class="hp-perk-check">✓</span> Printful quality guarantee</div>
+          <div class="hp-perk"><span class="hp-perk-check">✓</span> Ships worldwide</div>
+          <div class="hp-perk"><span class="hp-perk-check">✓</span> Free returns 30 days</div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Featured product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Drop 001 · Hero Product"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description override",
+      "default": "Not a joke. A lifestyle. Built for founders who know relationships can wait — but momentum can't. 100% preshrunk cotton. Printful on-demand. Ships in 3–5 business days."
+    },
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "Shipping note",
+      "default": "Free shipping over $75"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured product"
+    }
+  ]
+}
+{% endschema %}

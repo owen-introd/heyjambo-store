@@ -1,0 +1,144 @@
+{
+  "generatedAt": "2026-03-26T04:13:57.249Z",
+  "blueprints": [
+    {
+      "fileName": "fn-post-purchase-master-flow.blueprint.json",
+      "scenarioName": "FN - Post-Purchase Master Flow"
+    },
+    {
+      "fileName": "fn-affiliate-commission-tracker.blueprint.json",
+      "scenarioName": "FN - Affiliate Commission Tracker"
+    },
+    {
+      "fileName": "fn-refund-cancellation-handler.blueprint.json",
+      "scenarioName": "FN - Refund Cancellation Handler"
+    },
+    {
+      "fileName": "fn-weekly-grant-radar-newsletter-broadcast.blueprint.json",
+      "scenarioName": "FN - Weekly Grant Radar Newsletter Broadcast"
+    },
+    {
+      "fileName": "fn-30-day-upsell-trigger.blueprint.json",
+      "scenarioName": "FN - 30-Day Upsell Trigger"
+    },
+    {
+      "fileName": "fn-referral-thank-you-flow.blueprint.json",
+      "scenarioName": "FN - Referral Thank-You Flow"
+    },
+    {
+      "fileName": "fn-daily-kpi-digest.blueprint.json",
+      "scenarioName": "FN - Daily KPI Digest"
+    },
+    {
+      "fileName": "fn-error-sink.blueprint.json",
+      "scenarioName": "FN - Error Sink"
+    }
+  ],
+  "scenarioPlan": [
+    {
+      "id": "fn-growth-nurture-and-application",
+      "title": "FN - Growth Nurture and Application",
+      "cadence": "Webhook + delayed follow-up",
+      "triggerEvents": [
+        "trial_day_6",
+        "trial_ending",
+        "application_submitted"
+      ],
+      "workflowIds": [
+        "playbook-growth-promos",
+        "application-submitted-followup"
+      ]
+    },
+    {
+      "id": "fn-founder-winback-lifecycle",
+      "title": "FN - Founder Win-back Lifecycle",
+      "cadence": "Daily scheduler + delay tree",
+      "triggerEvents": [
+        "user_inactive",
+        "user_cancelled"
+      ],
+      "workflowIds": [
+        "founder-winback-sequence",
+        "post-cancel-winback-sequence"
+      ]
+    },
+    {
+      "id": "fn-referral-growth-loop",
+      "title": "FN - Referral Growth Loop",
+      "cadence": "Webhook + weekly/monthly scheduler",
+      "triggerEvents": [
+        "affiliate_invite_requested",
+        "affiliate_sale_recorded",
+        "leaderboard_weekly_ready",
+        "leaderboard_monthly_recap"
+      ],
+      "workflowIds": [
+        "referral-growth-loop",
+        "ambassador-program",
+        "leaderboard-recaps"
+      ]
+    },
+    {
+      "id": "fn-billing-dunning-and-account",
+      "title": "FN - Billing Dunning and Account Lifecycle",
+      "cadence": "Webhook + delayed retries",
+      "triggerEvents": [
+        "payment_confirmation",
+        "payment_failed_dunning_1",
+        "payment_failed_final_warning",
+        "payment_method_updated",
+        "user_cancelled"
+      ],
+      "workflowIds": [
+        "billing-account-transactionals"
+      ]
+    },
+    {
+      "id": "fn-store-post-purchase-lifecycle",
+      "title": "FN - Store Post-purchase Lifecycle",
+      "cadence": "Webhook + review/win-back delays",
+      "triggerEvents": [
+        "purchase_completed",
+        "order_fulfilled",
+        "refund_issued"
+      ],
+      "workflowIds": [
+        "store-post-purchase-lifecycle"
+      ]
+    },
+    {
+      "id": "fn-store-recovery-and-merchandising",
+      "title": "FN - Store Recovery and Merchandising",
+      "cadence": "Webhook + delay tree",
+      "triggerEvents": [
+        "product_viewed",
+        "checkout_abandoned",
+        "back_in_stock",
+        "loyalty_reward_unlocked",
+        "wholesale_inquiry_received"
+      ],
+      "workflowIds": [
+        "store-recovery-and-merchandising"
+      ]
+    }
+  ],
+  "repoScheduledJobs": [
+    {
+      "id": "lifecycle-messaging",
+      "cron": "15 */6 * * *",
+      "script": "jobs/lifecycleMessaging.ts",
+      "workflows": [
+        "playbook-purchase-delivery",
+        "playbook-onboarding-sequence"
+      ]
+    },
+    {
+      "id": "weekly-digest",
+      "cron": "5 14 * * 1",
+      "script": "jobs/weeklyDigest.ts",
+      "workflows": [
+        "grant-radar-weekly-digest"
+      ]
+    }
+  ]
+}

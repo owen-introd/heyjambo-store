@@ -1,0 +1,37 @@
+{%- assign footer_menu = linklists[section.settings.footer_menu] -%}
+<footer class="site-footer">
+  <div>
+    <div class="foot-logo">Founders<span>Nest</span></div>
+    <div class="foot-logo-sub">Founders Uniform® · A FoundersNest Brand · EST. 2025</div>
+  </div>
+
+  <div class="foot-links">
+    {% if footer_menu.links.size > 0 %}
+      {% for link in footer_menu.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    {% else %}
+      <a href="/policies/shipping-policy">Shipping</a>
+      <a href="/policies/refund-policy">Returns</a>
+      <a href="/pages/sizing">Sizing</a>
+      <a href="/pages/wholesale">Wholesale</a>
+    {% endif %}
+    <a href="https://foundersnest.io" target="_blank" rel="noopener">FoundersNest.io</a>
+  </div>
+
+  <div class="foot-copy">© {{ 'now' | date: '%Y' }} Founders Uniform® · shop.foundersnest.io · Build. Ship. Repeat.</div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "footer_menu",
+      "label": "Footer menu",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

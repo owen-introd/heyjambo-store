@@ -1,0 +1,40 @@
+{%- liquid
+  assign announcement_text = section.settings.text
+  if announcement_text == blank
+    assign announcement_text = '<p>🚀 Free shipping over $75 · Printful on-demand · Ships 3–5 days · Use code <strong>LAUNCH20</strong></p>'
+  endif
+-%}
+<div class="ann-bar" role="region" aria-label="Announcement">
+  {{ announcement_text }}
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>🚀 Free shipping over $75 · Printful on-demand · Ships 3–5 days · Use code <strong>LAUNCH20</strong></p>"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#0d0d0d"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#b8922a"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar"
+    }
+  ]
+}
+{% endschema %}

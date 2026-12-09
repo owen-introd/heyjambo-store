@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-03-26T04:13:57.249Z",
+  "scenarios": [
+    {
+      "id": "fn-growth-nurture-and-application",
+      "title": "FN - Growth Nurture and Application",
+      "owner": "make",
+      "cadence": "Webhook + delayed follow-up",
+      "triggerEvents": [
+        "trial_day_6",
+        "trial_ending",
+        "application_submitted"
+      ],
+      "workflowIds": [
+        "playbook-growth-promos",
+        "application-submitted-followup"
+      ],
+      "dependencies": [
+        "customerio",
+        "slack",
+        "make-datastore"
+      ],
+      "notes": "Use Make for the acquisition-side nudges and application confirmations that sit outside the core checkout path."
+    },
+    {
+      "id": "fn-founder-winback-lifecycle",
+      "title": "FN - Founder Win-back Lifecycle",
+      "owner": "make",
+      "cadence": "Daily scheduler + delay tree",
+      "triggerEvents": [
+        "user_inactive",
+        "user_cancelled"
+      ],
+      "workflowIds": [
+        "founder-winback-sequence",
+        "post-cancel-winback-sequence"
+      ],
+      "dependencies": [
+        "customerio",
+        "slack",
+        "make-datastore"
+      ]
+    },
+    {
+      "id": "fn-referral-growth-loop",
+      "title": "FN - Referral Growth Loop",
+      "owner": "make",
+      "cadence": "Webhook + weekly/monthly scheduler",
+      "triggerEvents": [
+        "affiliate_invite_requested",
+        "affiliate_sale_recorded",
+        "leaderboard_weekly_ready",
+        "leaderboard_monthly_recap"
+      ],
+      "workflowIds": [
+        "referral-growth-loop",
+        "ambassador-program",
+        "leaderboard-recaps"
+      ],
+      "dependencies": [
+        "customerio",
+        "rewardful",
+        "slack"
+      ]
+    },
+    {
+      "id": "fn-billing-dunning-and-account",
+      "title": "FN - Billing Dunning and Account Lifecycle",
+      "owner": "make",
+      "cadence": "Webhook + delayed retries",
+      "triggerEvents": [
+        "payment_confirmation",
+        "payment_failed_dunning_1",
+        "payment_failed_final_warning",
+        "payment_method_updated",
+        "user_cancelled"
+      ],
+      "workflowIds": [
+        "billing-account-transactionals"
+      ],
+      "dependencies": [
+        "customerio",
+        "stripe",
+        "slack"
+      ]
+    },
+    {
+      "id": "fn-store-post-purchase-lifecycle",
+      "title": "FN - Store Post-purchase Lifecycle",
+      "owner": "make",
+      "cadence": "Webhook + review/win-back delays",
+      "triggerEvents": [
+        "purchase_completed",
+        "order_fulfilled",
+        "refund_issued"
+      ],
+      "workflowIds": [
+        "store-post-purchase-lifecycle"
+      ],
+      "dependencies": [
+        "customerio",
+        "shopify",
+        "slack",
+        "google-sheets"
+      ]
+    },
+    {
+      "id": "fn-store-recovery-and-merchandising",
+      "title": "FN - Store Recovery and Merchandising",
+      "owner": "make",
+      "cadence": "Webhook + delay tree",
+      "triggerEvents": [
+        "product_viewed",
+        "checkout_abandoned",
+        "back_in_stock",
+        "loyalty_reward_unlocked",
+        "wholesale_inquiry_received"
+      ],
+      "workflowIds": [
+        "store-recovery-and-merchandising"
+      ],
+      "dependencies": [
+        "customerio",
+        "shopify",
+        "slack"
+      ]
+    }
+  ]
+}

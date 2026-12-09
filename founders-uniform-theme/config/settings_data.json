@@ -1,0 +1,15 @@
+{
+  "current": {
+    "primary_background": "#0a0a0a",
+    "cream": "#F5F0E8",
+    "gold_accent": "#C9A24A",
+    "orange": "#FF6A00",
+    "purple": "#9B30FF",
+    "font_heading": "Inter",
+    "font_body": "Inter",
+    "cart_drawer_enabled": true,
+    "free_shipping_threshold": 75,
+    "instagram": "foundersnest",
+    "twitter": "foundersnest"
+  }
+}

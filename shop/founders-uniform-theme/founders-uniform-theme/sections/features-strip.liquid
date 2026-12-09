@@ -1,0 +1,40 @@
+<!-- ── FEATURES STRIP ── -->
+<div class="features reveal">
+  {% for block in section.blocks %}
+    {% if block.type == 'feature' %}
+      <div class="feature" {{ block.shopify_attributes }}>
+        <span class="feature__icon">{{ block.settings.icon }}</span>
+        <p class="feature__title">{{ block.settings.title }}</p>
+        <p class="feature__desc">{{ block.settings.description }}</p>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Features Strip",
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {"type": "text", "id": "icon", "label": "Emoji icon", "default": "🏗️"},
+        {"type": "text", "id": "title", "label": "Title", "default": "Built Different"},
+        {"type": "text", "id": "description", "label": "Description", "default": "Premium heavyweight cotton. Structured fits."}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features Strip",
+      "blocks": [
+        {"type": "feature", "settings": {"icon": "🏗️", "title": "Built Different", "description": "Premium heavyweight cotton. Structured fits. Made for long build sessions."}},
+        {"type": "feature", "settings": {"icon": "🚀", "title": "Limited Drop", "description": "Drop 001. Pre-Series B Era. Once it's gone, it's gone."}},
+        {"type": "feature", "settings": {"icon": "🌍", "title": "Ships Worldwide", "description": "Wherever you're building from. 3–5 business days via Printful."}},
+        {"type": "feature", "settings": {"icon": "🔒", "title": "Secure Checkout", "description": "Stripe-powered. Safe as your equity vesting schedule."}}
+      ]
+    }
+  ]
+}
+{% endschema %}

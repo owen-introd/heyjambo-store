@@ -1,0 +1,77 @@
+<!-- Customer.io Template: FoundersNest-PS6-Reengagement-Dormant -->
+<!-- Subject: 👀 {{ customer.first_name | default: "Founder" }}, you're missing out — {{ customer.new_matches }} new matches since your last visit -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>You're Missing Out — New Matches Since Your Last Visit</title>
+<style>
+*{box-sizing:border-box}
+body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+table,td{mso-table-lspace:0pt;mso-table-rspace:0pt}
+body{margin:0;padding:0;background:#F8F4F0;font-family:Arial,sans-serif}
+@media only screen and (max-width:600px){.w600{width:100%!important}.pad{padding:24px 16px!important}}
+</style>
+</head>
+<body>
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{{ customer.new_matches }} new funding matches are waiting for your review.</div>
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#F8F4F0;padding:32px 16px">
+<tr><td align="center">
+<table class="w600" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.10)">
+
+<!-- FN_STANDARD_HEADER -->
+<tr><td align="center" style="background:#ffffff;padding:24px 40px 10px;text-align:center">
+<a href="https://foundersnest.io" style="font-family:Arial,sans-serif;font-size:18px;line-height:1.2;font-weight:800;color:#111827;text-decoration:none;">FoundersNest</a>
+</td></tr>
+<tr><td align="center" style="background:linear-gradient(135deg,#3B0F5C,#7C3AED);padding:36px 40px 28px;text-align:center">
+<div style="font-size:36px;margin-bottom:10px">&#128064;</div>
+<h1 style="font-family:Arial,sans-serif;font-size:22px;font-weight:700;color:#ffffff;margin:0 0 7px;line-height:1.3">{{ customer.new_matches }} new matches since your last visit, {{ customer.first_name | default: "Founder" }}</h1>
+<p style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,.85);margin:0">Your AI agent never stopped. New opportunities are waiting.</p>
+</td></tr>
+<tr><td class="pad" style="padding:28px 40px">
+<p style="font-family:Arial,sans-serif;font-size:13px;color:#4B5563;line-height:1.7;margin:0 0 16px">It's been {{ customer.days_inactive }} days since you last logged in. In that time your AI agent found <strong>{{ customer.new_matches }} new funding opportunities</strong> matching your startup profile — and {{ customer.expiring_soon }} of them are closing within the next 7 days.</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:18px"><tr>
+<td style="text-align:center;padding:13px 6px;background:#F3F0FF;border-radius:9px"><div style="font-family:Arial,sans-serif;font-size:24px;font-weight:700;color:#5B21B6">{{ customer.new_matches }}</div><div style="font-family:Arial,sans-serif;font-size:10.5px;color:#6B7280;margin-top:2px">New matches<br/>waiting</div></td>
+<td width="3%"></td>
+<td style="text-align:center;padding:13px 6px;background:#FEF2F2;border-radius:9px"><div style="font-family:Arial,sans-serif;font-size:24px;font-weight:700;color:#DC2626">{{ customer.expiring_soon }}</div><div style="font-family:Arial,sans-serif;font-size:10.5px;color:#6B7280;margin-top:2px">Closing in<br/>7 days</div></td>
+<td width="3%"></td>
+<td style="text-align:center;padding:13px 6px;background:#FFF7ED;border-radius:9px"><div style="font-family:Arial,sans-serif;font-size:24px;font-weight:700;color:#D97706">{{ customer.drafts_ready }}</div><div style="font-family:Arial,sans-serif;font-size:10.5px;color:#6B7280;margin-top:2px">Drafts<br/>ready</div></td>
+</tr></table>
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#F3F0FF;border:1.5px solid #DDD6FE;border-radius:12px;padding:14px 16px;margin-bottom:18px"><tr><td>
+<p style="font-family:Arial,sans-serif;font-size:10.5px;font-weight:700;color:#5B21B6;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px">Your top match right now</p>
+<p style="font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#1E1B4B;margin:0 0 3px">{{ customer.top_match_name }}</p>
+<p style="font-family:Arial,sans-serif;font-size:12.5px;color:#6B7280;margin:0 0 10px">{{ customer.top_match_amount }} &nbsp;&middot;&nbsp; Closes <strong style="color:#DC2626">{{ customer.top_match_deadline }}</strong> &nbsp;&middot;&nbsp; {{ customer.top_match_fit }}% fit</p>
+<a href="{{ customer.top_match_url }}" style="display:inline-block;background:#7c3aed;color:#ffffff;text-decoration:none;border-radius:12px;padding:14px 22px;font-weight:700;font-family:Arial,sans-serif;font-size:14px;line-height:1.2;">Review &amp; Apply &#8594;</a>
+</td></tr></table>
+<table cellpadding="0" cellspacing="0" align="center" style="margin:0 auto 20px"><tr><td style="border-radius:999px;background:linear-gradient(135deg,#5B21B6,#7C3AED)"><a href="{{ customer.dashboard_url }}" style="display:inline-block;background:#7c3aed;color:#ffffff;text-decoration:none;border-radius:12px;padding:14px 22px;font-weight:700;font-family:Arial,sans-serif;font-size:14px;line-height:1.2;">See All {{ customer.new_matches }} New Matches</a></td></tr></table>
+<p style="font-family:Arial,sans-serif;font-size:12px;color:#9CA3AF;text-align:center;margin:0">Or open Telegram and type <strong>/matches</strong> for instant access.</p>
+
+</td></tr>
+<!-- FN_STANDARD_FOOTER -->
+<!-- FN_STANDARD_FOOTER -->
+<!-- FN_STANDARD_FOOTER -->
+<!-- FN_STANDARD_FOOTER -->
+<!-- FN_STANDARD_FOOTER -->
+<!-- FN_STANDARD_FOOTER -->
+<tr><td style="background:#F8FAFC;border-top:1px solid #E5E7EB;padding:24px 40px;text-align:center">
+<p style="margin:0 0 14px;color:#6b7280;font-size:13px;line-height:1.5;">
+  <a href="https://www.linkedin.com/company/joinfoundersnest/" aria-label="LinkedIn" style="display:inline-block;margin:0 8px;text-decoration:none;"><img src="https://icons.iconarchive.com/icons/simpleicons-team/simple/128/linkedin-icon.png" width="22" height="22" alt="LinkedIn" style="display:inline-block;border:0;outline:none;text-decoration:none;width:22px;height:22px;vertical-align:middle;"/></a>
+  <a href="https://instagram.com/getfundedfast" aria-label="Instagram" style="display:inline-block;margin:0 8px;text-decoration:none;"><img src="https://icons.iconarchive.com/icons/simpleicons-team/simple/128/instagram-icon.png" width="22" height="22" alt="Instagram" style="display:inline-block;border:0;outline:none;text-decoration:none;width:22px;height:22px;vertical-align:middle;"/></a>
+  <a href="https://www.facebook.com/foundersnest.io" aria-label="Facebook" style="display:inline-block;margin:0 8px;text-decoration:none;"><img src="https://icons.iconarchive.com/icons/simpleicons-team/simple/128/facebook-icon.png" width="22" height="22" alt="Facebook" style="display:inline-block;border:0;outline:none;text-decoration:none;width:22px;height:22px;vertical-align:middle;"/></a>
+</p>
+<p style="margin:0 0 12px;color:#6b7280;font-size:13px;line-height:1.5;">&copy; 2026 FoundersNest. All rights reserved.</p>
+<p style="margin:0 0 12px;color:#6b7280;font-size:13px;line-height:1.5;">You are receiving this email because you signed up via FoundersNest.</p>
+<p style="margin:0 0 12px;color:#6b7280;font-size:13px;line-height:1.5;">FoundersNest<br/>701 Brazos Street<br/>Austin, Texas 78701</p>
+<p style="margin:0;color:#6b7280;font-size:13px;line-height:1.5;">
+  <a href="https://app.foundersnest.io/settings" style="color:#7c3aed;text-decoration:underline;">Update preferences</a>
+  &nbsp;&middot;&nbsp;
+  <a href="{% unsubscribe_url %}" style="color:#7c3aed;text-decoration:underline;">Unsubscribe</a>
+</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

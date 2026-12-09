@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Until Series B — Founders Uniform Drop 001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --cream: #faf8f3;
+    --paper: #f3efe4;
+    --black: #0d0d0d;
+    --charcoal: #1c1c1c;
+    --gold: #b8922a;
+    --gold-light: #d4ac45;
+    --gold-pale: #f5e9c8;
+    --gold-border: rgba(184,146,42,0.25);
+    --text: #1c1c1c;
+    --muted: #888;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 56px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    color: var(--black);
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    opacity: 0.5;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-cta {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    padding: 80px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .drop-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .drop-badge::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 9vw, 140px);
+    line-height: 0.88;
+    letter-spacing: 0.01em;
+    color: var(--black);
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both 0.1s;
+  }
+  .hero-title .gold { color: var(--gold); }
+
+  .hero-tagline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s ease both 0.2s;
+  }
+  .hero-tagline::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 14px;
+    animation: fadeUp 0.8s ease both 0.3s;
+  }
+
+  .btn-primary {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    border: 2px solid var(--black);
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    text-decoration: none;
+    display: inline-block;
+    border: 2px solid rgba(0,0,0,0.15);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--black); }
+
+  .hero-right {
+    height: 100vh;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 1s ease both 0.3s;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 70%, rgba(184,146,42,0.07) 0%, transparent 60%),
+      radial-gradient(circle at 80% 20%, rgba(184,146,42,0.05) 0%, transparent 50%);
+  }
+
+  .hero-visual {
+    position: relative;
+    text-align: center;
+    padding: 60px;
+  }
+
+  .hero-visual-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .hero-merch-card {
+    background: var(--white);
+    padding: 56px 64px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+    display: inline-block;
+    position: relative;
+  }
+  .hero-merch-card::before {
+    content: '';
+    position: absolute;
+    top: 12px; left: 12px; right: -12px; bottom: -12px;
+    border: 1px solid var(--gold-border);
+    z-index: -1;
+  }
+
+  .hmc-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .hmc-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 6vw, 80px);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  .hmc-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    justify-content: center;
+  }
+  .hmc-rule::before, .hmc-rule::after { content: '—'; opacity: 0.4; }
+
+  .hmc-rocket {
+    font-size: 2.8rem;
+    display: block;
+    margin-top: 16px;
+    animation: rocketFloat 3s ease-in-out infinite;
+  }
+
+  .hmc-sub {
+    margin-top: 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.35;
+  }
+
+  @keyframes rocketFloat {
+    0%, 100% { transform: translateY(0) rotate(-45deg); }
+    50% { transform: translateY(-7px) rotate(-45deg); }
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: var(--black);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--black);
+    color: var(--gold);
+    padding: 13px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 22s linear infinite;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--black);
+    margin-bottom: 20px;
+  }
+
+  /* PRODUCTS */
+  .products {
+    padding: 100px 56px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .products-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 56px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .products-header-right {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 320px;
+    text-align: right;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .product-card {
+    background: var(--cream);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  }
+
+  .product-mockup {
+    width: 100%;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-mockup.white { background: #fff; border: 1px solid var(--border); }
+  .product-mockup.black { background: var(--black); }
+  .product-mockup.paper { background: var(--paper); }
+  .product-mockup.gold-bg { background: linear-gradient(135deg, #f5e9c8 0%, #ede0b0 100%); }
+
+  .merch-design {
+    text-align: center;
+    padding: 28px 24px;
+    width: 100%;
+  }
+
+  .md-title {
+    font-family: 'Bebas Neue', sans-serif;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+
+  .md-rule {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .md-rule::before, .md-rule::after { content: '—'; opacity: 0.4; }
+
+  .product-meta {
+    padding: 18px 16px 20px;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+  }
+
+  .product-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.6rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 10px;
+    line-height: 1;
+  }
+
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .product-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .product-price .original {
+    text-decoration: line-through;
+    opacity: 0.35;
+    margin-right: 6px;
+    font-weight: 400;
+  }
+  .product-price .sale { color: var(--gold); }
+
+  .add-btn {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    font-weight: 700;
+  }
+  .add-btn:hover { background: var(--gold); }
+
+  /* MANIFESTO */
+  .manifesto {
+    background: var(--black);
+    padding: 120px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .manifesto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(184,146,42,0.06) 0%, transparent 70%);
+  }
+
+  .manifesto-quote {
+    position: relative;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 80px);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    max-width: 860px;
+    margin: 0 auto 36px;
+    color: #fff;
+  }
+  .manifesto-quote em { font-style: normal; color: var(--gold); }
+
+  .manifesto-body {
+    position: relative;
+    max-width: 540px;
+    margin: 0 auto 48px;
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .manifesto-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    position: relative;
+  }
+  .manifesto-rule::before, .manifesto-rule::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.3;
+  }
+
+  /* FEATURES */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .feature {
+    padding: 52px 44px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .feature:last-child { border-right: none; }
+  .feature-icon { font-size: 1.8rem; margin-bottom: 18px; display: block; }
+  .feature-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.88rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+  .feature-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* BRAND SECTION */
+  .brand-section {
+    padding: 100px 56px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .brand-badge {
+    background: var(--cream);
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .brand-badge::after {
+    content: '';
+    position: absolute;
+    top: 16px; right: -16px; bottom: -16px; left: -16px;
+    border: 1px solid var(--gold-border);
+    z-index: -1;
+  }
+
+  .brand-badge-inner { text-align: center; }
+  .bb-arc {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.4;
+    margin-bottom: 4px;
+  }
+  .bb-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.88;
+    color: var(--black);
+    letter-spacing: 0.01em;
+  }
+  .bb-script {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin: 6px 0 16px;
+    letter-spacing: 0.05em;
+  }
+  .bb-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .bb-divider::before, .bb-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.3;
+    max-width: 60px;
+  }
+  .bb-est {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .bb-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.5;
+    margin-top: 8px;
+  }
+
+  .brand-text p {
+    font-size: 0.98rem;
+    line-height: 1.85;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .brand-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 48px;
+    border: 1px solid var(--border);
+  }
+  .brand-stat { background: var(--white); padding: 28px 20px; text-align: center; }
+  .bs-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .bs-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* WAITLIST */
+  .waitlist {
+    background: var(--cream);
+    padding: 100px 56px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .waitlist-inner { max-width: 520px; margin: 0 auto; }
+
+  .waitlist-form { display: flex; margin-top: 36px; }
+  .waitlist-form input {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.15);
+    border-right: none;
+    padding: 15px 20px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .waitlist-form input::placeholder { opacity: 0.35; }
+  .waitlist-form input:focus { border-color: var(--gold); }
+  .waitlist-form button {
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 15px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .waitlist-form button:hover { background: var(--black); }
+
+  /* FOOTER */
+  footer {
+    padding: 36px 56px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: var(--white);
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--black);
+    opacity: 0.35;
+  }
+  .footer-brand span { color: var(--gold); opacity: 1; }
+
+  .footer-links { display: flex; gap: 28px; list-style: none; }
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .brand-section { grid-template-columns: 1fr; gap: 48px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 60vw; min-height: 400px; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero-left { padding: 48px 24px; }
+    .products { padding: 60px 20px; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .products-header-right { text-align: left; }
+    .manifesto { padding: 80px 24px; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .brand-section { padding: 60px 24px; }
+    .waitlist { padding: 80px 24px; }
+    .waitlist-form { flex-direction: column; }
+    .waitlist-form input { border-right: 1px solid rgba(0,0,0,0.15); border-bottom: none; }
+    footer { padding: 28px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Founders<span>Nest</span></div>
+  <ul class="nav-links">
+    <li><a href="#drop">The Drop</a></li>
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#brand">FU Brand</a></li>
+    <li><a href="#waitlist">Early Access</a></li>
+  </ul>
+  <a href="#drop" class="nav-cta">Shop Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="drop-badge">Drop 001 — Pre-Series B Era</div>
+    <h1 class="hero-title">Single<br>Until<br><span class="gold">Series B</span></h1>
+    <p class="hero-tagline">Grind Now &bull; Love Later</p>
+    <div class="hero-cta-group">
+      <a href="#drop" class="btn-primary">Shop the Drop</a>
+      <a href="#manifesto" class="btn-outline">Read the Manifesto</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <p class="hero-visual-label">Founders Uniform® — Drop 001</p>
+      <div class="hero-merch-card">
+        <p class="hmc-eyebrow">Founders Uniform®</p>
+        <div class="hmc-title">SINGLE<br>UNTIL<br><span style="color:var(--gold);">SERIES B</span></div>
+        <div class="hmc-rule">Grind Now &bull; Love Later</div>
+        <span class="hmc-rocket">🚀</span>
+        <p class="hmc-sub">No Time for Feelings</p>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">Scroll</div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    &nbsp;&nbsp;&nbsp; NO TIME FOR FEELINGS &bull; GRIND NOW &bull; LOVE LATER &bull; BUILD &bull; SHIP &bull; REPEAT &bull; PRE-SERIES B ERA &bull; SINGLE UNTIL SERIES B &bull; FOUNDERS UNIFORM &bull; DROP 001 &bull; NO TIME FOR FEELINGS &bull; GRIND NOW &bull; LOVE LATER &bull; BUILD &bull; SHIP &bull; REPEAT &bull; PRE-SERIES B ERA &bull; SINGLE UNTIL SERIES B &bull; FOUNDERS UNIFORM &bull; DROP 001 &nbsp;&nbsp;&nbsp; NO TIME FOR FEELINGS &bull; GRIND NOW &bull; LOVE LATER &bull; BUILD &bull; SHIP &bull; REPEAT &bull; PRE-SERIES B ERA &bull; SINGLE UNTIL SERIES B &bull; FOUNDERS UNIFORM &bull; DROP 001 &bull; NO TIME FOR FEELINGS &bull; GRIND NOW &bull; LOVE LATER &bull; BUILD &bull; SHIP &bull; REPEAT &bull; PRE-SERIES B ERA &bull; SINGLE UNTIL SERIES B &bull; FOUNDERS UNIFORM &bull; DROP 001 &nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<section class="products" id="drop">
+  <div class="products-header reveal">
+    <div>
+      <p class="section-label">Drop 001</p>
+      <h2 class="section-title">The Collection</h2>
+    </div>
+    <p class="products-header-right">Gear built for the build phase — when the only relationship that matters is the one between you and the vision.</p>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-mockup white">
+        <div class="merch-design">
+          <div class="md-title" style="font-size:2.4rem; color:var(--black);">SINGLE<br>UNTIL<br>SERIES B</div>
+          <div class="md-rule" style="color:var(--muted);">Grind Now &bull; Love Later</div>
+          <div style="font-size:2rem; margin-top:8px;">🚀</div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; opacity:0.3; margin-top:10px;">No Time for Feelings</div>
+        </div>
+      </div>
+      <div class="product-meta">
+        <p class="product-tag">Heavyweight Tee</p>
+        <p class="product-name">White Classic</p>
+        <div class="product-footer">
+          <p class="product-price">$38</p>
+          <button class="add-btn" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" style="transition-delay:0.1s">
+      <div class="product-mockup black">
+        <div class="merch-design">
+          <div class="md-title" style="font-size:2.2rem; color:#f0ead6;">SINGLE<br>UNTIL<br>SERIES B</div>
+          <div class="md-rule" style="color:rgba(240,234,214,0.5);">Grind Now &bull; Love Later</div>
+          <div style="font-size:2rem; margin-top:8px;">🚀</div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(240,234,214,0.25); margin-top:10px;">Pre-Series B Era</div>
+        </div>
+      </div>
+      <div class="product-meta">
+        <p class="product-tag">Premium Hoodie</p>
+        <p class="product-name">Stealth Black</p>
+        <div class="product-footer">
+          <p class="product-price">$68</p>
+          <button class="add-btn" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" style="transition-delay:0.2s">
+      <div class="product-mockup paper">
+        <div class="merch-design">
+          <div style="font-size:3.5rem; margin-bottom:12px;">🧢</div>
+          <div class="md-title" style="font-size:1.7rem; color:var(--black);">SINGLE<br>UNTIL<br>SERIES B</div>
+          <div style="margin-top:12px; font-size:1.4rem;">🚀</div>
+        </div>
+      </div>
+      <div class="product-meta">
+        <p class="product-tag">Dad Cap</p>
+        <p class="product-name">Embroidered Black</p>
+        <div class="product-footer">
+          <p class="product-price">$32</p>
+          <button class="add-btn" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" style="transition-delay:0.3s">
+      <div class="product-mockup gold-bg">
+        <div class="merch-design">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.65rem; letter-spacing:0.38em; color:var(--gold); text-transform:uppercase; margin-bottom:10px;">Founder's Bundle</div>
+          <div class="md-title" style="font-size:2.8rem; color:var(--black);">THE<br>FULL<br>KIT</div>
+          <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; font-size:1.5rem;">🧢 👕 🧥</div>
+          <div style="margin-top:14px; background:var(--gold); color:var(--white); font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; padding:5px 14px; display:inline-block;">Save $28</div>
+        </div>
+      </div>
+      <div class="product-meta">
+        <p class="product-tag">Bundle Deal</p>
+        <p class="product-name">Founder's Kit</p>
+        <div class="product-footer">
+          <p class="product-price"><span class="original">$138</span><span class="sale">$110</span></p>
+          <button class="add-btn" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="features reveal">
+  <div class="feature">
+    <span class="feature-icon">🏗️</span>
+    <p class="feature-title">Built Different</p>
+    <p class="feature-desc">Premium heavyweight cotton. Structured fits. Made for long build sessions.</p>
+  </div>
+  <div class="feature">
+    <span class="feature-icon">🚀</span>
+    <p class="feature-title">Limited Drop</p>
+    <p class="feature-desc">Drop 001. Pre-Series B Era. Once it's gone, it's gone.</p>
+  </div>
+  <div class="feature">
+    <span class="feature-icon">🌍</span>
+    <p class="feature-title">Ships Worldwide</p>
+    <p class="feature-desc">To wherever you're building from. 5–10 business days.</p>
+  </div>
+  <div class="feature">
+    <span class="feature-icon">🔒</span>
+    <p class="feature-title">Secure Checkout</p>
+    <p class="feature-desc">Stripe-powered. Safe as your equity vesting schedule.</p>
+  </div>
+</div>
+
+<section class="manifesto" id="manifesto">
+  <p class="section-label reveal" style="color:var(--gold);">The Founders Manifesto</p>
+  <blockquote class="manifesto-quote reveal">"You're not <em>single.</em><br>You're <em>focused.</em>"</blockquote>
+  <p class="manifesto-body reveal">Before the term sheets. Before the press. Before anyone calls it a success. There's just you, the vision, and the grind. This gear is for that chapter — the pre-Series B era that most people never see and every founder lives. Wear it proud.</p>
+  <div class="manifesto-rule reveal">Build &bull; Ship &bull; Repeat</div>
+</section>
+
+<section id="brand">
+  <div class="brand-section">
+    <div class="brand-badge reveal">
+      <div class="brand-badge-inner">
+        <p class="bb-arc">Founders</p>
+        <div class="bb-main">UNIFORM</div>
+        <div class="bb-script">Uniform®</div>
+        <div class="bb-divider">
+          <span class="bb-est">Est.</span>
+          <span style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.65rem; letter-spacing:0.3em; color:var(--muted);">2025</span>
+        </div>
+        <p class="bb-tagline">Build &bull; Ship &bull; Repeat</p>
+      </div>
+    </div>
+
+    <div class="brand-text reveal">
+      <p class="section-label">About the Brand</p>
+      <h2 class="section-title">Founders<br>Uniform®</h2>
+      <p>Founders Uniform is the official gear brand of FoundersNest — built for the operators, builders, and misfits who chose the startup life over everything else. No lifestyle-brand fluff. No VC cosplay.</p>
+      <p>Every piece carries the mantra: <strong>Build. Ship. Repeat.</strong> Because that's the only routine that matters when you're pre-exit.</p>
+      <div class="brand-stats">
+        <div class="brand-stat"><span class="bs-num">001</span><span class="bs-label">First Drop</span></div>
+        <div class="brand-stat"><span class="bs-num">3</span><span class="bs-label">Pieces</span></div>
+        <div class="brand-stat"><span class="bs-num">∞</span><span class="bs-label">Grind</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="waitlist" id="waitlist">
+  <div class="waitlist-inner">
+    <p class="section-label reveal">Drop 002 Coming Soon</p>
+    <h2 class="section-title reveal">Get Early Access</h2>
+    <p class="reveal" style="color:var(--muted); line-height:1.75; font-size:0.95rem;">Join the FoundersNest list. Early access, exclusive pricing, and first dibs on limited runs before they go public.</p>
+    <form class="waitlist-form reveal" onsubmit="handleSubmit(event)">
+      <input type="email" placeholder="your@startup.com" required>
+      <button type="submit">I'm In 🚀</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Founders<span>Nest</span> × Founders Uniform®</div>
+  <ul class="footer-links">
+    <li><a href="#">Sizing Guide</a></li>
+    <li><a href="#">Shipping</a></li>
+    <li><a href="#">Returns</a></li>
+    <li><a href="#">foundersnest.io</a></li>
+  </ul>
+  <p style="font-size:0.7rem; color:var(--muted); font-family:'Barlow Condensed',sans-serif; letter-spacing:0.15em;">© 2025 FoundersNest. Drop 001 — Pre-Series B Era.</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  function addToCart(btn) {
+    const orig = btn.textContent;
+    btn.textContent = '✓';
+    btn.style.background = '#22c55e';
+    setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 1800);
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = "You're In! 🎉";
+    btn.style.background = '#22c55e';
+    setTimeout(() => { btn.textContent = "I'm In 🚀"; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+</script>
+</body>
+</html>

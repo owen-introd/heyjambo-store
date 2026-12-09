@@ -1,0 +1,75 @@
+<section class="drops-section" id="drops">
+  <div style="max-width:1200px;margin:0 auto 40px" class="reveal">
+    <span class="s-label" style="color:var(--gold)">{{ section.settings.label }}</span>
+    <div class="s-title s-title--white">{{ section.settings.title }}</div>
+  </div>
+
+  <div class="drops-grid reveal">
+    {% for block in section.blocks %}
+      {% if block.type == 'drop' %}
+        <div class="drop-card{% if block.settings.is_gold %} drop-card--gold{% endif %}"
+          style="{% if block.settings.is_gold %}background:linear-gradient(135deg,#1a1200,#111);border:1px solid rgba(184,146,42,.2){% endif %}"
+          {{ block.shopify_attributes }}>
+          <div class="drop-card__number" style="{% if block.settings.is_gold %}color:rgba(184,146,42,.12){% endif %}">{{ block.settings.drop_number }}</div>
+          <div class="drop-card__emoji">{{ block.settings.emoji }}</div>
+          <div class="drop-card__name" style="{% if block.settings.is_gold %}color:var(--gold){% endif %}">{{ block.settings.name }}</div>
+          <div class="drop-card__tagline" style="{% if block.settings.is_gold %}color:rgba(184,146,42,.6){% endif %}">"{{ block.settings.tagline }}"</div>
+          <div class="drop-card__price">{{ block.settings.price }}</div>
+          <div class="drop-card__coming" style="{% if block.settings.is_gold %}color:var(--gold);background:rgba(184,146,42,.08);border:1px solid rgba(184,146,42,.2){% endif %}">{{ block.settings.coming_date }}</div>
+        </div>
+      {% elsif block.type == 'notify' %}
+        <div class="drop-card" style="background:#0a0a0a;cursor:default" {{ block.shopify_attributes }}>
+          <div style="font-family:var(--fc);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#333;margin-bottom:8px">Get Early Access</div>
+          <div style="font-size:22px;margin-bottom:12px">📬</div>
+          <div style="font-size:11px;color:#444;margin-bottom:14px;line-height:1.5">Be first when the next drop lands.</div>
+          <input type="email" placeholder="your@startup.io"
+            style="width:100%;background:#111;border:1px solid #222;color:#f0ead6;padding:10px 12px;font-family:var(--fn);font-size:11px;margin-bottom:8px;outline:none"/>
+          <button
+            style="width:100%;background:var(--gold);color:var(--black);font-family:var(--fc);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:10px;border:none;cursor:pointer;transition:background .2s"
+            onclick="this.textContent='You\'re In 🚀';this.style.background='#22c55e'">
+            Notify Me
+          </button>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Upcoming Drops",
+  "settings": [
+    {"type": "text", "id": "label", "label": "Label", "default": "Coming Soon"},
+    {"type": "text", "id": "title", "label": "Title", "default": "Upcoming Drops"}
+  ],
+  "blocks": [
+    {
+      "type": "drop",
+      "name": "Drop",
+      "settings": [
+        {"type": "text", "id": "drop_number", "label": "Drop number", "default": "02"},
+        {"type": "text", "id": "emoji", "label": "Emoji", "default": "⚡"},
+        {"type": "text", "id": "name", "label": "Name", "default": "Fundraising Mode"},
+        {"type": "text", "id": "tagline", "label": "Tagline", "default": "Sleep optional."},
+        {"type": "text", "id": "price", "label": "Price", "default": "from $42"},
+        {"type": "text", "id": "coming_date", "label": "Coming date", "default": "Drop 002 · April 2026"},
+        {"type": "checkbox", "id": "is_gold", "label": "Gold edition style", "default": false}
+      ]
+    },
+    {"type": "notify", "name": "Email Notify Block", "settings": []}
+  ],
+  "presets": [
+    {
+      "name": "Upcoming Drops",
+      "blocks": [
+        {"type": "drop", "settings": {"drop_number": "02", "emoji": "⚡", "name": "Fundraising Mode", "tagline": "Sleep optional.", "price": "from $42", "coming_date": "Drop 002 · April 2026"}},
+        {"type": "drop", "settings": {"drop_number": "03", "emoji": "🧠", "name": "Built Different", "tagline": "They won't understand.", "price": "from $42", "coming_date": "Drop 003 · May 2026"}},
+        {"type": "drop", "settings": {"drop_number": "04", "emoji": "💀", "name": "Burn Rate: Personal Life", "tagline": "Worth it.", "price": "from $42", "coming_date": "Drop 004 · June 2026"}},
+        {"type": "drop", "settings": {"drop_number": "05", "emoji": "🚀", "name": "Bootstrapping Season", "tagline": "Profitable > Popular.", "price": "from $42", "coming_date": "Drop 005 · July 2026"}},
+        {"type": "drop", "settings": {"drop_number": "G1", "emoji": "✦", "name": "Gold Series Drop", "tagline": "The premium line.", "price": "from $78", "coming_date": "Gold Edition · Limited to 100", "is_gold": true}},
+        {"type": "notify"}
+      ]
+    }
+  ]
+}
+{% endschema %}

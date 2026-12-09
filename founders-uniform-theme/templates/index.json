@@ -1,0 +1,372 @@
+{
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "<p>🚀 Free shipping over $75 · Printful on-demand · Ships 3–5 days · Use code <strong>LAUNCH20</strong></p>",
+        "bg_color": "#0d0d0d",
+        "text_color": "#b8922a"
+      }
+    },
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "minimal": false,
+        "tag": "Drop 001 · Now Live",
+        "main_text": "Single<br>Until<br><span class=\"gold\">Series B</span>",
+        "tagline": "Grind Now · Love Later",
+        "social_proof": "Worn by founders at SXSW, YC, & beyond",
+        "cta_primary_label": "Shop the Drop",
+        "cta_primary_url": "#shop",
+        "cta_secondary_label": "Read the Manifesto",
+        "cta_secondary_url": "#manifesto",
+        "card_label": "Founders Uniform® — Drop 001",
+        "card_title": "SINGLE<br>UNTIL<br><span class=\"gold\">SERIES B</span>",
+        "card_rule": "Grind Now • Love Later",
+        "sub_text": "No Time for Feelings"
+      }
+    },
+    "ticker": {
+      "type": "ticker",
+      "settings": {
+        "text": "NO TIME FOR FEELINGS • GRIND NOW • LOVE LATER • BUILD • SHIP • REPEAT • PRE-SERIES B ERA • SINGLE UNTIL SERIES B • FOUNDERS UNIFORM • DROP 001 • NO TIME FOR FEELINGS • GRIND NOW • LOVE LATER • BUILD • SHIP • REPEAT • PRE-SERIES B ERA • SINGLE UNTIL SERIES B • FOUNDERS UNIFORM • DROP 001"
+      }
+    },
+    "featured_product": {
+      "type": "featured-product",
+      "settings": {
+        "eyebrow": "Drop 001 · Hero Product",
+        "description": "Not a joke. A lifestyle. Built for founders who know relationships can wait — but momentum can't. 100% preshrunk cotton. Printful on-demand. Ships in 3–5 business days.",
+        "shipping_note": "Free shipping over $75"
+      }
+    },
+    "features": {
+      "type": "features-grid",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "🏗️",
+            "title": "Built Different",
+            "description": "Premium heavyweight cotton. Structured fits. Made for long build sessions."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "🚀",
+            "title": "Limited Drop",
+            "description": "Drop 001. Pre-Series B Era. Once it's gone, it's gone."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "🌍",
+            "title": "Ships Worldwide",
+            "description": "Wherever you're building from. 3–5 business days via Printful."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "🔒",
+            "title": "Secure Checkout",
+            "description": "Stripe-powered. Safe as your equity vesting schedule."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ]
+    },
+    "grid": {
+      "type": "product-grid",
+      "settings": {
+        "label": "Full Catalog",
+        "title": "All Products",
+        "note": "Gear built for the build phase — when the only relationship that matters is the one between you and the vision.",
+        "collection": "all",
+        "products_per_row": 3,
+        "show_badges": true
+      }
+    },
+    "collections": {
+      "type": "collection-showcase",
+      "settings": {
+        "label": "Shop by Vibe",
+        "title": "Collections"
+      },
+      "blocks": {
+        "card_1": {
+          "type": "collection_card",
+          "settings": {
+            "label_text": "Collection 01",
+            "title": "Fundraising\nMode",
+            "tagline": "Single Until Series B · VC > Dating · No Time for Feelings",
+            "footer_text": "3 products · from $34",
+            "arrow_text": "→"
+          }
+        },
+        "card_2": {
+          "type": "collection_card",
+          "settings": {
+            "label_text": "Collection 02",
+            "title": "Builder\nMentality",
+            "tagline": "Built Different · Shipping > Talking · Execution Only",
+            "footer_text": "3 products · from $38",
+            "arrow_text": "→"
+          }
+        },
+        "card_3": {
+          "type": "collection_card",
+          "settings": {
+            "label_text": "Collection 03",
+            "title": "Bootstrappers\nClub",
+            "tagline": "No VC No Problem · Revenue First · Profitable > Popular",
+            "footer_text": "3 products · from $38",
+            "arrow_text": "→"
+          }
+        },
+        "card_4": {
+          "type": "collection_card",
+          "settings": {
+            "label_text": "Bundle · Save 15%",
+            "title": "Founder\nPack",
+            "tagline": "Hat + Hoodie + Tee · The full uniform",
+            "footer_text": "Limited · $119 (save $24)",
+            "arrow_text": "🔥",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ]
+    },
+    "ugc": {
+      "type": "ugc-wall",
+      "settings": {
+        "title": "Founders Wearing the Uniform",
+        "hashtag": "FoundersUniform",
+        "instagram_api_enabled": false
+      },
+      "blocks": {
+        "ugc_1": {
+          "type": "ugc_photo",
+          "settings": {
+            "placeholder_glyph": "👨🏽‍💻👩🏾‍💼",
+            "caption": "Tag @FoundersUniform to be featured",
+            "accent_text": "Add Your Photo →",
+            "overlay_title": "Be the first 🔥",
+            "overlay_subtitle": "Tag @FoundersUniform on IG",
+            "instagram_url": "https://instagram.com"
+          }
+        },
+        "ugc_2": {
+          "type": "ugc_photo",
+          "settings": {
+            "placeholder_glyph": "🧑🏿‍💻",
+            "caption": "Marcus, 3× founder\nSeries A · NYC",
+            "overlay_title": "Single Until Series B Tee",
+            "overlay_subtitle": "Black / Cream · Size L"
+          }
+        },
+        "ugc_3": {
+          "type": "ugc_photo",
+          "settings": {
+            "placeholder_glyph": "👩🏽‍🚀",
+            "caption": "Priya, HealthTech\nPre-Seed · Austin",
+            "overlay_title": "Bootstrapping Season Hoodie",
+            "overlay_subtitle": "Black / Cream · Size M"
+          }
+        },
+        "ugc_4": {
+          "type": "ugc_photo",
+          "settings": {
+            "placeholder_glyph": "👨🏻‍🔬",
+            "caption": "Jake, AI startup\nYC W26 · SF",
+            "overlay_title": "Execution > Everything Tee",
+            "overlay_subtitle": "White / Black · Size M"
+          }
+        },
+        "ugc_5": {
+          "type": "ugc_photo",
+          "settings": {
+            "placeholder_glyph": "👩🏾‍🎤",
+            "caption": "Zoe, SaaS founder\nBootstrap · London",
+            "overlay_title": "No VC No Problem Hoodie",
+            "overlay_subtitle": "Black / Gold · Size S"
+          }
+        },
+        "ugc_6": {
+          "type": "ugc_photo",
+          "settings": {
+            "placeholder_glyph": "🧑🏽‍💼",
+            "caption": "Omar, FinTech\nSeed · Dubai",
+            "overlay_title": "Fundraising Mode Cap",
+            "overlay_subtitle": "Black / Cream · One Size"
+          }
+        }
+      },
+      "block_order": [
+        "ugc_1",
+        "ugc_2",
+        "ugc_3",
+        "ugc_4",
+        "ugc_5",
+        "ugc_6"
+      ]
+    },
+    "drops": {
+      "type": "upcoming-drops",
+      "settings": {
+        "label": "Coming Soon",
+        "title": "Upcoming Drops"
+      },
+      "blocks": {
+        "drop_1": {
+          "type": "drop",
+          "settings": {
+            "number": "02",
+            "icon": "⚡",
+            "name": "Fundraising\nMode",
+            "tagline": "\"Sleep optional.\"",
+            "price_text": "from $42",
+            "availability_text": "Drop 002 · April 2026"
+          }
+        },
+        "drop_2": {
+          "type": "drop",
+          "settings": {
+            "number": "03",
+            "icon": "🧠",
+            "name": "Built\nDifferent",
+            "tagline": "\"They won't understand.\"",
+            "price_text": "from $42",
+            "availability_text": "Drop 003 · May 2026"
+          }
+        },
+        "drop_3": {
+          "type": "drop",
+          "settings": {
+            "number": "04",
+            "icon": "💀",
+            "name": "Burn Rate:\nPersonal Life",
+            "tagline": "\"Worth it.\"",
+            "price_text": "from $42",
+            "availability_text": "Drop 004 · June 2026"
+          }
+        },
+        "drop_4": {
+          "type": "drop",
+          "settings": {
+            "number": "05",
+            "icon": "🚀",
+            "name": "Bootstrapping\nSeason",
+            "tagline": "\"Profitable > Popular.\"",
+            "price_text": "from $42",
+            "availability_text": "Drop 005 · July 2026"
+          }
+        },
+        "drop_5": {
+          "type": "drop",
+          "settings": {
+            "number": "G1",
+            "icon": "✦",
+            "name": "Gold Series\nDrop",
+            "tagline": "\"The premium line.\"",
+            "price_text": "from $78",
+            "availability_text": "Gold Edition · Limited to 100",
+            "highlight": true
+          }
+        },
+        "waitlist": {
+          "type": "waitlist",
+          "settings": {
+            "label": "Get Early Access",
+            "icon": "📬",
+            "body": "Be first when the next drop lands.",
+            "placeholder": "your@startup.io",
+            "button_label": "Notify Me"
+          }
+        }
+      },
+      "block_order": [
+        "drop_1",
+        "drop_2",
+        "drop_3",
+        "drop_4",
+        "drop_5",
+        "waitlist"
+      ]
+    },
+    "manifesto": {
+      "type": "manifesto",
+      "settings": {
+        "label": "The Founders Manifesto",
+        "headline": "\"You're not <em>single.</em><br>You're <em>focused.</em>\"",
+        "body": "<p>Before the term sheets. Before the press. Before anyone calls it a success. There's just you, the vision, and the grind. This isn't merch — it's a signal. A uniform for founders who show up before 6am, miss the parties because they're shipping, and measure success in revenue, not rounds raised.</p>",
+        "rule_text": "Build • Ship • Repeat",
+        "stat_1_number": "840+",
+        "stat_1_label": "Founders wearing it",
+        "stat_2_number": "3",
+        "stat_2_label": "Colorways · Drop 001",
+        "stat_3_number": "Est.",
+        "stat_3_label": "2025 · FoundersNest",
+        "cta_label": "Shop the Uniform →",
+        "cta_url": "#shop"
+      }
+    },
+    "brand": {
+      "type": "brand-story",
+      "settings": {
+        "label": "About the Brand",
+        "title": "Founders\nUniform®",
+        "body": "<p>Founders Uniform is the official gear brand of FoundersNest — built for the operators, builders, and misfits who chose the startup life over everything else. No lifestyle-brand fluff. No VC cosplay.</p><p>Every piece carries the mantra: <strong>Build. Ship. Repeat.</strong> Because that's the only routine that matters when you're pre-exit.</p>",
+        "badge_arc": "Founders",
+        "badge_main": "UNIFORM",
+        "badge_script": "Uniform®",
+        "badge_est_label": "Est.",
+        "badge_est_value": "2025",
+        "badge_tagline": "Build • Ship • Repeat",
+        "stat_1_number": "001",
+        "stat_1_label": "First Drop",
+        "stat_2_number": "8",
+        "stat_2_label": "SKUs",
+        "stat_3_number": "∞",
+        "stat_3_label": "Grind"
+      }
+    },
+    "waitlist_signup": {
+      "type": "waitlist-signup",
+      "settings": {
+        "label": "Drop 002 Coming Soon",
+        "title": "Get Early Access",
+        "copy": "Join the FoundersNest list. Early access, exclusive pricing, and first dibs on limited runs before they go public.",
+        "placeholder": "your@startup.com",
+        "button_label": "I'm In 🚀"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "hero",
+    "ticker",
+    "featured_product",
+    "features",
+    "grid",
+    "collections",
+    "ugc",
+    "drops",
+    "manifesto",
+    "brand",
+    "waitlist_signup"
+  ]
+}

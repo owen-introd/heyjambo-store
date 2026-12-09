@@ -1,0 +1,94 @@
+<div class="page-section">
+  <div class="section-inner">
+    <span class="s-label">Checkout</span>
+    <div class="s-title" style="margin-bottom:40px">Your Cart</div>
+
+    {% if cart.item_count > 0 %}
+      <form action="/cart" method="post" novalidate id="cart-form">
+        <div style="display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start">
+
+          <div>
+            {% for item in cart.items %}
+              <div class="cart-item">
+                {% if item.image %}
+                  <img class="cart-item__img" src="{{ item.image | image_url: width: 144 }}"
+                    alt="{{ item.title | escape }}" width="72" height="72" loading="lazy">
+                {% else %}
+                  <div class="cart-item__img" style="background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:28px">
+                    {% if item.product.type == 'cap' %}🧢{% elsif item.product.type == 'hoodie' %}🧥{% else %}👕{% endif %}
+                  </div>
+                {% endif %}
+                <div class="cart-item__info">
+                  <div class="cart-item__title"><a href="{{ item.url }}">{{ item.product.title }}</a></div>
+                  <div class="cart-item__variant">{{ item.variant.title }}</div>
+                  <div class="cart-item__qty-row">
+                    <a class="qty-btn" href="/cart/change?id={{ item.key }}&quantity={{ item.quantity | minus: 1 }}">−</a>
+                    <span class="qty-display">{{ item.quantity }}</span>
+                    <a class="qty-btn" href="/cart/change?id={{ item.key }}&quantity={{ item.quantity | plus: 1 }}">+</a>
+                    <a class="cart-item__remove" href="/cart/change?id={{ item.key }}&quantity=0">Remove</a>
+                  </div>
+                </div>
+                <div class="cart-item__price">{{ item.final_line_price | money }}</div>
+              </div>
+            {% endfor %}
+
+            {% if cart.cart_level_discount_applications.size > 0 %}
+              <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+                {% for discount in cart.cart_level_discount_applications %}
+                  <div style="display:flex;justify-content:space-between;font-family:var(--fc);font-size:11px;color:#22c55e;font-weight:800;letter-spacing:.08em;text-transform:uppercase">
+                    <span>{{ discount.title }}</span>
+                    <span>-{{ discount.total_allocated_amount | money }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div style="background:var(--cream);padding:32px;border-top:3px solid var(--gold);position:sticky;top:80px">
+            <div style="font-family:var(--fc);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px">Order Summary</div>
+
+            <div class="cart-subtotal" style="margin-bottom:16px">
+              <span class="cart-subtotal__label">Subtotal</span>
+              <span class="cart-subtotal__amount">{{ cart.total_price | money }}</span>
+            </div>
+
+            <div style="margin-bottom:20px">
+              <input type="text" name="discount" placeholder="Discount code (e.g. LAUNCH20)"
+                style="width:100%;border:1px solid var(--border);background:var(--white);padding:11px 14px;font-family:var(--fn);font-size:12px;outline:none;transition:border-color .2s;margin-bottom:8px"
+                onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+              <button type="submit" name="update" style="width:100%;background:transparent;border:1px solid var(--border);font-family:var(--fc);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:10px;cursor:pointer;color:var(--muted);transition:all .2s"
+                onmouseover="this.style.borderColor='var(--black)';this.style.color='var(--black)'"
+                onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Apply Code</button>
+            </div>
+
+            <p style="font-family:var(--fc);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:20px">Shipping and taxes calculated at checkout.</p>
+
+            <button type="submit" name="checkout" class="cart-drawer__checkout" style="width:100%;display:block;margin-bottom:10px">
+              Proceed to Checkout →
+            </button>
+            <a href="/collections/all" class="cart-drawer__continue" style="display:block;text-align:center">
+              Continue Shopping
+            </a>
+            <p style="font-family:var(--fc);font-size:9px;color:var(--muted);text-align:center;margin-top:14px;letter-spacing:.08em">🔒 Secure checkout · Printful fulfillment</p>
+          </div>
+
+        </div>
+      </form>
+
+    {% else %}
+      <div style="text-align:center;padding:80px 24px">
+        <div style="font-size:56px;margin-bottom:20px">🚀</div>
+        <div class="s-title" style="margin-bottom:12px">Your Cart is Empty</div>
+        <p style="color:var(--muted);max-width:320px;margin:0 auto 28px;line-height:1.7">Go build something first. The uniform is waiting.</p>
+        <a href="/collections/all" class="btn btn--primary btn--lg">Shop the Drop</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

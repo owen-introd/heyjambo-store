@@ -1,0 +1,141 @@
+<section id="brand">
+  <div class="brand-section">
+    <div class="brand-badge">
+      <div class="brand-badge-inner">
+        <p class="bb-arc">{{ section.settings.badge_arc }}</p>
+        <div class="bb-main">{{ section.settings.badge_main }}</div>
+        <div class="bb-script">{{ section.settings.badge_script }}</div>
+        <div class="bb-divider">
+          <span class="bb-est">{{ section.settings.badge_est_label }}</span>
+          <span class="bb-year">{{ section.settings.badge_est_value }}</span>
+        </div>
+        <p class="bb-tagline">{{ section.settings.badge_tagline }}</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="s-label">{{ section.settings.label }}</div>
+      <h2 class="s-title">{{ section.settings.title | newline_to_br }}</h2>
+      <div class="brand-text rte">
+        {{ section.settings.body }}
+      </div>
+      <div class="brand-stats">
+        <div class="brand-stat">
+          <span class="bs-num">{{ section.settings.stat_1_number }}</span>
+          <span class="bs-label">{{ section.settings.stat_1_label }}</span>
+        </div>
+        <div class="brand-stat">
+          <span class="bs-num">{{ section.settings.stat_2_number }}</span>
+          <span class="bs-label">{{ section.settings.stat_2_label }}</span>
+        </div>
+        <div class="brand-stat">
+          <span class="bs-num">{{ section.settings.stat_3_number }}</span>
+          <span class="bs-label">{{ section.settings.stat_3_label }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "About the Brand"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title",
+      "default": "Founders\nUniform®"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>Founders Uniform is the official gear brand of FoundersNest — built for the operators, builders, and misfits who chose the startup life over everything else. No lifestyle-brand fluff. No VC cosplay.</p><p>Every piece carries the mantra: <strong>Build. Ship. Repeat.</strong> Because that's the only routine that matters when you're pre-exit.</p>"
+    },
+    {
+      "type": "text",
+      "id": "badge_arc",
+      "label": "Badge arc",
+      "default": "Founders"
+    },
+    {
+      "type": "text",
+      "id": "badge_main",
+      "label": "Badge main",
+      "default": "UNIFORM"
+    },
+    {
+      "type": "text",
+      "id": "badge_script",
+      "label": "Badge script",
+      "default": "Uniform®"
+    },
+    {
+      "type": "text",
+      "id": "badge_est_label",
+      "label": "Badge est. label",
+      "default": "Est."
+    },
+    {
+      "type": "text",
+      "id": "badge_est_value",
+      "label": "Badge est. value",
+      "default": "2025"
+    },
+    {
+      "type": "text",
+      "id": "badge_tagline",
+      "label": "Badge tagline",
+      "default": "Build • Ship • Repeat"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_number",
+      "label": "Stat 1 number",
+      "default": "001"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 label",
+      "default": "First Drop"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_number",
+      "label": "Stat 2 number",
+      "default": "8"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 label",
+      "default": "SKUs"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_number",
+      "label": "Stat 3 number",
+      "default": "∞"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 label",
+      "default": "Grind"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand story"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,119 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign current_media = current_variant.featured_media | default: product.featured_media
+  assign atc_label = 'product.add_to_cart' | t
+  unless current_variant.available
+    assign atc_label = 'product.sold_out' | t
+  endunless
+-%}
+
+<section class="product-main{% if section.settings.enable_sticky_atc %} product-main--sticky{% endif %}" data-product-root>
+  <div class="container product-main__inner">
+    <div class="product-main__media-column">
+      <div class="product-main__gallery">
+        {% if product.media.size > 0 %}
+          <div class="product-main__media-stage">
+            {% for media in product.media %}
+              <div class="product-main__media-item{% if current_media and media.id == current_media.id %} is-active{% elsif current_media == blank and forloop.first %} is-active{% endif %}" data-media-id="{{ media.id }}">
+                {% if media.media_type == 'image' %}
+                  {{ media | image_url: width: 1200 | image_tag: class: 'product-main__media-image', loading: 'lazy', alt: media.alt | default: product.title }}
+                {% else %}
+                  {{ media.preview_image | image_url: width: 1200 | image_tag: class: 'product-main__media-image', loading: 'lazy', alt: product.title }}
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="product-main__thumbs" role="tablist" aria-label="Product media">
+            {% for media in product.media %}
+              <button class="product-main__thumb{% if current_media and media.id == current_media.id %} is-active{% elsif current_media == blank and forloop.first %} is-active{% endif %}" type="button" data-media-thumb="{{ media.id }}" aria-label="Show media {{ forloop.index }}">
+                {% if media.media_type == 'image' %}
+                  {{ media | image_url: width: 160 | image_tag: class: 'product-main__thumb-image', loading: 'lazy', alt: media.alt | default: product.title }}
+                {% else %}
+                  {{ media.preview_image | image_url: width: 160 | image_tag: class: 'product-main__thumb-image', loading: 'lazy', alt: product.title }}
+                {% endif %}
+              </button>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="product-main__media-stage product-main__media-stage--empty">
+            <div class="product-main__media-placeholder">Founders Uniform</div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="product-main__info">
+      <div class="product-main__eyebrow-row">
+        <p class="product-main__eyebrow">Drop 001 · Hero Product</p>
+        {% if section.settings.show_printful_badge %}
+          <span class="product-main__pill">Printful Fulfillment</span>
+        {% endif %}
+      </div>
+
+      <h1 class="product-main__title">{{ product.title }}</h1>
+
+      <div class="product-main__price-wrap">
+        <p class="product-main__price" data-regular-price>{{ current_variant.price | money }}</p>
+        <p class="product-main__compare{% if current_variant.compare_at_price == blank or current_variant.compare_at_price <= current_variant.price %} is-hidden{% endif %}" data-compare-price>
+          {% if current_variant.compare_at_price > current_variant.price %}
+            {{ current_variant.compare_at_price | money }}
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="product-main__description rte">
+        {{ product.description }}
+      </div>
+
+      {% render 'variant-picker', product: product %}
+
+      <div class="product-main__purchase">
+        {% if section.settings.show_size_guide %}
+          <button class="product-main__size-guide" type="button" data-size-guide>{{ 'product.size_guide' | t }}</button>
+        {% endif %}
+        <button class="btn btn--primary btn--large btn--full" type="button" data-add-to-cart data-variant-id="{{ current_variant.id }}" {% unless current_variant.available %}disabled{% endunless %}>
+          <span data-add-to-cart-text>{{ atc_label }}</span>
+          <span class="btn-loading" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <ul class="product-main__perks" role="list">
+        <li class="product-main__perk">Printed on demand via Printful</li>
+        <li class="product-main__perk">Ships worldwide from trusted fulfillment partners</li>
+        <li class="product-main__perk">Free returns on damaged or misprinted items</li>
+        <li class="product-main__perk">Quality guarantee on every order</li>
+      </ul>
+    </div>
+  </div>
+
+  {% if section.settings.show_size_guide %}
+    {% render 'size-guide' %}
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Product main",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_size_guide",
+      "label": "Show size guide",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_printful_badge",
+      "label": "Show Printful badge",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_atc",
+      "label": "Enable sticky purchase layout",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

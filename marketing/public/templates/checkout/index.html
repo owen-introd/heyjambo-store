@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Redirecting /templates/checkout to its current FoundersNest destination." />
+    <meta name="theme-color" content="#7C3AED" />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href="https://foundersnest.io/playbooks" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FoundersNest" />
+    <meta property="og:url" content="https://foundersnest.io/playbooks" />
+    <meta property="og:title" content="Redirecting | FoundersNest" />
+    <meta property="og:description" content="Redirecting /templates/checkout to its current FoundersNest destination." />
+    <meta property="og:image" content="https://foundersnest.io/OG/foundersnest_og_image.jpeg" />
+    <meta property="og:image:width" content="1736" />
+    <meta property="og:image:height" content="906" />
+    <meta property="og:image:alt" content="FoundersNest — AI-powered startup funding discovery" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@joinnest" />
+    <meta name="twitter:title" content="Redirecting | FoundersNest" />
+    <meta name="twitter:description" content="Redirecting /templates/checkout to its current FoundersNest destination." />
+    <meta name="twitter:image" content="https://foundersnest.io/OG/foundersnest_og_image.jpeg" />
+    <meta name="twitter:image:alt" content="FoundersNest — AI-powered startup funding discovery" />
+    <title>Redirecting | FoundersNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/marketing-static.css" />
+    <script defer src="/assets/marketing-tracking.js"></script>
+    <script defer src="/assets/customerio-analytics.js"></script>
+  </head>
+  <body>
+    
+      <div class="ms-shell">
+        <main class="ms-main">
+          <section class="ms-redirect">
+            <span class="ms-kicker">Redirect</span>
+            <h1>This page has moved.</h1>
+            <p class="ms-copy">Template checkout now starts in the unified playbooks store.</p>
+            <div class="ms-actions">
+              <a class="ms-btn ms-btn-primary" href="/playbooks">Continue</a>
+              <a class="ms-btn ms-btn-secondary" href="/">Return home</a>
+            </div>
+            <p class="ms-meta">Destination: https://foundersnest.io/playbooks</p>
+          </section>
+        </main>
+      </div>
+      <meta http-equiv="refresh" content="0;url=/playbooks" />
+      
+    <script>
+      (function () {
+        const target = new URL("/playbooks", window.location.origin);
+        const stored = JSON.parse(window.sessionStorage.getItem("foundersnest-marketing-attribution-v1") || '{}');
+        const current = {};
+        const allowed = (key) => key === 'ref' || key === 'gclid' || key === 'fbclid' || key === 'msclkid' || key.indexOf('utm_') === 0;
+        const params = new URLSearchParams(window.location.search);
+        for (const [key, value] of params.entries()) {
+          if (value && allowed(key)) current[key] = value;
+        }
+        const attribution = Object.assign({}, stored, current);
+        if (Object.keys(attribution).length > 0) {
+          window.sessionStorage.setItem("foundersnest-marketing-attribution-v1", JSON.stringify(attribution));
+        }
+        for (const [key, value] of Object.entries(attribution)) {
+          if (!target.searchParams.has(key)) target.searchParams.set(key, value);
+        }
+        window.location.replace(target.toString());
+      })();
+    </script>
+  
+    
+  </body>
+</html>

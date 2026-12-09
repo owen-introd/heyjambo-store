@@ -1,0 +1,121 @@
+<section class="collections" id="collections">
+  <div class="collections-header">
+    <div class="s-label">{{ section.settings.label }}</div>
+    <div class="s-title">{{ section.settings.title }}</div>
+  </div>
+
+  <div class="collections-grid">
+    {% for block in section.blocks %}
+      {%- liquid
+        assign collection_object = block.settings.collection
+        if collection_object == blank and block.settings.collection != blank
+          assign collection_object = collections[block.settings.collection]
+        endif
+        assign card_url = block.settings.link | default: collection_object.url | default: '/collections/all'
+        assign card_title = block.settings.title | default: collection_object.title | default: 'Founders Uniform'
+        assign card_tagline = block.settings.tagline | default: collection_object.description | strip_html
+        assign card_footer = block.settings.footer_text
+        if card_footer == blank and collection_object != blank
+          assign collection_from_price = blank
+          if collection_object.products_count > 0
+            assign collection_from_price = collection_object.products.first.price | money
+          endif
+          assign card_footer = collection_object.all_products_count | append: ' products'
+          if collection_from_price != blank
+            assign card_footer = card_footer | append: ' · from ' | append: collection_from_price
+          endif
+        endif
+        assign arrow_text = block.settings.arrow_text | default: '→'
+      -%}
+
+      <a class="collection-card{% if block.settings.highlight %} collection-card--highlight{% endif %}" href="{{ card_url }}" {{ block.shopify_attributes }}>
+        <div class="coll-arrow">{{ arrow_text }}</div>
+        <div class="coll-label">{{ block.settings.label_text }}</div>
+        <div class="coll-name">{{ card_title | newline_to_br }}</div>
+        {% if card_tagline != blank %}
+          <div class="coll-tagline">{{ card_tagline }}</div>
+        {% endif %}
+        {% if card_footer != blank %}
+          <div class="coll-count">{{ card_footer }}</div>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection showcase",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Shop by Vibe"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Collections"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title override"
+        },
+        {
+          "type": "text",
+          "id": "label_text",
+          "label": "Label",
+          "default": "Collection 01"
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Tagline"
+        },
+        {
+          "type": "text",
+          "id": "footer_text",
+          "label": "Footer text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link"
+        },
+        {
+          "type": "text",
+          "id": "arrow_text",
+          "label": "Arrow text",
+          "default": "→"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight card",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection showcase"
+    }
+  ]
+}
+{% endschema %}

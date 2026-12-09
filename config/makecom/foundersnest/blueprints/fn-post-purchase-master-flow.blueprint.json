@@ -1,0 +1,1081 @@
+{
+  "name": "FN - Post-Purchase Master Flow",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "__SET_SALE_WEBHOOK_AFTER_IMPORT__",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": -1200,
+          "y": 0,
+          "name": "Sale Created Intake"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariables",
+      "version": 1,
+      "mapper": {
+        "variables": [
+          {
+            "name": "buyer_email",
+            "value": "{{ifempty(1.buyer_email; 1.email)}}"
+          },
+          {
+            "name": "buyer_name",
+            "value": "{{ifempty(1.buyer_name; ifempty(1.full_name; 1.name))}}"
+          },
+          {
+            "name": "first_name",
+            "value": "{{ifempty(get(split(ifempty(1.buyer_name; ifempty(1.full_name; 1.name)); \" \"); 1); ifempty(1.buyer_name; ifempty(1.full_name; 1.name)))}}"
+          },
+          {
+            "name": "product_name",
+            "value": "{{ifempty(1.product_name; ifempty(1.product_permalink; 1.product_id))}}"
+          },
+          {
+            "name": "sale_id",
+            "value": "{{ifempty(1.sale_id; ifempty(1.id; 1.order_id))}}"
+          },
+          {
+            "name": "purchase_price",
+            "value": "{{ifempty(1.purchase_price; ifempty(1.price; 0))}}"
+          },
+          {
+            "name": "currency",
+            "value": "{{ifempty(1.currency; \"USD\")}}"
+          },
+          {
+            "name": "affiliate_id",
+            "value": "{{ifempty(1.affiliate_id; ifempty(1.affiliate; \"\"))}}"
+          },
+          {
+            "name": "created_at",
+            "value": "{{ifempty(1.created_at; formatDate(now; \"YYYY-MM-DDTHH:mm:ssZ\"))}}"
+          },
+          {
+            "name": "ip_country",
+            "value": "{{ifempty(1.ip_country; ifempty(1.country; \"\"))}}"
+          },
+          {
+            "name": "referrer_url",
+            "value": "{{ifempty(1.referrer_url; ifempty(1.referrer; \"\"))}}"
+          },
+          {
+            "name": "source",
+            "value": "{{if(not(empty(ifempty(1.affiliate_id; ifempty(1.affiliate; \"\")))); \"affiliate\"; if(contains(lower(ifempty(1.referrer_url; ifempty(1.referrer; \"\"))); \"linkedin\"); \"linkedin\"; if(contains(lower(ifempty(1.referrer_url; ifempty(1.referrer; \"\"))); \"google\"); \"paid-search\"; \"organic\")))}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": -980,
+          "y": 0,
+          "name": "Normalize Purchase Payload"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.notion.com/v1/databases/FN_CONFIG.NOTION_BUYERS_DATABASE_ID/query",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+          },
+          {
+            "name": "Notion-Version",
+            "value": "2022-06-28"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"filter\": {\n    \"property\": \"Email\",\n    \"email\": {\n      \"equals\": \"{{2.buyer_email}}\"\n    }\n  },\n  \"page_size\": 1\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -760,
+          "y": 0,
+          "name": "Find Buyer in Notion"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": -540,
+          "y": 0,
+          "name": "Repeat Buyer Router"
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://api.notion.com/v1/pages/{{3.results[1].id}}",
+                "method": "patch",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+                  },
+                  {
+                    "name": "Notion-Version",
+                    "value": "2022-06-28"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"properties\": {\n    \"Product\": {\n      \"rich_text\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.product_name}}\"\n          }\n        }\n      ]\n    },\n    \"Sale ID\": {\n      \"rich_text\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.sale_id}}\"\n          }\n        }\n      ]\n    },\n    \"Purchase Price\": {\n      \"number\": {{2.purchase_price}}\n    },\n    \"Currency\": {\n      \"rich_text\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.currency}}\"\n          }\n        }\n      ]\n    },\n    \"Source\": {\n      \"select\": {\n        \"name\": \"{{2.source}}\"\n      }\n    },\n    \"Affiliate ID\": {\n      \"rich_text\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.affiliate_id}}\"\n          }\n        }\n      ]\n    },\n    \"Country\": {\n      \"rich_text\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.ip_country}}\"\n          }\n        }\n      ]\n    },\n    \"Purchase Date\": {\n      \"date\": {\n        \"start\": \"{{2.created_at}}\"\n      }\n    },\n    \"Status\": {\n      \"select\": {\n        \"name\": \"Active\"\n      }\n    },\n    \"Repeat Buyer\": {\n      \"checkbox\": true\n    }\n  }\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": -500,
+                  "y": -240,
+                  "name": "Update Existing Buyer"
+                }
+              },
+              "filter": {
+                "name": "Repeat Buyer",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.results[1].id}}",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": 6,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://api.notion.com/v1/blocks/{{3.results[1].id}}/children",
+                "method": "patch",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+                  },
+                  {
+                    "name": "Notion-Version",
+                    "value": "2022-06-28"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"children\": [\n    {\n      \"object\": \"block\",\n      \"type\": \"paragraph\",\n      \"paragraph\": {\n        \"rich_text\": [\n          {\n            \"type\": \"text\",\n            \"text\": {\n              \"content\": \"Purchase {{2.sale_id}} | {{2.product_name}} | {{2.currency}}{{2.purchase_price}} | {{2.created_at}}\"\n            }\n          }\n        ]\n      }\n    }\n  ]\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": -280,
+                  "y": -240,
+                  "name": "Append Purchase History Block"
+                }
+              }
+            },
+            {
+              "id": 7,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://track.customer.io/api/v1/customers/{{2.buyer_email}}",
+                "method": "put",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Basic FN_CONFIG.CUSTOMERIO_TRACK_BASIC_AUTH"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"email\": \"{{2.buyer_email}}\",\n  \"first_name\": \"{{2.first_name}}\",\n  \"plan\": \"{{2.product_name}}\",\n  \"purchase_date\": \"{{formatDate(parseDate(2.created_at); \\\"X\\\")}}\",\n  \"source\": \"{{2.source}}\",\n  \"affiliate_id\": \"{{2.affiliate_id}}\",\n  \"country\": \"{{2.ip_country}}\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": -60,
+                  "y": -240,
+                  "name": "Customer.io Identify"
+                }
+              }
+            },
+            {
+              "id": 8,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://track.customer.io/api/v1/customers/{{2.buyer_email}}/events",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Basic FN_CONFIG.CUSTOMERIO_TRACK_BASIC_AUTH"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"name\": \"Purchase Completed\",\n  \"data\": {\n    \"product\": \"{{2.product_name}}\",\n    \"sale_id\": \"{{2.sale_id}}\",\n    \"price\": \"{{2.purchase_price}}\",\n    \"source\": \"{{2.source}}\"\n  }\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 160,
+                  "y": -240,
+                  "name": "Customer.io Purchase Event"
+                }
+              }
+            },
+            {
+              "id": 9,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://discord.com/api/v10/channels/FN_CONFIG.DISCORD_BUYER_CHANNEL_ID/invites",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bot FN_CONFIG.DISCORD_BOT_TOKEN"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"max_age\": 604800,\n  \"max_uses\": 1,\n  \"temporary\": false,\n  \"unique\": true\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 380,
+                  "y": -240,
+                  "name": "Create Discord Invite"
+                }
+              }
+            },
+            {
+              "id": 10,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://discord.com/api/v10/channels/FN_CONFIG.DISCORD_BUYER_CHANNEL_ID/messages",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bot FN_CONFIG.DISCORD_BOT_TOKEN"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"content\": \"Welcome {{2.first_name}}! Your invite link: https://discord.gg/{{9.code}} Use this to join the private FoundersNest Grant Buyers community.\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": -240,
+                  "name": "Post Discord Welcome"
+                }
+              }
+            },
+            {
+              "id": 11,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://track.customer.io/api/v1/customers/{{2.buyer_email}}",
+                "method": "put",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Basic FN_CONFIG.CUSTOMERIO_TRACK_BASIC_AUTH"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"discord_invite_url\": \"https://discord.gg/{{9.code}}\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 820,
+                  "y": -240,
+                  "name": "Customer.io Set Invite Attribute"
+                }
+              }
+            },
+            {
+              "id": 12,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": "__GOOGLE_SHEETS_CONNECTION__"
+              },
+              "mapper": {
+                "spreadsheetId": "FN_CONFIG.GOOGLE_SHEETS_SPREADSHEET_ID",
+                "sheetName": "Sales",
+                "valueInputOption": "USER_ENTERED",
+                "insertDataOption": "INSERT_ROWS",
+                "values": [
+                  "{{formatDate(parseDate(2.created_at); \"MM/DD/YYYY HH:mm\")}}",
+                  "{{2.sale_id}}",
+                  "{{2.buyer_name}}",
+                  "{{2.buyer_email}}",
+                  "{{2.product_name}}",
+                  "{{2.purchase_price}}",
+                  "{{2.currency}}",
+                  "{{2.source}}",
+                  "{{2.affiliate_id}}",
+                  "{{2.ip_country}}",
+                  "true"
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1040,
+                  "y": -240,
+                  "name": "Append Sale to Dashboard"
+                }
+              }
+            },
+            {
+              "id": 13,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "FN_CONFIG.SLACK_WEBHOOK_URL",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"text\": \":money_with_wings: New sale! *{{2.buyer_name}}* bought *{{2.product_name}}* for {{2.currency}}{{2.purchase_price}}\\nSource: {{2.source}} | Country: {{2.ip_country}}\\nNotion: <{{3.url}}|View record> | Sheets: <https://docs.google.com/spreadsheets/d/FN_CONFIG.GOOGLE_SHEETS_SPREADSHEET_ID|View dashboard>\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1260,
+                  "y": -240,
+                  "name": "Notify Sales Slack"
+                }
+              }
+            },
+            {
+              "id": 14,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "FN_CONFIG.INTERNAL_AFFILIATE_TRACKER_WEBHOOK",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"buyer_email\": \"{{2.buyer_email}}\",\n  \"sale_id\": \"{{2.sale_id}}\",\n  \"purchase_price\": \"{{2.purchase_price}}\",\n  \"currency\": \"{{2.currency}}\",\n  \"affiliate_id\": \"{{2.affiliate_id}}\",\n  \"created_at\": \"{{2.created_at}}\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1480,
+                  "y": -240,
+                  "name": "Forward Affiliate Sale"
+                }
+              },
+              "filter": {
+                "name": "Affiliate Present",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.affiliate_id}}",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 15,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://api.notion.com/v1/pages",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+                  },
+                  {
+                    "name": "Notion-Version",
+                    "value": "2022-06-28"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"parent\": {\n    \"database_id\": \"FN_CONFIG.NOTION_BUYERS_DATABASE_ID\"\n  },\n  \"properties\": {\n    \"Name\": {\n      \"title\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.buyer_name}}\"\n          }\n        }\n      ]\n    },\n    \"Email\": {\n      \"email\": \"{{2.buyer_email}}\"\n    },\n    \"Product\": {\n      \"rich_text\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.product_name}}\"\n          }\n        }\n      ]\n    },\n    \"Sale ID\": {\n      \"rich_text\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.sale_id}}\"\n          }\n        }\n      ]\n    },\n    \"Purchase Price\": {\n      \"number\": {{2.purchase_price}}\n    },\n    \"Currency\": {\n      \"rich_text\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.currency}}\"\n          }\n        }\n      ]\n    },\n    \"Source\": {\n      \"select\": {\n        \"name\": \"{{2.source}}\"\n      }\n    },\n    \"Affiliate ID\": {\n      \"rich_text\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.affiliate_id}}\"\n          }\n        }\n      ]\n    },\n    \"Country\": {\n      \"rich_text\": [\n        {\n          \"text\": {\n            \"content\": \"{{2.ip_country}}\"\n          }\n        }\n      ]\n    },\n    \"Purchase Date\": {\n      \"date\": {\n        \"start\": \"{{2.created_at}}\"\n      }\n    },\n    \"Tags\": {\n      \"multi_select\": [\n        {\n          \"name\": \"playbook-buyer\"\n        }\n      ]\n    },\n    \"Status\": {\n      \"select\": {\n        \"name\": \"Active\"\n      }\n    },\n    \"Repeat Buyer\": {\n      \"checkbox\": false\n    }\n  }\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": -500,
+                  "y": 220,
+                  "name": "Create New Buyer"
+                }
+              },
+              "filter": {
+                "name": "New Buyer",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.results[1].id}}",
+                      "o": "notexist"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": 16,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://track.customer.io/api/v1/customers/{{2.buyer_email}}",
+                "method": "put",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Basic FN_CONFIG.CUSTOMERIO_TRACK_BASIC_AUTH"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"email\": \"{{2.buyer_email}}\",\n  \"first_name\": \"{{2.first_name}}\",\n  \"plan\": \"{{2.product_name}}\",\n  \"purchase_date\": \"{{formatDate(parseDate(2.created_at); \\\"X\\\")}}\",\n  \"source\": \"{{2.source}}\",\n  \"affiliate_id\": \"{{2.affiliate_id}}\",\n  \"country\": \"{{2.ip_country}}\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": -280,
+                  "y": 220,
+                  "name": "Customer.io Identify"
+                }
+              }
+            },
+            {
+              "id": 17,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://track.customer.io/api/v1/customers/{{2.buyer_email}}/events",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Basic FN_CONFIG.CUSTOMERIO_TRACK_BASIC_AUTH"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"name\": \"Purchase Completed\",\n  \"data\": {\n    \"product\": \"{{2.product_name}}\",\n    \"sale_id\": \"{{2.sale_id}}\",\n    \"price\": \"{{2.purchase_price}}\",\n    \"source\": \"{{2.source}}\"\n  }\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": -60,
+                  "y": 220,
+                  "name": "Customer.io Purchase Event"
+                }
+              }
+            },
+            {
+              "id": 18,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://discord.com/api/v10/channels/FN_CONFIG.DISCORD_BUYER_CHANNEL_ID/invites",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bot FN_CONFIG.DISCORD_BOT_TOKEN"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"max_age\": 604800,\n  \"max_uses\": 1,\n  \"temporary\": false,\n  \"unique\": true\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 160,
+                  "y": 220,
+                  "name": "Create Discord Invite"
+                }
+              }
+            },
+            {
+              "id": 19,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://discord.com/api/v10/channels/FN_CONFIG.DISCORD_BUYER_CHANNEL_ID/messages",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bot FN_CONFIG.DISCORD_BOT_TOKEN"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"content\": \"Welcome {{2.first_name}}! Your invite link: https://discord.gg/{{18.code}} Use this to join the private FoundersNest Grant Buyers community.\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 380,
+                  "y": 220,
+                  "name": "Post Discord Welcome"
+                }
+              }
+            },
+            {
+              "id": 20,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://track.customer.io/api/v1/customers/{{2.buyer_email}}",
+                "method": "put",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Basic FN_CONFIG.CUSTOMERIO_TRACK_BASIC_AUTH"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"discord_invite_url\": \"https://discord.gg/{{18.code}}\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 220,
+                  "name": "Customer.io Set Invite Attribute"
+                }
+              }
+            },
+            {
+              "id": 21,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": "__GOOGLE_SHEETS_CONNECTION__"
+              },
+              "mapper": {
+                "spreadsheetId": "FN_CONFIG.GOOGLE_SHEETS_SPREADSHEET_ID",
+                "sheetName": "Sales",
+                "valueInputOption": "USER_ENTERED",
+                "insertDataOption": "INSERT_ROWS",
+                "values": [
+                  "{{formatDate(parseDate(2.created_at); \"MM/DD/YYYY HH:mm\")}}",
+                  "{{2.sale_id}}",
+                  "{{2.buyer_name}}",
+                  "{{2.buyer_email}}",
+                  "{{2.product_name}}",
+                  "{{2.purchase_price}}",
+                  "{{2.currency}}",
+                  "{{2.source}}",
+                  "{{2.affiliate_id}}",
+                  "{{2.ip_country}}",
+                  "false"
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 820,
+                  "y": 220,
+                  "name": "Append Sale to Dashboard"
+                }
+              }
+            },
+            {
+              "id": 22,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "FN_CONFIG.SLACK_WEBHOOK_URL",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"text\": \":money_with_wings: New sale! *{{2.buyer_name}}* bought *{{2.product_name}}* for {{2.currency}}{{2.purchase_price}}\\nSource: {{2.source}} | Country: {{2.ip_country}}\\nNotion: <{{15.url}}|View record> | Sheets: <https://docs.google.com/spreadsheets/d/FN_CONFIG.GOOGLE_SHEETS_SPREADSHEET_ID|View dashboard>\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1040,
+                  "y": 220,
+                  "name": "Notify Sales Slack"
+                }
+              }
+            },
+            {
+              "id": 23,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "FN_CONFIG.INTERNAL_AFFILIATE_TRACKER_WEBHOOK",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"buyer_email\": \"{{2.buyer_email}}\",\n  \"sale_id\": \"{{2.sale_id}}\",\n  \"purchase_price\": \"{{2.purchase_price}}\",\n  \"currency\": \"{{2.currency}}\",\n  \"affiliate_id\": \"{{2.affiliate_id}}\",\n  \"created_at\": \"{{2.created_at}}\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1260,
+                  "y": 220,
+                  "name": "Forward Affiliate Sale"
+                }
+              },
+              "filter": {
+                "name": "Affiliate Present",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.affiliate_id}}",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    }
+  }
+}

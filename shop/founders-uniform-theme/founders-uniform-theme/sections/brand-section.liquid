@@ -1,0 +1,71 @@
+<!-- ── BRAND SECTION ── -->
+<section id="brand">
+  <div class="brand-section">
+    <div class="brand-badge reveal">
+      <div class="brand-badge__inner">
+        <p class="brand-badge__arc">{{ section.settings.badge_arc }}</p>
+        <div class="brand-badge__main">{{ section.settings.badge_main }}</div>
+        <div class="brand-badge__script">{{ section.settings.badge_script }}</div>
+        <div class="brand-badge__divider">
+          <span class="brand-badge__est">{{ section.settings.badge_est }}</span>
+          <span style="font-family:var(--fc);font-weight:700;font-size:.65rem;letter-spacing:.3em;color:var(--muted)">{{ section.settings.badge_year }}</span>
+        </div>
+        <p class="brand-badge__tagline">{{ section.settings.badge_tagline }}</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="s-label">{{ section.settings.label }}</span>
+      <div class="s-title">{{ section.settings.title }}</div>
+      <div class="brand-text">
+        {{ section.settings.body }}
+      </div>
+      <div class="brand-stats">
+        {% for block in section.blocks %}
+          {% if block.type == 'stat' %}
+            <div class="brand-stat" {{ block.shopify_attributes }}>
+              <span class="brand-stat__num">{{ block.settings.number }}</span>
+              <span class="brand-stat__label">{{ block.settings.label }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Section",
+  "settings": [
+    {"type": "text", "id": "badge_arc", "label": "Badge arc text", "default": "Founders"},
+    {"type": "text", "id": "badge_main", "label": "Badge main text", "default": "UNIFORM"},
+    {"type": "text", "id": "badge_script", "label": "Badge script text", "default": "Uniform®"},
+    {"type": "text", "id": "badge_est", "label": "Badge EST text", "default": "Est."},
+    {"type": "text", "id": "badge_year", "label": "Badge year", "default": "2025"},
+    {"type": "text", "id": "badge_tagline", "label": "Badge tagline", "default": "Build • Ship • Repeat"},
+    {"type": "text", "id": "label", "label": "Section label", "default": "About the Brand"},
+    {"type": "text", "id": "title", "label": "Section title", "default": "Founders Uniform®"},
+    {"type": "richtext", "id": "body", "label": "Body text", "default": "<p>Founders Uniform is the official gear brand of FoundersNest — built for the operators, builders, and misfits who chose the startup life over everything else.</p><p>Every piece carries the mantra: <strong>Build. Ship. Repeat.</strong></p>"}
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {"type": "text", "id": "number", "label": "Number", "default": "001"},
+        {"type": "text", "id": "label", "label": "Label", "default": "First Drop"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Section",
+      "blocks": [
+        {"type": "stat", "settings": {"number": "001", "label": "First Drop"}},
+        {"type": "stat", "settings": {"number": "8", "label": "SKUs"}},
+        {"type": "stat", "settings": {"number": "∞", "label": "Grind"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

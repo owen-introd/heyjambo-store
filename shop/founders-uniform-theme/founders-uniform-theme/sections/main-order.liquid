@@ -1,0 +1,60 @@
+<div class="page-section">
+  <div class="section-inner" style="max-width:860px">
+    <a href="/account" style="font-family:var(--fc);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:inline-block;margin-bottom:24px">← Back to Account</a>
+    <span class="s-label" style="display:block;margin-bottom:8px">Order {{ order.name }}</span>
+    <div class="s-title" style="margin-bottom:8px">Order Details</div>
+    <div style="font-family:var(--fc);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:40px">
+      Placed {{ order.created_at | date: '%B %d, %Y' }} ·
+      <span style="color:var(--gold)">{{ order.fulfillment_status | replace:'_',' ' | capitalize }}</span>
+    </div>
+
+    <div style="border:1px solid var(--border);margin-bottom:32px">
+      {% for line_item in order.line_items %}
+        <div style="display:flex;gap:20px;padding:20px;border-bottom:1px solid var(--border);align-items:center">
+          {% if line_item.image %}
+            <img src="{{ line_item.image | image_url: width: 120 }}" alt="{{ line_item.title | escape }}" width="60" height="60" style="object-fit:cover;background:var(--cream)">
+          {% else %}
+            <div style="width:60px;height:60px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">👕</div>
+          {% endif %}
+          <div style="flex:1">
+            <div style="font-family:var(--fc);font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--black);margin-bottom:3px">{{ line_item.product.title }}</div>
+            <div style="font-size:11px;color:var(--muted)">{{ line_item.variant.title }} · Qty: {{ line_item.quantity }}</div>
+          </div>
+          <div style="font-family:var(--fd);font-size:20px;color:var(--black)">{{ line_item.final_line_price | money }}</div>
+        </div>
+      {% endfor %}
+
+      <div style="padding:20px">
+        {% if order.cart_level_discount_applications.size > 0 %}
+          {% for discount in order.cart_level_discount_applications %}
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-family:var(--fc);font-size:11px;color:#22c55e">
+              <span>Discount ({{ discount.title }})</span>
+              <span>-{{ discount.total_allocated_amount | money }}</span>
+            </div>
+          {% endfor %}
+        {% endif %}
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-family:var(--fc);font-size:11px;color:var(--muted);letter-spacing:.06em">
+          <span>Subtotal</span><span>{{ order.subtotal_price | money }}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-family:var(--fc);font-size:11px;color:var(--muted);letter-spacing:.06em">
+          <span>Shipping</span><span>{{ order.shipping_price | money }}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)">
+          <span style="font-family:var(--fc);font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase">Total</span>
+          <span style="font-family:var(--fd);font-size:28px;color:var(--gold)">{{ order.total_price | money }}</span>
+        </div>
+      </div>
+    </div>
+
+    {% if order.shipping_address %}
+      <div style="background:var(--cream);padding:24px;border:1px solid var(--border)">
+        <div style="font-family:var(--fc);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px">Shipping Address</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7">{{ order.shipping_address | format_address }}</div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Order", "settings": [] }
+{% endschema %}

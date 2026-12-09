@@ -1,0 +1,76 @@
+<section class="hero">
+  <div class="hero__left">
+    <span class="hero__badge">{{ section.settings.badge_text }}</span>
+    <h1 class="hero__title">
+      {{ section.settings.title_line1 }}<br>
+      {{ section.settings.title_line2 }}<br>
+      <span class="hero__title--gold">{{ section.settings.title_line3 }}</span>
+    </h1>
+    <p class="hero__tagline">{{ section.settings.tagline }}</p>
+    <div class="hero__ctas">
+      <a href="{{ section.settings.cta_primary_url }}" class="btn btn--primary">{{ section.settings.cta_primary_text }}</a>
+      <a href="{{ section.settings.cta_secondary_url }}" class="btn btn--outline">{{ section.settings.cta_secondary_text }}</a>
+    </div>
+    {% if section.settings.show_social_proof %}
+    <div class="hero__social-proof">
+      <div>{{ section.settings.social_proof_text }}</div>
+      <div class="hero__avatars">
+        <div class="hero__avatar">👨🏽‍💻</div>
+        <div class="hero__avatar">👩🏾‍💼</div>
+        <div class="hero__avatar">👨🏻‍🚀</div>
+        <div class="hero__avatar">👩🏽‍💻</div>
+        <div class="hero__avatar">🧑🏿‍💼</div>
+        <div class="hero__avatar hero__avatar--count" style="background:var(--paper);font-family:var(--fc);font-size:9px;font-weight:700;color:var(--muted);">+840</div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="hero__right">
+    <div class="hero__card">
+      <p class="hero__card-eye">{{ section.settings.card_eyebrow }}</p>
+      <div class="hero__card-title">
+        {{ section.settings.card_line1 }}<br>
+        {{ section.settings.card_line2 }}<br>
+        <span class="hero__card-title--gold">{{ section.settings.card_line3 }}</span>
+      </div>
+      <div class="hero__card-rule">{{ section.settings.card_tagline }}</div>
+      <span class="hero__card-rocket">🚀</span>
+      <p class="hero__card-sub">{{ section.settings.card_sub }}</p>
+    </div>
+    <div class="hero__scroll">Scroll</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker__inner">
+    &nbsp;&nbsp;&nbsp; NO TIME FOR FEELINGS &bull; GRIND NOW &bull; LOVE LATER &bull; BUILD &bull; SHIP &bull; REPEAT &bull; PRE-SERIES B ERA &bull; SINGLE UNTIL SERIES B &bull; FOUNDERS UNIFORM &bull; DROP 001 &bull; NO TIME FOR FEELINGS &bull; GRIND NOW &bull; LOVE LATER &bull; BUILD &bull; SHIP &bull; REPEAT &bull; PRE-SERIES B ERA &bull; SINGLE UNTIL SERIES B &bull; FOUNDERS UNIFORM &bull; DROP 001 &nbsp;&nbsp;&nbsp; NO TIME FOR FEELINGS &bull; GRIND NOW &bull; LOVE LATER &bull; BUILD &bull; SHIP &bull; REPEAT &bull; PRE-SERIES B ERA &bull; SINGLE UNTIL SERIES B &bull; FOUNDERS UNIFORM &bull; DROP 001 &bull; NO TIME FOR FEELINGS &bull; GRIND NOW &bull; LOVE LATER &bull; BUILD &bull; SHIP &bull; REPEAT &bull; PRE-SERIES B ERA &bull; SINGLE UNTIL SERIES B &bull; FOUNDERS UNIFORM &bull; DROP 001 &nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {"type": "text", "id": "badge_text", "label": "Badge text", "default": "Drop 001 — Pre-Series B Era"},
+    {"type": "text", "id": "title_line1", "label": "Title line 1", "default": "Single"},
+    {"type": "text", "id": "title_line2", "label": "Title line 2", "default": "Until"},
+    {"type": "text", "id": "title_line3", "label": "Title line 3 (gold)", "default": "Series B"},
+    {"type": "text", "id": "tagline", "label": "Tagline", "default": "Grind Now • Love Later"},
+    {"type": "text", "id": "cta_primary_text", "label": "Primary CTA text", "default": "Shop the Drop"},
+    {"type": "url", "id": "cta_primary_url", "label": "Primary CTA URL"},
+    {"type": "text", "id": "cta_secondary_text", "label": "Secondary CTA text", "default": "Read the Manifesto"},
+    {"type": "url", "id": "cta_secondary_url", "label": "Secondary CTA URL"},
+    {"type": "checkbox", "id": "show_social_proof", "label": "Show social proof", "default": true},
+    {"type": "text", "id": "social_proof_text", "label": "Social proof text", "default": "Worn by founders at SXSW, YC & beyond"},
+    {"type": "text", "id": "card_eyebrow", "label": "Card eyebrow", "default": "Founders Uniform® — Drop 001"},
+    {"type": "text", "id": "card_line1", "label": "Card line 1", "default": "SINGLE"},
+    {"type": "text", "id": "card_line2", "label": "Card line 2", "default": "UNTIL"},
+    {"type": "text", "id": "card_line3", "label": "Card line 3 (gold)", "default": "SERIES B"},
+    {"type": "text", "id": "card_tagline", "label": "Card tagline", "default": "Grind Now • Love Later"},
+    {"type": "text", "id": "card_sub", "label": "Card sub text", "default": "No Time for Feelings"}
+  ],
+  "presets": [{"name": "Hero"}]
+}
+{% endschema %}

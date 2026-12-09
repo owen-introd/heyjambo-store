@@ -1,0 +1,81 @@
+<section class="features">
+  {% for block in section.blocks %}
+    <article class="feature" {{ block.shopify_attributes }}>
+      <span class="feature-icon" aria-hidden="true">{{ block.settings.icon }}</span>
+      <h3 class="feature-title">{{ block.settings.title }}</h3>
+      <p class="feature-desc">{{ block.settings.description }}</p>
+    </article>
+  {% endfor %}
+</section>
+
+{% schema %}
+{
+  "name": "Features grid",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon",
+          "default": "🏗️"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Built Different"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Premium heavyweight cotton. Structured fits. Made for long build sessions."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features grid",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🏗️",
+            "title": "Built Different",
+            "description": "Premium heavyweight cotton. Structured fits. Made for long build sessions."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🚀",
+            "title": "Limited Drop",
+            "description": "Drop 001. Pre-Series B Era. Once it's gone, it's gone."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🌍",
+            "title": "Ships Worldwide",
+            "description": "Wherever you're building from. 3–5 business days via Printful."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🔒",
+            "title": "Secure Checkout",
+            "description": "Stripe-powered. Safe as your equity vesting schedule."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

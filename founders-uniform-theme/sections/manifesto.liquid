@@ -1,0 +1,113 @@
+<section class="manifesto" id="manifesto">
+  <div class="manifesto-inner">
+    <div class="manifesto-eyebrow">{{ section.settings.label }}</div>
+    <div class="manifesto-quote">{{ section.settings.headline }}</div>
+    <div class="manifesto-body rte">
+      {{ section.settings.body }}
+    </div>
+    <div class="manifesto-rule">{{ section.settings.rule_text }}</div>
+
+    <div class="manifesto-stats">
+      <div>
+        <div class="m-stat-n">{{ section.settings.stat_1_number }}</div>
+        <div class="m-stat-l">{{ section.settings.stat_1_label }}</div>
+      </div>
+      <div>
+        <div class="m-stat-n">{{ section.settings.stat_2_number }}</div>
+        <div class="m-stat-l">{{ section.settings.stat_2_label }}</div>
+      </div>
+      <div>
+        <div class="m-stat-n">{{ section.settings.stat_3_number }}</div>
+        <div class="m-stat-l">{{ section.settings.stat_3_label }}</div>
+      </div>
+    </div>
+
+    <div class="manifesto-cta">
+      <a class="btn-primary" href="{{ section.settings.cta_url }}">{{ section.settings.cta_label }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Manifesto",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "label",
+      "label": "Label",
+      "default": "The Founders Manifesto"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "headline",
+      "label": "Headline",
+      "default": "\"You're not <em>single.</em><br>You're <em>focused.</em>\""
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>Before the term sheets. Before the press. Before anyone calls it a success. There's just you, the vision, and the grind. This isn't merch — it's a signal. A uniform for founders who show up before 6am, miss the parties because they're shipping, and measure success in revenue, not rounds raised.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_text",
+      "label": "Rule text",
+      "default": "Build • Ship • Repeat"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_number",
+      "label": "Stat 1 number",
+      "default": "840+"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 label",
+      "default": "Founders wearing it"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_number",
+      "label": "Stat 2 number",
+      "default": "3"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 label",
+      "default": "Colorways · Drop 001"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_number",
+      "label": "Stat 3 number",
+      "default": "Est."
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 label",
+      "default": "2025 · FoundersNest"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Shop the Uniform →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Manifesto"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,57 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<div class="variant-picker" data-variant-picker data-product="{{ product | json | escape }}">
+  <input id="variant-id" type="hidden" value="{{ current_variant.id }}">
+
+  {% for option in product.options_with_values %}
+    {% assign option_position = option.position | minus: 1 %}
+    {% assign option_name = option.name | downcase %}
+    <div class="variant-picker__group">
+      <div class="variant-picker__group-header">
+        <p class="variant-picker__label">{{ option.name }}</p>
+      </div>
+
+      {% if option_name contains 'color' or option_name contains 'colour' %}
+        <div class="colorway-tabs">
+          {% for value in option.values %}
+            {% assign is_selected = false %}
+            {% if current_variant.options[option_position] == value %}
+              {% assign is_selected = true %}
+            {% endif %}
+            <button class="colorway-tab{% if is_selected %} is-active{% endif %}" type="button" data-option-value="{{ value | escape }}" data-option-index="{{ option_position }}">
+              <span class="colorway-swatch swatch--{{ value | handleize }}"></span>
+              <span>{{ value }}</span>
+            </button>
+          {% endfor %}
+        </div>
+      {% elsif option_name contains 'size' %}
+        <div class="size-buttons">
+          {% for value in option.values %}
+            {% assign size_sold_out = true %}
+            {% for variant in product.variants %}
+              {% if variant.options[option_position] == value and variant.available %}
+                {% assign size_sold_out = false %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+            <button class="size-button{% if current_variant.options[option_position] == value %} is-active{% endif %}{% if size_sold_out %} sold-out{% endif %}" type="button" data-option-value="{{ value | escape }}" data-option-index="{{ option_position }}" {% if size_sold_out %}disabled aria-disabled="true"{% endif %}>
+              {{ value }}
+            </button>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="variant-picker__select-wrap">
+          <select class="variant-picker__select" data-option-select data-option-index="{{ option_position }}">
+            {% for value in option.values %}
+              <option value="{{ value | escape }}" {% if current_variant.options[option_position] == value %}selected{% endif %}>{{ value }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <p class="variant-picker__selected">Selected: <span data-selected-option>{{ current_variant.title }}</span></p>
+</div>

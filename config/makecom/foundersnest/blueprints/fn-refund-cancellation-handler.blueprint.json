@@ -1,0 +1,504 @@
+{
+  "name": "FN - Refund Cancellation Handler",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "__SET_REFUND_WEBHOOK_AFTER_IMPORT__",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": -980,
+          "y": 0,
+          "name": "Refund Intake"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariables",
+      "version": 1,
+      "mapper": {
+        "variables": [
+          {
+            "name": "buyer_email",
+            "value": "{{ifempty(1.buyer_email; 1.email)}}"
+          },
+          {
+            "name": "sale_id",
+            "value": "{{ifempty(1.sale_id; ifempty(1.id; 1.order_id))}}"
+          },
+          {
+            "name": "product_name",
+            "value": "{{ifempty(1.product_name; ifempty(1.product_permalink; 1.product_id))}}"
+          },
+          {
+            "name": "refund_amount",
+            "value": "{{ifempty(1.refund_amount; ifempty(1.amount; 0))}}"
+          },
+          {
+            "name": "reason",
+            "value": "{{ifempty(1.reason; ifempty(1.refund_reason; \"\"))}}"
+          },
+          {
+            "name": "created_at",
+            "value": "{{ifempty(1.created_at; formatDate(now; \"YYYY-MM-DDTHH:mm:ssZ\"))}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": -760,
+          "y": 0,
+          "name": "Normalize Refund Payload"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.notion.com/v1/databases/FN_CONFIG.NOTION_BUYERS_DATABASE_ID/query",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+          },
+          {
+            "name": "Notion-Version",
+            "value": "2022-06-28"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"filter\": {\n    \"property\": \"Sale ID\",\n    \"rich_text\": {\n      \"equals\": \"{{2.sale_id}}\"\n    }\n  },\n  \"page_size\": 1\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -520,
+          "y": 0,
+          "name": "Find Buyer by Sale ID"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://api.notion.com/v1/pages/{{3.results[1].id}}",
+        "method": "patch",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer FN_CONFIG.NOTION_API_KEY"
+          },
+          {
+            "name": "Notion-Version",
+            "value": "2022-06-28"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"properties\": {\n    \"Status\": {\n      \"select\": {\n        \"name\": \"Refunded\"\n      }\n    },\n    \"Refund Date\": {\n      \"date\": {\n        \"start\": \"{{2.created_at}}\"\n      }\n    }\n  }\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -280,
+          "y": 0,
+          "name": "Mark Buyer Refunded"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "https://track.customer.io/api/v1/customers/{{2.buyer_email}}/suppress",
+        "method": "put",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Basic FN_CONFIG.CUSTOMERIO_TRACK_BASIC_AUTH"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -40,
+          "y": 0,
+          "name": "Suppress in Customer.io"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 180,
+          "y": 0,
+          "name": "Discord Removal Router"
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 7,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "https://discord.com/api/v10/guilds/FN_CONFIG.DISCORD_GUILD_ID/members/{{3.results[1].properties.Discord User ID.rich_text[1].plain_text}}",
+                "method": "delete",
+                "headers": [
+                  {
+                    "name": "Authorization",
+                    "value": "Bot FN_CONFIG.DISCORD_BOT_TOKEN"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 180,
+                  "y": -180,
+                  "name": "Kick Discord Member"
+                }
+              },
+              "filter": {
+                "name": "Discord User ID Exists",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.results[1].properties.Discord User ID.rich_text[1].plain_text}}",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": 8,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": "__GOOGLE_SHEETS_CONNECTION__"
+              },
+              "mapper": {
+                "spreadsheetId": "FN_CONFIG.GOOGLE_SHEETS_SPREADSHEET_ID",
+                "sheetName": "Refunds",
+                "valueInputOption": "USER_ENTERED",
+                "insertDataOption": "INSERT_ROWS",
+                "values": [
+                  "{{formatDate(parseDate(2.created_at); \"MM/DD/YYYY HH:mm\")}}",
+                  "{{2.sale_id}}",
+                  "{{2.buyer_email}}",
+                  "{{2.product_name}}",
+                  "{{2.refund_amount}}",
+                  "{{2.reason}}"
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 420,
+                  "y": -180,
+                  "name": "Append Refund Log"
+                }
+              }
+            },
+            {
+              "id": 9,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "FN_CONFIG.SLACK_WEBHOOK_URL",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"text\": \":x: Refund issued for {{2.buyer_email}} - Sale {{2.sale_id}}\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 660,
+                  "y": -180,
+                  "name": "Notify Refund Slack"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 10,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "FN_CONFIG.SLACK_WEBHOOK_URL",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"text\": \":warning: Refund issued for {{2.buyer_email}} but no Discord User ID was stored. Remove access manually.\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 180,
+                  "y": 160,
+                  "name": "Manual Discord Removal Alert"
+                }
+              },
+              "filter": {
+                "name": "Discord User ID Missing",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.results[1].properties.Discord User ID.rich_text[1].plain_text}}",
+                      "o": "notexist"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": 11,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": "__GOOGLE_SHEETS_CONNECTION__"
+              },
+              "mapper": {
+                "spreadsheetId": "FN_CONFIG.GOOGLE_SHEETS_SPREADSHEET_ID",
+                "sheetName": "Refunds",
+                "valueInputOption": "USER_ENTERED",
+                "insertDataOption": "INSERT_ROWS",
+                "values": [
+                  "{{formatDate(parseDate(2.created_at); \"MM/DD/YYYY HH:mm\")}}",
+                  "{{2.sale_id}}",
+                  "{{2.buyer_email}}",
+                  "{{2.product_name}}",
+                  "{{2.refund_amount}}",
+                  "{{2.reason}}"
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 420,
+                  "y": 160,
+                  "name": "Append Refund Log"
+                }
+              }
+            },
+            {
+              "id": 12,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "parameters": {
+                "handleErrors": true,
+                "useNewZLibDeCompress": true
+              },
+              "mapper": {
+                "ca": "",
+                "qs": [],
+                "url": "FN_CONFIG.SLACK_WEBHOOK_URL",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "timeout": "10",
+                "gzip": true,
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "data": "{\n  \"text\": \":x: Refund issued for {{2.buyer_email}} - Sale {{2.sale_id}}\"\n}",
+                "parseResponse": true,
+                "followRedirect": true,
+                "useQuerystring": false,
+                "serializeUrl": false,
+                "shareCookies": false,
+                "rejectUnauthorized": true,
+                "followAllRedirects": false,
+                "useMtls": false,
+                "authPass": "",
+                "authUser": ""
+              },
+              "metadata": {
+                "designer": {
+                  "x": 660,
+                  "y": 160,
+                  "name": "Notify Refund Slack"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    }
+  }
+}

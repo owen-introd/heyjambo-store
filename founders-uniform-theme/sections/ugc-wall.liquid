@@ -1,0 +1,110 @@
+<section class="founder-wall" id="community">
+  <div class="ugc-header">
+    <div class="s-label">Community</div>
+    <div class="s-title">{{ section.settings.title }}</div>
+  </div>
+
+  <div class="wall-grid" id="ugc-grid" data-hashtag="{{ section.settings.hashtag | escape }}" data-api-enabled="{{ section.settings.instagram_api_enabled }}">
+    {% for block in section.blocks %}
+      <a class="wall-item{% if forloop.first %} wall-item--wide{% endif %}" href="{{ block.settings.instagram_url | default: 'https://instagram.com' }}" target="_blank" rel="noopener" {{ block.shopify_attributes }} data-ugc-static>
+        {% if block.settings.photo != blank %}
+          <div class="wall-bg wall-bg--image">
+            {{ block.settings.photo | image_url: width: 960 | image_tag: class: 'ugc-photo', loading: 'lazy', alt: block.settings.caption | default: 'Founders Uniform community photo' }}
+          </div>
+        {% else %}
+          <div class="wall-bg">
+            <div class="wall-person ugc-placeholder">{{ block.settings.placeholder_glyph }}</div>
+            <div class="wall-caption ugc-caption">{{ block.settings.caption | newline_to_br }}</div>
+            {% if block.settings.accent_text != blank %}
+              <div class="wall-accent">{{ block.settings.accent_text }}</div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <div class="wall-overlay">
+          <div class="wall-overlay-text">{{ block.settings.overlay_title }}</div>
+          <div class="wall-overlay-sub">{{ block.settings.overlay_subtitle }}</div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "UGC wall",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Founders Wearing the Uniform"
+    },
+    {
+      "type": "text",
+      "id": "hashtag",
+      "label": "Instagram hashtag",
+      "default": "FoundersUniform"
+    },
+    {
+      "type": "checkbox",
+      "id": "instagram_api_enabled",
+      "label": "Enable Instagram API replacement",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ugc_photo",
+      "name": "UGC photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "placeholder_glyph",
+          "label": "Placeholder glyph",
+          "default": "👨🏽‍💻"
+        },
+        {
+          "type": "textarea",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Founders Uniform in the wild."
+        },
+        {
+          "type": "text",
+          "id": "accent_text",
+          "label": "Accent text"
+        },
+        {
+          "type": "text",
+          "id": "overlay_title",
+          "label": "Overlay title",
+          "default": "Founders Uniform"
+        },
+        {
+          "type": "text",
+          "id": "overlay_subtitle",
+          "label": "Overlay subtitle",
+          "default": "Black / Cream"
+        },
+        {
+          "type": "url",
+          "id": "instagram_url",
+          "label": "Instagram URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "UGC wall"
+    }
+  ]
+}
+{% endschema %}

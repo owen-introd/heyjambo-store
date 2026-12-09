@@ -1,0 +1,146 @@
+<section class="drops" id="drops">
+  <div class="drops-header">
+    <div class="s-label">{{ section.settings.label }}</div>
+    <div class="s-title">{{ section.settings.title }}</div>
+  </div>
+
+  <div class="drops-grid">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'drop' %}
+          <article class="drop-card{% if block.settings.highlight %} drop-card--highlight{% endif %}" {{ block.shopify_attributes }}>
+            <div class="drop-number">{{ block.settings.number }}</div>
+            <div class="drop-emoji">{{ block.settings.icon }}</div>
+            <div class="drop-name">{{ block.settings.name | newline_to_br }}</div>
+            <div class="drop-tagline">{{ block.settings.tagline }}</div>
+            <div class="drop-price">{{ block.settings.price_text }}</div>
+            <div class="drop-coming">{{ block.settings.availability_text }}</div>
+          </article>
+        {% when 'waitlist' %}
+          <div class="drop-card drop-card--waitlist" {{ block.shopify_attributes }}>
+            <div class="drop-card__waitlist-label">{{ block.settings.label }}</div>
+            <div class="drop-card__waitlist-icon">{{ block.settings.icon }}</div>
+            <div class="drop-card__waitlist-copy">{{ block.settings.body }}</div>
+
+            {% form 'customer', class: 'drop-waitlist-form' %}
+              <input type="hidden" name="contact[tags]" value="founders-uniform-waitlist">
+              <input class="drop-waitlist-form__input" type="email" name="contact[email]" placeholder="{{ block.settings.placeholder }}" required>
+              <button class="drop-waitlist-form__button" type="submit">{{ block.settings.button_label }}</button>
+            {% endform %}
+          </div>
+      {% endcase %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Upcoming drops",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Coming Soon"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Upcoming Drops"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "drop",
+      "name": "Drop",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "02"
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon",
+          "default": "⚡"
+        },
+        {
+          "type": "textarea",
+          "id": "name",
+          "label": "Name",
+          "default": "Fundraising\nMode"
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Tagline",
+          "default": "\"Sleep optional.\""
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Price text",
+          "default": "from $42"
+        },
+        {
+          "type": "text",
+          "id": "availability_text",
+          "label": "Availability text",
+          "default": "Drop 002 · April 2026"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight block",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "waitlist",
+      "name": "Waitlist",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Get Early Access"
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon",
+          "default": "📬"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "Be first when the next drop lands."
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Email placeholder",
+          "default": "your@startup.io"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Notify Me"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Upcoming drops"
+    }
+  ]
+}
+{% endschema %}

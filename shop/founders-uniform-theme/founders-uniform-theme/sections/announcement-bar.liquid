@@ -1,0 +1,20 @@
+{% if section.settings.show_announcement %}
+<div class="ann-bar" id="ann-bar">
+  <span>{{ section.settings.text }}</span>
+  {% if section.settings.show_dismiss %}
+    <button class="ann-bar__dismiss" onclick="FU.dismissAnn()" aria-label="Dismiss">✕</button>
+  {% endif %}
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {"type": "checkbox", "id": "show_announcement", "label": "Show announcement bar", "default": true},
+    {"type": "text", "id": "text", "label": "Announcement text", "default": "🚀 Free shipping over $75 · Printful on-demand · Ships 3–5 days · Use code LAUNCH20"},
+    {"type": "checkbox", "id": "show_dismiss", "label": "Show dismiss button", "default": true}
+  ],
+  "presets": [{"name": "Announcement Bar"}]
+}
+{% endschema %}

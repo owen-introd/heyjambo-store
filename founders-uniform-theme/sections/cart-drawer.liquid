@@ -1,0 +1,79 @@
+<div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+  <button class="cart-drawer__overlay" type="button" data-cart-close aria-label="{{ 'accessibility.close_cart' | t }}"></button>
+  <aside class="cart-drawer__panel" aria-label="{{ 'cart.title' | t }}">
+    <header class="cart-drawer__header">
+      <h2>{{ 'cart.title' | t }}</h2>
+      <button class="cart-drawer__close" type="button" data-cart-close aria-label="{{ 'accessibility.close' | t }}">
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <div class="cart-drawer__shipping">
+      <div class="shipping-progress">
+        <div class="shipping-progress__track">
+          <span class="shipping-progress__fill" id="shipping-bar-fill"></span>
+        </div>
+        <p class="shipping-progress__text" id="shipping-bar-text"></p>
+      </div>
+    </div>
+
+    <div class="cart-drawer__body">
+      <div id="cart-items-list">
+        {% if cart.item_count > 0 %}
+          {% for item in cart.items %}
+            <article class="cart-line" data-line="{{ forloop.index }}">
+              <a class="cart-line__image" href="{{ item.url }}">
+                {% if item.image %}
+                  {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.product.title }}
+                {% else %}
+                  <span class="cart-line__image-placeholder">FU</span>
+                {% endif %}
+              </a>
+              <div class="cart-line__details">
+                <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title }}</a>
+                {% unless item.variant.title == 'Default Title' %}
+                  <p class="cart-line__variant">{{ item.variant.title }}</p>
+                {% endunless %}
+                <div class="qty-selector">
+                  <button type="button" data-qty-decrease data-line="{{ forloop.index }}" aria-label="Decrease quantity">−</button>
+                  <input type="number" data-qty-input data-line="{{ forloop.index }}" min="0" value="{{ item.quantity }}">
+                  <button type="button" data-qty-increase data-line="{{ forloop.index }}" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+              <p class="cart-line__price">{{ item.final_line_price | money }}</p>
+            </article>
+          {% endfor %}
+        {% else %}
+          <div class="cart-drawer__empty">
+            <p>{{ 'cart.empty' | t }}</p>
+            <a class="btn btn--outline btn--full" href="/collections/all">Shop the drop</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <footer class="cart-drawer__footer">
+      <div class="cart-drawer__subtotal-row">
+        <span>{{ 'cart.subtotal' | t }}</span>
+        <strong id="cart-subtotal">{{ cart.total_price | money }}</strong>
+      </div>
+      <p class="cart-drawer__shipping-note">{{ 'cart.shipping_note' | t }}</p>
+      <a class="btn btn--primary btn--full btn--large" href="/checkout">{{ 'cart.checkout' | t }}</a>
+      <a class="cart-drawer__view-cart" href="{{ routes.cart_url }}">View Full Cart</a>
+    </footer>
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Drawer title",
+      "default": "Your Cart"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,168 @@
+{
+  "name": "FN - Daily KPI Digest",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-sheets:searchRows",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": "__GOOGLE_SHEETS_CONNECTION__"
+      },
+      "mapper": {
+        "spreadsheetId": "FN_CONFIG.GOOGLE_SHEETS_SPREADSHEET_ID",
+        "sheetName": "Sales",
+        "query": "Date = {{formatDate(addDays(now; -1); \"MM/DD/YYYY\")}}",
+        "limit": "5000",
+        "hasHeaders": true
+      },
+      "metadata": {
+        "designer": {
+          "x": -920,
+          "y": -80,
+          "name": "Find Yesterday Sales"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariables",
+      "version": 1,
+      "mapper": {
+        "variables": [
+          {
+            "name": "yesterday",
+            "value": "{{formatDate(addDays(now; -1); \"YYYY-MM-DD\")}}"
+          },
+          {
+            "name": "total_sales_count",
+            "value": "{{length(1.rows)}}"
+          },
+          {
+            "name": "total_revenue",
+            "value": "{{sum(map(1.rows; \"Price\"))}}"
+          },
+          {
+            "name": "top_source",
+            "value": "CONFIGURE_IN_MAKE_AFTER_IMPORT"
+          },
+          {
+            "name": "new_countries",
+            "value": "{{join(distinct(map(1.rows; \"Country\")); \", \")}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": -700,
+          "y": -80,
+          "name": "Compute Sales KPIs"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "google-sheets:searchRows",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": "__GOOGLE_SHEETS_CONNECTION__"
+      },
+      "mapper": {
+        "spreadsheetId": "FN_CONFIG.GOOGLE_SHEETS_SPREADSHEET_ID",
+        "sheetName": "Refunds",
+        "query": "Date = {{formatDate(addDays(now; -1); \"MM/DD/YYYY\")}}",
+        "limit": "5000",
+        "hasHeaders": true
+      },
+      "metadata": {
+        "designer": {
+          "x": -480,
+          "y": 120,
+          "name": "Find Yesterday Refunds"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "util:SetVariables",
+      "version": 1,
+      "mapper": {
+        "variables": [
+          {
+            "name": "refund_count",
+            "value": "{{length(3.rows)}}"
+          },
+          {
+            "name": "refund_rate",
+            "value": "{{if(gt(2.total_sales_count; 0); round(mul(div(length(3.rows); 2.total_sales_count); 100); 2); 0)}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": -260,
+          "y": 120,
+          "name": "Compute Refund KPIs"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "ca": "",
+        "qs": [],
+        "url": "FN_CONFIG.SLACK_WEBHOOK_URL",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "timeout": "10",
+        "gzip": true,
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"text\": \":bar_chart: *FoundersNest Daily Digest - {{2.yesterday}}*\\nSales: {{2.total_sales_count}} | Revenue: ${{2.total_revenue}}\\nRefunds: {{4.refund_count}} ({{4.refund_rate}}%)\\nTop source: {{2.top_source}} | New countries: {{2.new_countries}}\"\n}",
+        "parseResponse": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followAllRedirects": false,
+        "useMtls": false,
+        "authPass": "",
+        "authUser": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": -40,
+          "y": 0,
+          "name": "Notify Sales Slack"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    }
+  }
+}

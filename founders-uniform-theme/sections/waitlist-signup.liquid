@@ -1,0 +1,55 @@
+<section class="waitlist" id="waitlist">
+  <div class="waitlist-inner">
+    <div class="s-label">{{ section.settings.label }}</div>
+    <h2 class="s-title">{{ section.settings.title }}</h2>
+    <p class="waitlist-copy">{{ section.settings.copy }}</p>
+    {% form 'customer', class: 'waitlist-form' %}
+      <input type="hidden" name="contact[tags]" value="founders-uniform-waitlist">
+      <input type="email" name="contact[email]" placeholder="{{ section.settings.placeholder }}" required>
+      <button type="submit">{{ section.settings.button_label }}</button>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Waitlist signup",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Drop 002 Coming Soon"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Get Early Access"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Copy",
+      "default": "Join the FoundersNest list. Early access, exclusive pricing, and first dibs on limited runs before they go public."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Email placeholder",
+      "default": "your@startup.com"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "I'm In 🚀"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Waitlist signup"
+    }
+  ]
+}
+{% endschema %}

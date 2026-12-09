@@ -1,0 +1,106 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "badge_text": "Drop 001 — Pre-Series B Era",
+        "title_line1": "Single",
+        "title_line2": "Until",
+        "title_line3": "Series B",
+        "tagline": "Grind Now • Love Later",
+        "cta_primary_text": "Shop the Drop",
+        "cta_primary_url": "/collections/all",
+        "cta_secondary_text": "Read the Manifesto",
+        "cta_secondary_url": "#manifesto",
+        "show_social_proof": true,
+        "social_proof_text": "Worn by founders at SXSW, YC & beyond",
+        "card_eyebrow": "Founders Uniform® — Drop 001",
+        "card_line1": "SINGLE",
+        "card_line2": "UNTIL",
+        "card_line3": "SERIES B",
+        "card_tagline": "Grind Now • Love Later",
+        "card_sub": "No Time for Feelings"
+      }
+    },
+    "features": {
+      "type": "features-strip",
+      "block_order": ["f1","f2","f3","f4"],
+      "blocks": {
+        "f1": {"type":"feature","settings":{"icon":"🏗️","title":"Built Different","description":"Premium heavyweight cotton. Made for long build sessions."}},
+        "f2": {"type":"feature","settings":{"icon":"🚀","title":"Limited Drop","description":"Drop 001. Pre-Series B Era. Once it's gone, it's gone."}},
+        "f3": {"type":"feature","settings":{"icon":"🌍","title":"Ships Worldwide","description":"Wherever you're building from. 3–5 days via Printful."}},
+        "f4": {"type":"feature","settings":{"icon":"🔒","title":"Secure Checkout","description":"Stripe-powered. Safe as your equity vesting schedule."}}
+      }
+    },
+    "collection": {
+      "type": "featured-collection",
+      "settings": {
+        "label": "Full Catalog",
+        "title": "All Products",
+        "description": "Gear built for the build phase.",
+        "products_to_show": 6,
+        "show_view_all": true
+      }
+    },
+    "collections_list": {
+      "type": "collections-list",
+      "block_order": ["c1","c2","c3","c4"],
+      "settings": {"label":"Shop by Vibe","title":"Collections"},
+      "blocks": {
+        "c1": {"type":"collection_item","settings":{"arrow":"→","label":"Collection 01","name":"Fundraising Mode","tagline":"Single Until Series B · VC > Dating · No Time for Feelings","count":"3 products · from $34"}},
+        "c2": {"type":"collection_item","settings":{"arrow":"→","label":"Collection 02","name":"Builder Mentality","tagline":"Built Different · Shipping > Talking · Execution Only","count":"3 products · from $38"}},
+        "c3": {"type":"collection_item","settings":{"arrow":"→","label":"Collection 03","name":"Bootstrappers Club","tagline":"No VC No Problem · Revenue First · Profitable > Popular","count":"3 products · from $38"}},
+        "c4": {"type":"collection_item","settings":{"arrow":"🔥","label":"Bundle · Save 15%","name":"Founder Pack","tagline":"Hat + Hoodie + Tee · The full uniform","count":"Limited · $119 (save $24)"}}
+      }
+    },
+    "manifesto": {
+      "type": "manifesto",
+      "block_order": ["s1","s2","s3"],
+      "settings": {
+        "eyebrow": "The Founders Manifesto",
+        "quote": "\"You're not <em>single.</em><br>You're <em>focused.</em>\"",
+        "body": "Before the term sheets. Before the press. Before anyone calls it a success. There's just you, the vision, and the grind. This isn't merch — it's a signal. A uniform for founders who show up before 6am and ship before midnight.",
+        "rule": "Build • Ship • Repeat",
+        "show_cta": true,
+        "cta_text": "Shop the Uniform →",
+        "cta_url": "/collections/all"
+      },
+      "blocks": {
+        "s1": {"type":"stat","settings":{"number":"840+","label":"Founders wearing it"}},
+        "s2": {"type":"stat","settings":{"number":"3","label":"Colorways · Drop 001"}},
+        "s3": {"type":"stat","settings":{"number":"Est.","label":"2025 · FoundersNest"}}
+      }
+    },
+    "brand": {
+      "type": "brand-section",
+      "block_order": ["b1","b2","b3"],
+      "settings": {
+        "badge_arc": "Founders",
+        "badge_main": "UNIFORM",
+        "badge_script": "Uniform®",
+        "badge_est": "Est.",
+        "badge_year": "2025",
+        "badge_tagline": "Build • Ship • Repeat",
+        "label": "About the Brand",
+        "title": "Founders Uniform®",
+        "body": "<p>Founders Uniform is the official gear brand of FoundersNest — built for the operators, builders, and misfits who chose the startup life over everything else.</p><p>Every piece carries the mantra: <strong>Build. Ship. Repeat.</strong></p>"
+      },
+      "blocks": {
+        "b1": {"type":"stat","settings":{"number":"001","label":"First Drop"}},
+        "b2": {"type":"stat","settings":{"number":"8","label":"SKUs"}},
+        "b3": {"type":"stat","settings":{"number":"∞","label":"Grind"}}
+      }
+    },
+    "waitlist": {
+      "type": "waitlist",
+      "settings": {
+        "label": "Drop 002 Coming Soon",
+        "title": "Get Early Access",
+        "description": "Join the FoundersNest list. Early access, exclusive pricing, and first dibs on limited runs before they go public.",
+        "placeholder": "your@startup.com",
+        "button_text": "I'm In 🚀"
+      }
+    }
+  },
+  "order": ["hero","features","collection","collections_list","manifesto","brand","waitlist"]
+}

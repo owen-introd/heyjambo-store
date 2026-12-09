@@ -1,0 +1,98 @@
+{%- liquid
+  assign threshold_cents = section.settings.free_shipping_threshold | times: 100
+  assign remaining_cents = threshold_cents | minus: cart.total_price
+  assign remaining_money = remaining_cents | money
+  if remaining_cents < 0
+    assign remaining_cents = 0
+    assign remaining_money = 0 | money
+  endif
+  assign progress_percent = 0
+  if threshold_cents > 0
+    assign progress_percent = cart.total_price | times: 100 | divided_by: threshold_cents
+    if progress_percent > 100
+      assign progress_percent = 100
+    endif
+  endif
+-%}
+<section class="main-cart-section">
+  <div class="container main-cart-section__inner">
+    <div class="section-heading">
+      <p class="section-heading__label">Cart</p>
+      <h1 class="section-heading__title">{{ 'cart.title' | t }}</h1>
+    </div>
+
+    <div class="main-cart-section__shipping">
+      <div class="shipping-progress">
+        <div class="shipping-progress__track">
+          <span class="shipping-progress__fill"></span>
+        </div>
+        <p class="shipping-progress__text">
+          {% if remaining_cents == 0 %}
+            {{ 'cart.free_shipping_unlocked' | t }}
+          {% else %}
+            {{ 'cart.add_more_for_free_shipping' | t: amount: remaining_money }}
+          {% endif %}
+        </p>
+      </div>
+    </div>
+
+    {% if cart.item_count > 0 %}
+      <div class="main-cart-grid">
+        <div class="main-cart-list" id="main-cart-items-list">
+          {% for item in cart.items %}
+            <article class="cart-line cart-line--page" data-line="{{ forloop.index }}">
+              <a class="cart-line__image" href="{{ item.url }}">
+                {% if item.image %}
+                  {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.product.title }}
+                {% else %}
+                  <span class="cart-line__image-placeholder">FU</span>
+                {% endif %}
+              </a>
+              <div class="cart-line__details">
+                <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title }}</a>
+                {% unless item.variant.title == 'Default Title' %}
+                  <p class="cart-line__variant">{{ item.variant.title }}</p>
+                {% endunless %}
+                <div class="qty-selector">
+                  <button type="button" data-qty-decrease data-line="{{ forloop.index }}">−</button>
+                  <input type="number" data-qty-input data-line="{{ forloop.index }}" min="0" value="{{ item.quantity }}">
+                  <button type="button" data-qty-increase data-line="{{ forloop.index }}">+</button>
+                </div>
+              </div>
+              <p class="cart-line__price">{{ item.final_line_price | money }}</p>
+            </article>
+          {% endfor %}
+        </div>
+
+        <aside class="main-cart-summary">
+          <div class="main-cart-summary__row">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <strong data-main-cart-subtotal>{{ cart.total_price | money }}</strong>
+          </div>
+          <p class="main-cart-summary__note">{{ 'cart.shipping_note' | t }}</p>
+          <a class="btn btn--primary btn--full btn--large" href="/checkout">{{ 'cart.checkout' | t }}</a>
+          <a class="btn btn--outline btn--full" href="/collections/all">Keep shopping</a>
+        </aside>
+      </div>
+    {% else %}
+      <div class="main-cart-section__empty">
+        <p>{{ 'cart.empty' | t }}</p>
+        <a class="btn btn--outline" href="/collections/all">Go build something first.</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main cart",
+  "settings": [
+    {
+      "type": "number",
+      "id": "free_shipping_threshold",
+      "label": "Free shipping threshold",
+      "default": 75
+    }
+  ]
+}
+{% endschema %}

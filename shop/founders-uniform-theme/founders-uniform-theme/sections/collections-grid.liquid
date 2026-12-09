@@ -1,0 +1,58 @@
+<section class="page-section page-section--cream" id="collections">
+  <div style="max-width:1200px;margin:0 auto 40px" class="reveal">
+    <span class="s-label">{{ section.settings.label }}</span>
+    <div class="s-title">{{ section.settings.title }}</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;max-width:1200px;margin:0 auto;background:var(--border)" class="reveal">
+    {% for block in section.blocks %}
+      {% if block.type == 'collection_card' %}
+        <div class="collection-card{% if block.settings.is_featured %} collection-card--featured{% endif %}"
+          style="{% if block.settings.is_featured %}border-left:3px solid var(--gold){% endif %}"
+          onclick="window.location='{{ block.settings.collection | default: '#' }}'"
+          {{ block.shopify_attributes }}>
+          <div class="collection-card__arrow">{{ block.settings.is_featured | default: false | replace: 'true','🔥' | replace: 'false','→' }}</div>
+          <div class="collection-card__label">{{ block.settings.label }}</div>
+          <div class="collection-card__name">{{ block.settings.name }}</div>
+          <div class="collection-card__tagline">{{ block.settings.tagline }}</div>
+          <div class="collection-card__count" style="{% if block.settings.is_featured %}color:var(--gold){% endif %}">{{ block.settings.count }}</div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections Grid",
+  "settings": [
+    {"type": "text", "id": "label", "label": "Label", "default": "Shop by Vibe"},
+    {"type": "text", "id": "title", "label": "Title", "default": "Collections"}
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection Card",
+      "settings": [
+        {"type": "text", "id": "label", "label": "Label", "default": "Collection 01"},
+        {"type": "text", "id": "name", "label": "Name", "default": "Fundraising Mode"},
+        {"type": "text", "id": "tagline", "label": "Tagline", "default": "Single Until Series B · VC > Dating"},
+        {"type": "text", "id": "count", "label": "Count text", "default": "3 products · from $34"},
+        {"type": "url", "id": "collection", "label": "Collection URL"},
+        {"type": "checkbox", "id": "is_featured", "label": "Featured (gold border)", "default": false}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections Grid",
+      "blocks": [
+        {"type": "collection_card", "settings": {"label": "Collection 01", "name": "Fundraising Mode", "tagline": "Single Until Series B · VC > Dating · No Time for Feelings", "count": "3 products · from $34"}},
+        {"type": "collection_card", "settings": {"label": "Collection 02", "name": "Builder Mentality", "tagline": "Built Different · Shipping > Talking · Execution Only", "count": "3 products · from $38"}},
+        {"type": "collection_card", "settings": {"label": "Collection 03", "name": "Bootstrappers Club", "tagline": "No VC No Problem · Revenue First · Profitable > Popular", "count": "3 products · from $38"}},
+        {"type": "collection_card", "settings": {"label": "Bundle · Save 15%", "name": "Founder Pack", "tagline": "Hat + Hoodie + Tee · The full uniform", "count": "Limited · $119 (save $24)", "is_featured": true}}
+      ]
+    }
+  ]
+}
+{% endschema %}

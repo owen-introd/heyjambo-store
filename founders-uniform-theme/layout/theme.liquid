@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% if settings.favicon != blank %}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {% endif %}
+
+    {%- liquid
+      assign meta_title = page_title
+      if meta_title == blank
+        assign meta_title = shop.name
+      endif
+      unless meta_title contains shop.name
+        assign meta_title = meta_title | append: ' · ' | append: shop.name
+      endunless
+      assign meta_description = page_description | default: shop.description | strip_html | strip_newlines
+      assign social_image = page_image
+      if social_image == blank and product and product.featured_media
+        assign social_image = product.featured_media.preview_image
+      elsif social_image == blank and collection and collection.image
+        assign social_image = collection.image
+      endif
+    -%}
+
+    <title>{{ meta_title | escape }}</title>
+    <meta name="description" content="{{ meta_description | escape }}">
+    <meta property="og:site_name" content="{{ shop.name | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{{ meta_title | escape }}">
+    <meta property="og:description" content="{{ meta_description | escape }}">
+    <meta property="og:type" content="{% if request.page_type == 'product' %}product{% elsif request.page_type == 'article' %}article{% else %}website{% endif %}">
+    {% if social_image != blank %}
+      <meta property="og:image" content="{{ social_image | image_url: width: 1200 }}">
+      <meta property="og:image:secure_url" content="{{ social_image | image_url: width: 1200 }}">
+      <meta name="twitter:image" content="{{ social_image | image_url: width: 1200 }}">
+    {% endif %}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ meta_title | escape }}">
+    <meta name="twitter:description" content="{{ meta_description | escape }}">
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'ugc.js' | asset_url }}" defer="defer"></script>
+    {{ content_for_header }}
+  </head>
+  <body class="fu-body template template--{{ request.page_type | handle }}">
+    <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% if request.page_type != 'index' %}
+      {% section 'announcement-bar' %}
+    {% endif %}
+    {% section 'header' %}
+
+    <main id="MainContent" class="site-main" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'cart-drawer' %}
+    {% section 'footer' %}
+  </body>
+</html>

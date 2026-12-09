@@ -1,0 +1,51 @@
+<header class="site-header" role="banner">
+  <a href="/" class="site-header__logo">
+    <span class="site-header__logo-main">
+      {{ section.settings.logo_text | split: ' ' | first }}<span>{{ section.settings.logo_text | split: ' ' | last }}</span>
+    </span>
+    <span class="site-header__logo-sub">{{ section.settings.logo_sub }}</span>
+  </a>
+
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    {% for link in linklists[section.settings.menu].links %}
+      <a href="{{ link.url }}" class="site-nav__link{% if link.active %} active{% endif %}">
+        {{ link.title }}
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="site-header__actions">
+    <button class="site-header__search" aria-label="Search" onclick="window.location='/search'">🔍</button>
+    <button class="site-header__cart" onclick="FU.openCart()" aria-label="Cart">
+      Cart <span class="cart-count">{{ cart.item_count }}</span>
+    </button>
+    <button class="site-header__menu-toggle" onclick="FU.openMobileNav()" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <div class="mobile-nav__header">
+    <a href="/" class="site-header__logo" onclick="FU.closeMobileNav()">
+      <span class="site-header__logo-main">
+        {{ section.settings.logo_text | split: ' ' | first }}<span>{{ section.settings.logo_text | split: ' ' | last }}</span>
+      </span>
+    </a>
+    <button class="mobile-nav__close" onclick="FU.closeMobileNav()" aria-label="Close menu">✕</button>
+  </div>
+  <div class="mobile-nav__links">
+    {% for link in linklists[section.settings.menu].links %}
+      <a href="{{ link.url }}" class="mobile-nav__link" onclick="FU.closeMobileNav()">{{ link.title }}</a>
+    {% endfor %}
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {"type": "text", "id": "logo_text", "label": "Logo text", "default": "FoundersNest"},
+    {"type": "text", "id": "logo_sub", "label": "Logo sub text", "default": "Founders Uniform® · EST. 2025"},
+    {"type": "link_list", "id": "menu", "label": "Navigation menu", "default": "main-menu"}
+  ]
+}
+{% endschema %}

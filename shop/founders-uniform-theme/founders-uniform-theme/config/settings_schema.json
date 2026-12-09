@@ -1,0 +1,11 @@
+{
+  "name": "Founders Uniform",
+  "version": "1.0.0",
+  "role": "main",
+  "settings": [
+    {
+      "name": "type_scale",
+      "settings": []
+    }
+  ]
+}

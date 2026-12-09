@@ -1,0 +1,61 @@
+{%- assign nav_menu = linklists[section.settings.menu] -%}
+<header class="site-header" data-header>
+  <nav aria-label="Primary">
+    <a href="{{ routes.root_url }}" class="nav-logo" aria-label="FoundersNest">
+      {% if section.settings.logo != blank %}
+        <span class="nav-logo-image">
+          {{ section.settings.logo | image_url: width: 320 | image_tag: alt: 'FoundersNest', loading: 'eager' }}
+        </span>
+      {% else %}
+        <span class="nav-logo-main">Founders<span>Nest</span></span>
+        <span class="nav-logo-sub">Founders Uniform® · EST. 2025</span>
+      {% endif %}
+    </a>
+
+    <div class="nav-links">
+      {% for link in nav_menu.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-cart" type="button" data-cart-toggle aria-label="{{ 'accessibility.open_cart' | t }}">
+        Cart (<span data-cart-count>{{ cart.item_count }}</span>)
+      </button>
+
+      <button class="site-header__burger" type="button" data-mobile-menu-toggle aria-controls="mobile-navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="visually-hidden">Toggle menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-navigation" data-mobile-nav hidden>
+    <div class="mobile-nav__list">
+      {% for link in nav_menu.links %}
+        <a class="mobile-nav__link" href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

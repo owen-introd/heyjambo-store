@@ -1,0 +1,151 @@
+{%- liquid
+  assign hero_badge = section.settings.tag | default: 'Drop 001 — Pre-Series B Era'
+  assign hero_title = section.settings.main_text | default: 'Single<br>Until<br><span class="gold">Series B</span>'
+  assign hero_tagline = section.settings.tagline | default: 'Grind Now • Love Later'
+  assign primary_label = section.settings.cta_primary_label | default: 'Shop the Drop'
+  assign primary_url = section.settings.cta_primary_url | default: '#shopify-section-featured_product'
+  assign secondary_label = section.settings.cta_secondary_label | default: 'Read the Manifesto'
+  assign secondary_url = section.settings.cta_secondary_url | default: '#shopify-section-manifesto'
+  assign social_proof = section.settings.social_proof | default: 'Worn by founders at SXSW, YC & beyond'
+  assign card_label = section.settings.card_label | default: 'Founders Uniform® — Drop 001'
+  assign card_title = section.settings.card_title | default: 'SINGLE<br>UNTIL<br><span class="gold">SERIES B</span>'
+  assign card_rule = section.settings.card_rule | default: 'Grind Now • Love Later'
+  assign card_sub = section.settings.sub_text | default: 'No Time for Feelings'
+  assign minimal_title = collection.title | default: page_title | default: shop.name
+  assign minimal_description = collection.description | strip_html | default: shop.description | strip_html
+-%}
+
+{% if section.settings.minimal %}
+  <section class="hero hero--minimal" aria-labelledby="HeroHeading-{{ section.id }}">
+    <div class="container hero-minimal">
+      <p class="hero-badge">{{ hero_badge }}</p>
+      <h1 id="HeroHeading-{{ section.id }}" class="hero-minimal__title">{{ minimal_title }}</h1>
+      {% if minimal_description != blank %}
+        <p class="hero-minimal__copy">{{ minimal_description }}</p>
+      {% endif %}
+    </div>
+  </section>
+{% else %}
+  <section class="hero" aria-labelledby="HeroHeading-{{ section.id }}">
+    <div class="hero-left">
+      <p class="hero-badge">{{ hero_badge }}</p>
+      <h1 id="HeroHeading-{{ section.id }}" class="hero-title">{{ hero_title }}</h1>
+      <p class="hero-tagline">{{ hero_tagline }}</p>
+      <div class="hero-cta-row">
+        <a class="btn-primary" href="{{ primary_url }}">{{ primary_label }}</a>
+        <a class="btn-outline" href="{{ secondary_url }}">{{ secondary_label }}</a>
+      </div>
+      <div class="hero-worn">
+        <div>{{ social_proof }}</div>
+        <div class="hero-avatars" aria-hidden="true">
+          <span class="avatar">FN</span>
+          <span class="avatar">YC</span>
+          <span class="avatar">SX</span>
+          <span class="avatar">AT</span>
+          <span class="avatar">OS</span>
+          <span class="avatar avatar--count">+840</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card">
+        <p class="hc-eye">{{ card_label }}</p>
+        <div class="hc-title">{{ card_title }}</div>
+        <div class="hc-rule">{{ card_rule }}</div>
+        <span class="hc-rocket" aria-hidden="true">🚀</span>
+        <p class="hc-sub">{{ card_sub }}</p>
+      </div>
+      <div class="hero-scroll">Scroll</div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "minimal",
+      "label": "Minimal mode",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Badge",
+      "default": "Drop 001 — Pre-Series B Era"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "main_text",
+      "label": "Main title",
+      "default": "Single<br>Until<br><span class=\"gold\">Series B</span>"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Grind Now • Love Later"
+    },
+    {
+      "type": "text",
+      "id": "social_proof",
+      "label": "Social proof",
+      "default": "Worn by founders at SXSW, YC & beyond"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary CTA label",
+      "default": "Shop the Drop"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Primary CTA URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary CTA label",
+      "default": "Read the Manifesto"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Secondary CTA URL"
+    },
+    {
+      "type": "text",
+      "id": "card_label",
+      "label": "Right card label",
+      "default": "Founders Uniform® — Drop 001"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "card_title",
+      "label": "Right card title",
+      "default": "SINGLE<br>UNTIL<br><span class=\"gold\">SERIES B</span>"
+    },
+    {
+      "type": "text",
+      "id": "card_rule",
+      "label": "Right card rule",
+      "default": "Grind Now • Love Later"
+    },
+    {
+      "type": "text",
+      "id": "sub_text",
+      "label": "Right card subtext",
+      "default": "No Time for Feelings"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero banner"
+    }
+  ]
+}
+{% endschema %}
